@@ -1,0 +1,6 @@
+fastapi>=0.115,<1.0
+uvicorn>=0.30
+faster-whisper>=1.0
+zeroconf>=0.132
+python-multipart>=0.0.9
+requests>=2.31
