@@ -10,8 +10,6 @@ namespace {
 
 void printHelp() {
   Serial.println(F("=== DeskMate serial commands ==="));
-  Serial.println(F("  B1                 - next page (button 1)"));
-  Serial.println(F("  B2                 - context action (button 2)"));
   Serial.println(F("  WIFI <ssid> <pass> - set WiFi credentials + connect"));
   Serial.println(F("  LOC <lat> <lon>    - set manual location"));
   Serial.println(F("  LOC AUTO           - auto-geolocate (ip-api)"));
@@ -51,10 +49,6 @@ void printStatus() {
                 g_config.vadThreshold());
 }
 
-void pushButton(ButtonId b) {
-  if (g_buttonQueue) xQueueSend(g_buttonQueue, &b, 0);
-}
-
 void handleLine(String line) {
   line.trim();
   if (line.isEmpty()) return;
@@ -66,11 +60,7 @@ void handleLine(String line) {
   rest.trim();
   cmd.toUpperCase();
 
-  if (cmd == "B1") {
-    pushButton(BTN_1);
-  } else if (cmd == "B2") {
-    pushButton(BTN_2);
-  } else if (cmd == "HELP" || cmd == "?") {
+  if (cmd == "HELP" || cmd == "?") {
     printHelp();
   } else if (cmd == "STATUS") {
     printStatus();

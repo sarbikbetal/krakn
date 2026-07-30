@@ -2,7 +2,7 @@
 #include "../Page.h"
 
 // Page 3: no-wake-word voice assistant. Entering the page starts a listen
-// session; BTN_2 scrolls the answer. Rendering reflects the shared
+// session; BTN_UP/BTN_DOWN scroll the answer. Rendering reflects the shared
 // AssistantState published by AssistantTask.
 class AssistantPage : public Page {
  public:

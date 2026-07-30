@@ -15,8 +15,9 @@ class Page {
   virtual void onEnter() {}
   virtual void onExit() {}
 
-  // Context action for the active page (currently only BTN_2 is routed here;
-  // BTN_1 is reserved by PageManager for page navigation).
+  // Per-page button handling. BTN_LEFT/BTN_RIGHT are reserved by PageManager
+  // for page navigation and never reach here; BTN_UP/BTN_DOWN (scroll) and
+  // BTN_MIDDLE/BTN_SET/BTN_RESET (context actions) are forwarded as-is.
   virtual void onButton(ButtonId btn) { (void)btn; }
 
   // Draw the full frame. Called on every UI tick while this page is active.

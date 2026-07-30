@@ -21,9 +21,10 @@ void PageManager::begin() {
 void PageManager::handleButton(ButtonId btn) {
   if (count_ == 0) return;
 
-  if (btn == BTN_1) {
+  if (btn == BTN_RIGHT || btn == BTN_LEFT) {
     pages_[index_]->onExit();
-    index_ = (index_ + 1) % count_;
+    index_ = (btn == BTN_RIGHT) ? (index_ + 1) % count_
+                                 : (index_ + count_ - 1) % count_;
     Log::info("Page -> %s", pages_[index_]->name());
     pages_[index_]->onEnter();
   } else {

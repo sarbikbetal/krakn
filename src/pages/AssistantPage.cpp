@@ -23,15 +23,21 @@ void AssistantPage::onEnter() { AssistantTask::startSession(); }
 void AssistantPage::onExit() { AssistantTask::stopSession(); }
 
 void AssistantPage::onButton(ButtonId btn) {
-  if (btn != BTN_2) return;
+  if (btn != BTN_DOWN && btn != BTN_UP) return;
   State::lockAssistant();
   AssistantState &s = State::assistantLocked();
   if (!s.streaming && s.phase == AS_ANSWER) {
-    // Page-down through the answer; wrap to top once past the end.
     int maxScroll = g_lastTotalLines - MAX_LINES;
     if (maxScroll < 0) maxScroll = 0;
-    s.scrollLine += MAX_LINES;
-    if (s.scrollLine > maxScroll) s.scrollLine = 0;
+    if (btn == BTN_DOWN) {
+      // Page down through the answer; wrap to top once past the end.
+      s.scrollLine += MAX_LINES;
+      if (s.scrollLine > maxScroll) s.scrollLine = 0;
+    } else {
+      // Page up; wrap to the bottom once past the top.
+      s.scrollLine -= MAX_LINES;
+      if (s.scrollLine < 0) s.scrollLine = maxScroll;
+    }
   }
   State::unlockAssistant();
 }

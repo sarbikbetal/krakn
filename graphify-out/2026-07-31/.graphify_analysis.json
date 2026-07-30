@@ -459,12 +459,12 @@
     },
     {
       "type": "bridge_node",
-      "question": "Why does `Page` connect `Page` to `Display.cpp`, `AssistantPage.cpp`, `Display Rendering & Clock Page`?",
+      "question": "Why does `Page` connect `Page` to `Display.cpp`, `AssistantPage.cpp`, `ClockPage.cpp`?",
       "why": "High betweenness centrality (0.061) - this node is a cross-community bridge."
     },
     {
       "type": "bridge_node",
-      "question": "Why does `Config` connect `Device Configuration (NVS)` to `Log.h`?",
+      "question": "Why does `Config` connect `Config` to `Log.h`?",
       "why": "High betweenness centrality (0.053) - this node is a cross-community bridge."
     },
     {

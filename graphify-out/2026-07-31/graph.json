@@ -58,7 +58,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "community": 6,
-      "community_name": "Display Rendering & Clock Page",
+      "community_name": "ClockPage.cpp",
       "norm_label": "adafruit_gfx.h",
       "id": "include_adafruit_gfx"
     },
@@ -69,7 +69,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "community": 6,
-      "community_name": "Display Rendering & Clock Page",
+      "community_name": "ClockPage.cpp",
       "norm_label": "petme8x8.h",
       "id": "include_petme8x8"
     },
@@ -80,7 +80,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "community": 6,
-      "community_name": "Display Rendering & Clock Page",
+      "community_name": "ClockPage.cpp",
       "norm_label": "picopixel.h",
       "id": "include_picopixel"
     },
@@ -91,7 +91,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "community": 6,
-      "community_name": "Display Rendering & Clock Page",
+      "community_name": "ClockPage.cpp",
       "norm_label": "gfxfont.h",
       "id": "include_gfxfont"
     },
@@ -685,7 +685,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "community": 7,
-      "community_name": "Assistant Task & LLM Streaming",
+      "community_name": "AssistantTask.cpp",
       "norm_label": "assistanttask.cpp",
       "id": "src_assistanttask_cpp_src_assistanttask"
     },
@@ -696,7 +696,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "community": 7,
-      "community_name": "Assistant Task & LLM Streaming",
+      "community_name": "AssistantTask.cpp",
       "norm_label": "setphase()",
       "id": "src_assistanttask_setphase"
     },
@@ -707,7 +707,7 @@
       "source_location": "",
       "_origin": "ast",
       "community": 7,
-      "community_name": "Assistant Task & LLM Streaming",
+      "community_name": "AssistantTask.cpp",
       "norm_label": "assistantphase",
       "id": "src_assistanttask_cpp_assistantphase"
     },
@@ -718,7 +718,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "community": 7,
-      "community_name": "Assistant Task & LLM Streaming",
+      "community_name": "AssistantTask.cpp",
       "norm_label": "seterror()",
       "id": "src_assistanttask_seterror"
     },
@@ -729,7 +729,7 @@
       "source_location": "",
       "_origin": "ast",
       "community": 7,
-      "community_name": "Assistant Task & LLM Streaming",
+      "community_name": "AssistantTask.cpp",
       "norm_label": "string",
       "id": "src_assistanttask_cpp_string"
     },
@@ -740,7 +740,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "community": 7,
-      "community_name": "Assistant Task & LLM Streaming",
+      "community_name": "AssistantTask.cpp",
       "norm_label": "resetstate()",
       "id": "src_assistanttask_resetstate"
     },
@@ -751,7 +751,7 @@
       "source_location": "L48",
       "_origin": "ast",
       "community": 7,
-      "community_name": "Assistant Task & LLM Streaming",
+      "community_name": "AssistantTask.cpp",
       "norm_label": "transcribe()",
       "id": "src_assistanttask_transcribe"
     },
@@ -762,7 +762,7 @@
       "source_location": "L88",
       "_origin": "ast",
       "community": 7,
-      "community_name": "Assistant Task & LLM Streaming",
+      "community_name": "AssistantTask.cpp",
       "norm_label": "appendanswer()",
       "id": "src_assistanttask_appendanswer"
     },
@@ -773,7 +773,7 @@
       "source_location": "L99",
       "_origin": "ast",
       "community": 7,
-      "community_name": "Assistant Task & LLM Streaming",
+      "community_name": "AssistantTask.cpp",
       "norm_label": "readchunkedline()",
       "id": "src_assistanttask_readchunkedline"
     },
@@ -784,7 +784,7 @@
       "source_location": "",
       "_origin": "ast",
       "community": 7,
-      "community_name": "Assistant Task & LLM Streaming",
+      "community_name": "AssistantTask.cpp",
       "norm_label": "wificlient",
       "id": "wificlient"
     },
@@ -795,7 +795,7 @@
       "source_location": "",
       "_origin": "ast",
       "community": 7,
-      "community_name": "Assistant Task & LLM Streaming",
+      "community_name": "AssistantTask.cpp",
       "norm_label": "httpclient",
       "id": "httpclient"
     },
@@ -806,7 +806,7 @@
       "source_location": "L123",
       "_origin": "ast",
       "community": 7,
-      "community_name": "Assistant Task & LLM Streaming",
+      "community_name": "AssistantTask.cpp",
       "norm_label": "readchunkeddata()",
       "id": "src_assistanttask_readchunkeddata"
     },
@@ -817,7 +817,7 @@
       "source_location": "L149",
       "_origin": "ast",
       "community": 7,
-      "community_name": "Assistant Task & LLM Streaming",
+      "community_name": "AssistantTask.cpp",
       "norm_label": "chatstream()",
       "id": "src_assistanttask_chatstream"
     },
@@ -828,7 +828,7 @@
       "source_location": "L226",
       "_origin": "ast",
       "community": 7,
-      "community_name": "Assistant Task & LLM Streaming",
+      "community_name": "AssistantTask.cpp",
       "norm_label": "runsession()",
       "id": "src_assistanttask_runsession"
     },
@@ -839,7 +839,7 @@
       "source_location": "L280",
       "_origin": "ast",
       "community": 7,
-      "community_name": "Assistant Task & LLM Streaming",
+      "community_name": "AssistantTask.cpp",
       "norm_label": "task()",
       "id": "src_assistanttask_task"
     },
@@ -850,7 +850,7 @@
       "source_location": "L290",
       "_origin": "ast",
       "community": 7,
-      "community_name": "Assistant Task & LLM Streaming",
+      "community_name": "AssistantTask.cpp",
       "norm_label": "start()",
       "id": "src_assistanttask_start"
     },
@@ -861,7 +861,7 @@
       "source_location": "L295",
       "_origin": "ast",
       "community": 7,
-      "community_name": "Assistant Task & LLM Streaming",
+      "community_name": "AssistantTask.cpp",
       "norm_label": "startsession()",
       "id": "src_assistanttask_startsession"
     },
@@ -872,7 +872,7 @@
       "source_location": "L300",
       "_origin": "ast",
       "community": 7,
-      "community_name": "Assistant Task & LLM Streaming",
+      "community_name": "AssistantTask.cpp",
       "norm_label": "stopsession()",
       "id": "src_assistanttask_stopsession"
     },
@@ -883,7 +883,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "community": 7,
-      "community_name": "Assistant Task & LLM Streaming",
+      "community_name": "AssistantTask.cpp",
       "norm_label": "assistanttask.h",
       "id": "src_assistanttask_h_src_assistanttask"
     },
@@ -982,7 +982,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Device Configuration (NVS)",
+      "community_name": "Config",
       "norm_label": "config.cpp",
       "id": "src_config_cpp_src_config"
     },
@@ -993,7 +993,7 @@
       "source_location": "",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Device Configuration (NVS)",
+      "community_name": "Config",
       "norm_label": "string",
       "id": "src_config_cpp_string"
     },
@@ -1015,7 +1015,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Device Configuration (NVS)",
+      "community_name": "Config",
       "norm_label": "config",
       "id": "src_config_config"
     },
@@ -1026,7 +1026,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Device Configuration (NVS)",
+      "community_name": "Config",
       "norm_label": "begin",
       "id": "src_config_config_begin"
     },
@@ -1037,7 +1037,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Device Configuration (NVS)",
+      "community_name": "Config",
       "norm_label": "save",
       "id": "src_config_config_save"
     },
@@ -1048,7 +1048,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Device Configuration (NVS)",
+      "community_name": "Config",
       "norm_label": "reset",
       "id": "src_config_config_reset"
     },
@@ -1059,7 +1059,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Device Configuration (NVS)",
+      "community_name": "Config",
       "norm_label": ".wifissid()",
       "id": "src_config_config_wifissid"
     },
@@ -1070,7 +1070,7 @@
       "source_location": "",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Device Configuration (NVS)",
+      "community_name": "Config",
       "norm_label": "string",
       "id": "src_config_h_string"
     },
@@ -1081,7 +1081,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Device Configuration (NVS)",
+      "community_name": "Config",
       "norm_label": ".wifipass()",
       "id": "src_config_config_wifipass"
     },
@@ -1092,7 +1092,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Device Configuration (NVS)",
+      "community_name": "Config",
       "norm_label": "setwifi",
       "id": "src_config_config_setwifi"
     },
@@ -1103,7 +1103,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Device Configuration (NVS)",
+      "community_name": "Config",
       "norm_label": ".locationauto()",
       "id": "src_config_config_locationauto"
     },
@@ -1114,7 +1114,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Device Configuration (NVS)",
+      "community_name": "Config",
       "norm_label": ".lat()",
       "id": "src_config_config_lat"
     },
@@ -1125,7 +1125,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Device Configuration (NVS)",
+      "community_name": "Config",
       "norm_label": ".lon()",
       "id": "src_config_config_lon"
     },
@@ -1136,7 +1136,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Device Configuration (NVS)",
+      "community_name": "Config",
       "norm_label": "setlocationauto",
       "id": "src_config_config_setlocationauto"
     },
@@ -1147,7 +1147,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Device Configuration (NVS)",
+      "community_name": "Config",
       "norm_label": "setlocationmanual",
       "id": "src_config_config_setlocationmanual"
     },
@@ -1158,7 +1158,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Device Configuration (NVS)",
+      "community_name": "Config",
       "norm_label": ".serverhost()",
       "id": "src_config_config_serverhost"
     },
@@ -1169,7 +1169,7 @@
       "source_location": "L33",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Device Configuration (NVS)",
+      "community_name": "Config",
       "norm_label": "setserverhost",
       "id": "src_config_config_setserverhost"
     },
@@ -1180,7 +1180,7 @@
       "source_location": "L36",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Device Configuration (NVS)",
+      "community_name": "Config",
       "norm_label": ".vadthreshold()",
       "id": "src_config_config_vadthreshold"
     },
@@ -1191,7 +1191,7 @@
       "source_location": "L37",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Device Configuration (NVS)",
+      "community_name": "Config",
       "norm_label": "setvadthreshold",
       "id": "src_config_config_setvadthreshold"
     },
@@ -1202,7 +1202,7 @@
       "source_location": "L42",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Device Configuration (NVS)",
+      "community_name": "Config",
       "norm_label": "locauto_",
       "id": "src_config_config_locauto"
     },
@@ -1334,7 +1334,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "community": 6,
-      "community_name": "Display Rendering & Clock Page",
+      "community_name": "ClockPage.cpp",
       "norm_label": "gfxtext.cpp",
       "id": "src_gfxtext_cpp_src_gfxtext"
     },
@@ -1345,7 +1345,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "community": 6,
-      "community_name": "Display Rendering & Clock Page",
+      "community_name": "ClockPage.cpp",
       "norm_label": "drawgfxtext()",
       "id": "src_gfxtext_drawgfxtext"
     },
@@ -1356,7 +1356,7 @@
       "source_location": "",
       "_origin": "ast",
       "community": 6,
-      "community_name": "Display Rendering & Clock Page",
+      "community_name": "ClockPage.cpp",
       "norm_label": "u8g2",
       "id": "src_gfxtext_cpp_u8g2"
     },
@@ -1367,7 +1367,7 @@
       "source_location": "",
       "_origin": "ast",
       "community": 6,
-      "community_name": "Display Rendering & Clock Page",
+      "community_name": "ClockPage.cpp",
       "norm_label": "gfxfont",
       "id": "gfxfont"
     },
@@ -1378,7 +1378,7 @@
       "source_location": "L46",
       "_origin": "ast",
       "community": 6,
-      "community_name": "Display Rendering & Clock Page",
+      "community_name": "ClockPage.cpp",
       "norm_label": "gfxstrwidth()",
       "id": "src_gfxtext_gfxstrwidth"
     },
@@ -1389,7 +1389,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "community": 6,
-      "community_name": "Display Rendering & Clock Page",
+      "community_name": "ClockPage.cpp",
       "norm_label": "gfxtext.h",
       "id": "src_gfxtext_h_src_gfxtext"
     },
@@ -2324,7 +2324,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "community": 6,
-      "community_name": "Display Rendering & Clock Page",
+      "community_name": "ClockPage.cpp",
       "norm_label": "clockpage.cpp",
       "id": "src_pages_clockpage_cpp_src_pages_clockpage"
     },
@@ -2335,7 +2335,7 @@
       "source_location": "L31",
       "_origin": "ast",
       "community": 6,
-      "community_name": "Display Rendering & Clock Page",
+      "community_name": "ClockPage.cpp",
       "norm_label": "drawgfxbitmap()",
       "id": "src_pages_clockpage_drawgfxbitmap"
     },
@@ -2346,7 +2346,7 @@
       "source_location": "",
       "_origin": "ast",
       "community": 6,
-      "community_name": "Display Rendering & Clock Page",
+      "community_name": "ClockPage.cpp",
       "norm_label": "u8g2",
       "id": "src_pages_clockpage_cpp_u8g2"
     },
@@ -2357,7 +2357,7 @@
       "source_location": "L43",
       "_origin": "ast",
       "community": 6,
-      "community_name": "Display Rendering & Clock Page",
+      "community_name": "ClockPage.cpp",
       "norm_label": "drawwifi()",
       "id": "src_pages_clockpage_drawwifi"
     },
@@ -2368,7 +2368,7 @@
       "source_location": "L49",
       "_origin": "ast",
       "community": 6,
-      "community_name": "Display Rendering & Clock Page",
+      "community_name": "ClockPage.cpp",
       "norm_label": "formattime()",
       "id": "src_pages_clockpage_formattime"
     },
@@ -2379,7 +2379,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "community": 6,
-      "community_name": "Display Rendering & Clock Page",
+      "community_name": "ClockPage.cpp",
       "norm_label": "clockpage.h",
       "id": "src_pages_clockpage_h_src_pages_clockpage"
     },
@@ -2390,7 +2390,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "community": 6,
-      "community_name": "Display Rendering & Clock Page",
+      "community_name": "ClockPage.cpp",
       "norm_label": "clockpage",
       "id": "src_pages_clockpage_clockpage"
     },
@@ -2401,7 +2401,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "community": 6,
-      "community_name": "Display Rendering & Clock Page",
+      "community_name": "ClockPage.cpp",
       "norm_label": ".name()",
       "id": "src_pages_clockpage_clockpage_name"
     },
@@ -2412,7 +2412,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "community": 6,
-      "community_name": "Display Rendering & Clock Page",
+      "community_name": "ClockPage.cpp",
       "norm_label": "render",
       "id": "src_pages_clockpage_clockpage_render"
     },
@@ -3201,8 +3201,8 @@
       "_origin": "ast",
       "community": 12,
       "norm_label": "rockerbuttontask.cpp",
-      "id": "src_rockerbuttontask_cpp_src_rockerbuttontask",
-      "community_name": "main.cpp"
+      "community_name": "main.cpp",
+      "id": "src_rockerbuttontask_cpp_src_rockerbuttontask"
     },
     {
       "label": "scanForExpander()",
@@ -3212,8 +3212,8 @@
       "_origin": "ast",
       "community": 12,
       "norm_label": "scanforexpander()",
-      "id": "src_rockerbuttontask_scanforexpander",
-      "community_name": "main.cpp"
+      "community_name": "main.cpp",
+      "id": "src_rockerbuttontask_scanforexpander"
     },
     {
       "label": "readPort()",
@@ -3223,8 +3223,8 @@
       "_origin": "ast",
       "community": 12,
       "norm_label": "readport()",
-      "id": "src_rockerbuttontask_readport",
-      "community_name": "main.cpp"
+      "community_name": "main.cpp",
+      "id": "src_rockerbuttontask_readport"
     },
     {
       "label": "task()",
@@ -3234,8 +3234,8 @@
       "_origin": "ast",
       "community": 12,
       "norm_label": "task()",
-      "id": "src_rockerbuttontask_task",
-      "community_name": "main.cpp"
+      "community_name": "main.cpp",
+      "id": "src_rockerbuttontask_task"
     },
     {
       "label": "start()",
@@ -3245,8 +3245,8 @@
       "_origin": "ast",
       "community": 12,
       "norm_label": "start()",
-      "id": "src_rockerbuttontask_start",
-      "community_name": "main.cpp"
+      "community_name": "main.cpp",
+      "id": "src_rockerbuttontask_start"
     },
     {
       "label": "RockerButtonTask.h",
@@ -3256,8 +3256,8 @@
       "_origin": "ast",
       "community": 12,
       "norm_label": "rockerbuttontask.h",
-      "id": "src_rockerbuttontask_h_src_rockerbuttontask",
-      "community_name": "main.cpp"
+      "community_name": "main.cpp",
+      "id": "src_rockerbuttontask_h_src_rockerbuttontask"
     },
     {
       "label": "main.cpp",
@@ -3267,8 +3267,8 @@
       "_origin": "ast",
       "community": 12,
       "norm_label": "main.cpp",
-      "id": "src_main",
-      "community_name": "main.cpp"
+      "community_name": "main.cpp",
+      "id": "src_main"
     },
     {
       "label": "uiTask()",
@@ -3278,8 +3278,8 @@
       "_origin": "ast",
       "community": 12,
       "norm_label": "uitask()",
-      "id": "src_main_uitask",
-      "community_name": "main.cpp"
+      "community_name": "main.cpp",
+      "id": "src_main_uitask"
     },
     {
       "label": "networkTask()",
@@ -3289,8 +3289,8 @@
       "_origin": "ast",
       "community": 12,
       "norm_label": "networktask()",
-      "id": "src_main_networktask",
-      "community_name": "main.cpp"
+      "community_name": "main.cpp",
+      "id": "src_main_networktask"
     },
     {
       "label": "setup()",
@@ -3300,8 +3300,8 @@
       "_origin": "ast",
       "community": 12,
       "norm_label": "setup()",
-      "id": "src_main_setup",
-      "community_name": "main.cpp"
+      "community_name": "main.cpp",
+      "id": "src_main_setup"
     },
     {
       "label": "loop()",
@@ -3311,8 +3311,8 @@
       "_origin": "ast",
       "community": 12,
       "norm_label": "loop()",
-      "id": "src_main_loop",
-      "community_name": "main.cpp"
+      "community_name": "main.cpp",
+      "id": "src_main_loop"
     }
   ],
   "links": [

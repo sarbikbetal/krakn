@@ -1,8 +1,9 @@
 #pragma once
 #include "Page.h"
 
-// Holds an ordered registry of pages. BTN_1 advances to the next page
-// (wrapping); BTN_2 is forwarded to the active page's onButton().
+// Holds an ordered registry of pages. BTN_LEFT/BTN_RIGHT step to the
+// previous/next page (wrapping); every other button is forwarded to the
+// active page's onButton().
 class PageManager {
  public:
   void add(Page *page);   // register a page (order = navigation order)

@@ -4,9 +4,19 @@
 #include <freertos/queue.h>
 #include <freertos/semphr.h>
 
-// Button identifiers. Serial "B1"/"B2" and (later) GPIO ISRs both push these
-// onto g_buttonQueue, so the rest of the system is input-source agnostic.
-enum ButtonId : uint8_t { BTN_1 = 1, BTN_2 = 2 };
+// Button identifiers, sourced from the 5D rocker + set/reset button wired to
+// a PCF8574T I2C IO expander (see RockerButtonTask). LEFT/RIGHT change pages;
+// UP/DOWN scroll within a page; MIDDLE/SET/RESET are per-page context
+// actions.
+enum ButtonId : uint8_t {
+  BTN_UP,
+  BTN_DOWN,
+  BTN_LEFT,
+  BTN_RIGHT,
+  BTN_MIDDLE,
+  BTN_SET,
+  BTN_RESET,
+};
 
 struct SensorReading {
   float tempC = NAN;

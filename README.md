@@ -28,8 +28,6 @@ the list on-device. All configuration is saved to NVS and survives reboots.
 
 | Command | Arguments | Description |
 |---|---|---|
-| `B1` | — | Emulates button 1: advance to the next page (wraps around). |
-| `B2` | — | Emulates button 2: context action on the active page (on the Assistant page, scrolls the answer). |
 | `WIFI` | `<ssid> <password>` | Save WiFi credentials and immediately (re)connect. |
 | `LOC` | `<lat> <lon>` | Set a manual location for the weather page. |
 | `LOC` | `AUTO` | Auto-geolocate via ip-api.com (default). |
@@ -48,8 +46,6 @@ LOC 12.9716 77.5946
 SERVER darksaber
 VAD 450
 STATUS
-B1
-B2
 ```
 
 ### Notes
@@ -58,7 +54,18 @@ B2
   spaces are not supported via this command.
 - After `WIFI`, watch the log for `WiFi connected: <ip>` and, once resolved,
   `Server '<host>.local' -> <ip>`.
-- The Assistant page starts listening as soon as you navigate to it (via `B1`);
-  leaving the page cancels any in-progress capture.
-- Buttons are not wired yet — `B1`/`B2` over serial exercise the exact same event
-  path that physical GPIO buttons will use later.
+- The Assistant page starts listening as soon as you navigate to it; leaving
+  the page cancels any in-progress capture.
+
+## Buttons
+
+A 5D rocker + set/reset button (7 lines) is wired to a PCF8574T I2C IO
+expander on the shared I2C bus. `RockerButtonTask` auto-detects the
+expander's address (`0x20`-`0x27`), polls + debounces it, and pushes button
+events onto the same queue physical GPIO buttons would use.
+
+| Button | Action |
+|---|---|
+| `LEFT` / `RIGHT` | Change page (wraps around). |
+| `UP` / `DOWN` | Scroll within the active page (e.g. the Assistant page's answer text). |
+| `MIDDLE` / `SET` / `RESET` | Reserved for per-page context actions. |

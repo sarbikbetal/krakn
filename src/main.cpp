@@ -9,6 +9,7 @@
 #include "Log.h"
 #include "NetManager.h"
 #include "PageManager.h"
+#include "RockerButtonTask.h"
 #include "SensorTask.h"
 #include "SerialConsole.h"
 #include "WeatherTask.h"
@@ -74,6 +75,7 @@ void setup() {
   AssistantTask::start();
   SensorTask::start();
   WeatherTask::start();
+  RockerButtonTask::start();
   SerialConsole::start();
 
   xTaskCreatePinnedToCore(networkTask, "network", 8192, nullptr, 2, nullptr, 0);

@@ -12,7 +12,7 @@ Configurable and debuggable over Serial. Wireless OTA firmware updates.
 - STT + LLM: local, on the user's M4 MacBook — faster-whisper (STT) + LM Studio (LLM, OpenAI-compatible API), wrapped in one FastAPI companion server (`server/`).
 - ESP32 discovers the Mac server via mDNS; default hostname `darksaber.local:8000` is baked in at build time (`-DDESKMATE_SERVER_HOST` in `platformio.ini`) and overridable via the serial `SERVER` command.
 - Weather: Open-Meteo (no key). Location defaults to auto-geolocation via `ip-api.com`, overridable via serial.
-- Buttons: not wired yet. `B1` = next page (wraps). `B2` = per-page context action. Emulated now via Serial `B1`/`B2`; real GPIO buttons later reuse the same event queue.
+- Buttons: 5D rocker + set/reset wired to a PCF8574T I2C IO expander (shared I2C bus, auto-detected in `0x20-0x27`). `LEFT`/`RIGHT` = change page (wraps); `UP`/`DOWN` = scroll within a page; `MIDDLE`/`SET`/`RESET` = per-page context actions. Polled + debounced in `RockerButtonTask`, which pushes `ButtonId` onto the same event queue.
 - Config (WiFi, location, server host, VAD threshold): entered via Serial, persisted to NVS (`Preferences`). BLE/phone provisioning deferred.
 - OTA updates via `ArduinoOTA` so firmware can be flashed over WiFi.
 - LLM responses streamed end-to-end: LM Studio SSE tokens -> FastAPI plain-text chunked stream -> ESP32 reads incrementally via `HTTPClient::getStream()`, appending + auto-scrolling as tokens arrive.
@@ -21,18 +21,19 @@ Configurable and debuggable over Serial. Wireless OTA firmware updates.
 ## Hardware
 - Board: `seeed_xiao_esp32s3`, `BOARD_HAS_PSRAM`.
 - Mic (INMP441): `D8`=WS/LRCLK, `D9`=SD/DOUT (mic->ESP32), `D10`=SCK/BCLK.
-- I2C shared bus (`D4`=SDA / `D5`=SCL): SHT31 (0x44), SH110x OLED (0x3C).
+- I2C shared bus (`D4`=SDA / `D5`=SCL): SHT31 (0x44), SH110x OLED (0x3C), PCF8574T IO expander (auto-detected `0x20-0x27`) driving the 5D rocker + set/reset button.
 
 ## Firmware modules (`src/`)
 - `main.cpp` — create FreeRTOS tasks/queues, pin to cores, init Config/Network/OTA.
 - `Config.{h,cpp}` — `Preferences`/NVS wrapper (namespace `deskmate`).
 - `Log.{h,cpp}` — `Log::info/warn/err` to Serial (standing debug channel).
-- `SerialConsole.{h,cpp}` — line commands: `B1`, `B2`, `WIFI <ssid> <pass>`, `LOC <lat> <lon>` / `LOC AUTO`, `SERVER <host>`, `STATUS`, `RESET`, `HELP`.
+- `SerialConsole.{h,cpp}` — line commands: `WIFI <ssid> <pass>`, `LOC <lat> <lon>` / `LOC AUTO`, `SERVER <host>`, `STATUS`, `RESET`, `HELP`.
+- `RockerButtonTask.{h,cpp}` — polls the PCF8574T button expander, debounces, pushes `ButtonId` onto the button queue.
 - `NetManager.{h,cpp}` (namespace `Net`) — WiFi connect/retry, mDNS, NTP, resolve companion server. Named `Net`/`NetManager` to avoid clashing with the Arduino core 3.x global `Network`/`NetworkManager`.
 - `OtaManager.{h,cpp}` — `ArduinoOTA` wrapper; `[env:deskmate_ota]` uses `espota`.
 - `Display.{h,cpp}` — owns U8g2 (SH1106/SH1107 128x64 I2C) + generic word-wrap/scroll helpers.
 - `Page.h` — abstract page interface (`name/onEnter/onExit/onButton/render`).
-- `PageManager.{h,cpp}` — ordered `Page*` registry; B1 next, B2 -> page context action.
+- `PageManager.{h,cpp}` — ordered `Page*` registry; LEFT/RIGHT change page, everything else -> page context action.
 - `SensorTask.{h,cpp}` — poll SHT31 ~2s, share latest reading (mutex).
 - `WeatherTask.{h,cpp}` — ip-api.com geolocation fallback + Open-Meteo periodic fetch with caching.
 - `AudioCapture.{h,cpp}` — `driver/i2s_std.h` RX (D8/D9/D10), PSRAM ring buffer, RMS VAD endpointing.
