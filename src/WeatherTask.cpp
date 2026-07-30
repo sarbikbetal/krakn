@@ -56,7 +56,10 @@ bool fetchWeather() {
   http.setTimeout(6000);
   String url = "https://api.open-meteo.com/v1/forecast?latitude=" +
                String(g_lat, 4) + "&longitude=" + String(g_lon, 4) +
-               "&current=temperature_2m,weather_code,wind_speed_10m" +
+               "&current=temperature_2m,relative_humidity_2m,weather_code,"
+               "wind_speed_10m,wind_direction_10m,is_day"
+               "&daily=temperature_2m_max,temperature_2m_min,"
+               "precipitation_probability_max" +
                "&timezone=auto";
   if (!http.begin(client, url)) return false;
 
@@ -86,14 +89,22 @@ bool fetchWeather() {
 
   WeatherData w;
   w.tempC = doc["current"]["temperature_2m"] | NAN;
+  w.isDay = (doc["current"]["is_day"] | 1) == 1;
+  w.humidityPct = doc["current"]["relative_humidity_2m"] | NAN;
   w.windKph = doc["current"]["wind_speed_10m"] | NAN;
+  w.windDirectionDeg = doc["current"]["wind_direction_10m"] | NAN;
+  w.highC = doc["daily"]["temperature_2m_max"][0] | NAN;
+  w.lowC = doc["daily"]["temperature_2m_min"][0] | NAN;
+  w.precipProbabilityPct =
+      doc["daily"]["precipitation_probability_max"][0] | -1;
   w.weatherCode = doc["current"]["weather_code"] | -1;
   strlcpy(w.city, g_city, sizeof(w.city));
   w.valid = !isnan(w.tempC);
   w.ts = millis();
   if (w.valid) {
     State::setWeather(w);
-    Log::info("Weather: %.1fC wind %.1fkph code %d @ %s", w.tempC, w.windKph,
+    Log::info("Weather: %.1fC H%.0f L%.0f hum %.0f%% wind %.1fkph code %d @ %s",
+              w.tempC, w.highC, w.lowC, w.humidityPct, w.windKph,
               w.weatherCode, w.city);
   }
   return w.valid;

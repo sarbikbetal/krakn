@@ -35,8 +35,8 @@
     "semantic_hash": ""
   },
   "src/AppState.h": {
-    "mtime": 1785440939.447557,
-    "ast_hash": "c90a05af84e4cdb39a42b8b29238948a",
+    "mtime": 1785444560.4304123,
+    "ast_hash": "60fa6c170a7ad168449246e66e77c898",
     "semantic_hash": ""
   },
   "src/AssistantTask.cpp": {
@@ -155,9 +155,9 @@
     "semantic_hash": "a146b4db97c1a1367d1cbbfaf733746d"
   },
   "src/WeatherTask.cpp": {
-    "mtime": 1784305204.5905042,
-    "ast_hash": "a6baf5f14a70f1dd9599bf8d03e2d23c",
-    "semantic_hash": "a6baf5f14a70f1dd9599bf8d03e2d23c"
+    "mtime": 1785444565.2763884,
+    "ast_hash": "78cb362ed6a1ffad0bdc9e0444afd176",
+    "semantic_hash": ""
   },
   "src/WeatherTask.h": {
     "mtime": 1784289742.1928668,
@@ -190,9 +190,9 @@
     "semantic_hash": ""
   },
   "src/pages/WeatherPage.cpp": {
-    "mtime": 1784290325.735768,
-    "ast_hash": "8b30c9e2c053dbfc79d3f4c9d1c9ac30",
-    "semantic_hash": "8b30c9e2c053dbfc79d3f4c9d1c9ac30"
+    "mtime": 1785446981.4978466,
+    "ast_hash": "3ec651c8781331afeb837d7087341736",
+    "semantic_hash": ""
   },
   "src/pages/WeatherPage.h": {
     "mtime": 1784289914.7125964,
@@ -200,13 +200,13 @@
     "semantic_hash": "5608ef282ee94ba271e4ba8bd0b8ecfd"
   },
   "PLAN.md": {
-    "mtime": 1785442561.9431336,
-    "ast_hash": "a233eb6bf76955c222c8b93f12a1a19e",
+    "mtime": 1785444592.9271674,
+    "ast_hash": "872ce78875ae136492e683a3da8b3896",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1785442552.1082666,
-    "ast_hash": "e47e85f00fe3c320f65b08c51eaf5955",
+    "mtime": 1785444587.623901,
+    "ast_hash": "ccbf9e3c71a7967d8fcd83b672c9cbf8",
     "semantic_hash": ""
   },
   "server/README.md": {
@@ -247,6 +247,11 @@
   "src/pages/SpectrumPage.h": {
     "mtime": 1785441479.5975218,
     "ast_hash": "c2058f4f994c728392bd3e06453a75a5",
+    "semantic_hash": ""
+  },
+  "src/WeatherIcons.h": {
+    "mtime": 1785446977.4424787,
+    "ast_hash": "0933ce1ea57a5ae0cbfc8c3d779cb56b",
     "semantic_hash": ""
   }
 }

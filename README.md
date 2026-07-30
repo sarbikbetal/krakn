@@ -3,7 +3,7 @@
 A four-page desk assistant on the Seeed XIAO ESP32-S3:
 
 1. **Clock** — time/date (NTP) + SHT31 temperature & humidity
-2. **Weather** — internet weather via Open-Meteo
+2. **Weather** — compact Open-Meteo dashboard with day/night-aware WMO condition icon, Picopixel labels, temperature, high/low arrows, humidity, wind direction, and nonzero precipitation probability
 3. **Spectrum** — live INMP441 analyzer with 0–8 kHz, 0–16 kHz, and volume-history modes; volume shows current dBFS and a loudness gauge
 4. **Assistant** — no-wake-word voice assistant (records on page open, transcribes,
    and streams an LLM answer to a scrollable OLED)

@@ -3,7 +3,7 @@
 ## Overview
 A FreeRTOS-based multi-page desk device on the Seeed XIAO ESP32-S3:
 1. Clock/date + SHT31 temperature & humidity
-2. Internet weather via Open-Meteo (no API key)
+2. Internet weather via Open-Meteo (no API key): compact day/night-aware WMO condition icon, current temperature, high/low arrows, humidity, wind speed/direction, and nonzero precipitation probability
 3. Live microphone analyzer with 0–8 kHz FFT, 0–16 kHz FFT, and auto-scaled dB volume-history modes with current dBFS and a loudness gauge
 4. No-wake-word voice assistant backed by a local Mac-hosted server (faster-whisper STT + Ollama LLM), with streamed responses on a scrollable OLED
 
@@ -37,7 +37,7 @@ Configurable and debuggable over Serial. Wireless OTA firmware updates.
 - `Page.h` — abstract page interface (`name/onEnter/onExit/onButton/render`).
 - `PageManager.{h,cpp}` — ordered `Page*` registry; LEFT/RIGHT change page, everything else -> page context action.
 - `SensorTask.{h,cpp}` — poll SHT31 ~2s, share latest reading (mutex).
-- `WeatherTask.{h,cpp}` — ip-api.com geolocation fallback + Open-Meteo periodic fetch with caching.
+- `WeatherTask.{h,cpp}` — ip-api.com geolocation fallback + Open-Meteo periodic current/daily fetch with caching (temperature, day/night, humidity, wind speed/direction, high/low, precipitation probability).
 - `AudioCapture.{h,cpp}` — `driver/i2s_std.h` RX (D8/D9/D10), PSRAM buffers, RMS VAD endpointing, and exclusive raw PCM streaming for the spectrum analyzer.
 - `AssistantTask.{h,cpp}` — listen -> transcribe -> display -> streaming chat -> auto-scroll.
 - `SpectrumTask.{h,cpp}` — captures raw 256-sample microphone frames, runs `arduinoFFT`, and publishes normalized magnitudes plus unfiltered dBFS volume. `SpectrumPage` applies a user-calibrated mean-plus-variation baseline only in FFT modes.

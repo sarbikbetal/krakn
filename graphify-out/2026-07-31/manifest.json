@@ -35,8 +35,8 @@
     "semantic_hash": ""
   },
   "src/AppState.h": {
-    "mtime": 1785440939.447557,
-    "ast_hash": "c90a05af84e4cdb39a42b8b29238948a",
+    "mtime": 1785444560.4304123,
+    "ast_hash": "60fa6c170a7ad168449246e66e77c898",
     "semantic_hash": ""
   },
   "src/AssistantTask.cpp": {
@@ -155,9 +155,9 @@
     "semantic_hash": "a146b4db97c1a1367d1cbbfaf733746d"
   },
   "src/WeatherTask.cpp": {
-    "mtime": 1784305204.5905042,
-    "ast_hash": "a6baf5f14a70f1dd9599bf8d03e2d23c",
-    "semantic_hash": "a6baf5f14a70f1dd9599bf8d03e2d23c"
+    "mtime": 1785444565.2763884,
+    "ast_hash": "78cb362ed6a1ffad0bdc9e0444afd176",
+    "semantic_hash": ""
   },
   "src/WeatherTask.h": {
     "mtime": 1784289742.1928668,
@@ -180,19 +180,19 @@
     "semantic_hash": ""
   },
   "src/pages/ClockPage.cpp": {
-    "mtime": 1784307850.1502829,
-    "ast_hash": "97e94ed17c49b4008a515868862dcd05",
-    "semantic_hash": "97e94ed17c49b4008a515868862dcd05"
+    "mtime": 1785442522.3166115,
+    "ast_hash": "ddf025dd018f341c6186baeb69f1af4c",
+    "semantic_hash": ""
   },
   "src/pages/ClockPage.h": {
-    "mtime": 1784289898.43459,
-    "ast_hash": "43e03736663a0192b1a9a4581caecb3f",
-    "semantic_hash": "43e03736663a0192b1a9a4581caecb3f"
+    "mtime": 1785442519.8715048,
+    "ast_hash": "03de7f0471dc7940f197cfc30fc7521f",
+    "semantic_hash": ""
   },
   "src/pages/WeatherPage.cpp": {
-    "mtime": 1784290325.735768,
-    "ast_hash": "8b30c9e2c053dbfc79d3f4c9d1c9ac30",
-    "semantic_hash": "8b30c9e2c053dbfc79d3f4c9d1c9ac30"
+    "mtime": 1785446764.047824,
+    "ast_hash": "b8b4e42c7a062cf8322a1aef713c2f2b",
+    "semantic_hash": ""
   },
   "src/pages/WeatherPage.h": {
     "mtime": 1784289914.7125964,
@@ -200,13 +200,13 @@
     "semantic_hash": "5608ef282ee94ba271e4ba8bd0b8ecfd"
   },
   "PLAN.md": {
-    "mtime": 1785441514.1693428,
-    "ast_hash": "19b2beb14b6da8b33813a86f227bfaca",
+    "mtime": 1785444592.9271674,
+    "ast_hash": "872ce78875ae136492e683a3da8b3896",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1785441510.1842158,
-    "ast_hash": "4fff9a5b3db609167e63dcaeb182a761",
+    "mtime": 1785444587.623901,
+    "ast_hash": "ccbf9e3c71a7967d8fcd83b672c9cbf8",
     "semantic_hash": ""
   },
   "server/README.md": {
@@ -247,6 +247,11 @@
   "src/pages/SpectrumPage.h": {
     "mtime": 1785441479.5975218,
     "ast_hash": "c2058f4f994c728392bd3e06453a75a5",
+    "semantic_hash": ""
+  },
+  "src/WeatherIcons.h": {
+    "mtime": 1785446753.8337169,
+    "ast_hash": "cf2ab7869210b4ad0061414fd4d92666",
     "semantic_hash": ""
   }
 }

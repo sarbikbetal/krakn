@@ -27,9 +27,15 @@ struct SensorReading {
 
 struct WeatherData {
   bool valid = false;
+  bool isDay = true;
   uint32_t ts = 0;  // millis() of last successful fetch
   float tempC = NAN;
+  float humidityPct = NAN;
   float windKph = NAN;
+  float windDirectionDeg = NAN;
+  float highC = NAN;
+  float lowC = NAN;
+  int precipProbabilityPct = -1;
   int weatherCode = -1;  // WMO code from Open-Meteo
   char city[40] = {0};
 };
