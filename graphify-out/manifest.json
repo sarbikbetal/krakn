@@ -1,0 +1,232 @@
+{
+  ".vscode/extensions.json": {
+    "mtime": 1785436853.4855826,
+    "ast_hash": "43ab6a31f2dca728b1f1a7898608d434",
+    "semantic_hash": "43ab6a31f2dca728b1f1a7898608d434"
+  },
+  "include/Adafruit_GFX.h": {
+    "mtime": 1784307182.0239925,
+    "ast_hash": "703c35c8225dda80a18e283c144367d2",
+    "semantic_hash": "703c35c8225dda80a18e283c144367d2"
+  },
+  "include/Petme8x8.h": {
+    "mtime": 1784306991.1608424,
+    "ast_hash": "1500586b937d044d0840272b55344b93",
+    "semantic_hash": "1500586b937d044d0840272b55344b93"
+  },
+  "include/Picopixel.h": {
+    "mtime": 1784306994.1368346,
+    "ast_hash": "3f59734cfcf64378e45af575e9b97a78",
+    "semantic_hash": "3f59734cfcf64378e45af575e9b97a78"
+  },
+  "include/gfxfont.h": {
+    "mtime": 1784306622.7824817,
+    "ast_hash": "22cab2420fa3ee92b874b54c85b2e074",
+    "semantic_hash": "22cab2420fa3ee92b874b54c85b2e074"
+  },
+  "server/app.py": {
+    "mtime": 1784304660.1876948,
+    "ast_hash": "e7df949114f3afddd09b11e591809db8",
+    "semantic_hash": "e7df949114f3afddd09b11e591809db8"
+  },
+  "src/AppState.cpp": {
+    "mtime": 1784290049.9989448,
+    "ast_hash": "270e0d5ac469f6c919e710ec91d1fa44",
+    "semantic_hash": "270e0d5ac469f6c919e710ec91d1fa44"
+  },
+  "src/AppState.h": {
+    "mtime": 1784290040.524723,
+    "ast_hash": "5b7a83a1d8a7d64c360ebe08e217c475",
+    "semantic_hash": "5b7a83a1d8a7d64c360ebe08e217c475"
+  },
+  "src/AssistantTask.cpp": {
+    "mtime": 1784309072.338719,
+    "ast_hash": "cc31387e03ab05d9b94f50575bfc59b6",
+    "semantic_hash": "cc31387e03ab05d9b94f50575bfc59b6"
+  },
+  "src/AssistantTask.h": {
+    "mtime": 1784289859.8476596,
+    "ast_hash": "8b6c877a3fddc0bc90009739e0abe808",
+    "semantic_hash": "8b6c877a3fddc0bc90009739e0abe808"
+  },
+  "src/AudioCapture.cpp": {
+    "mtime": 1784304609.477906,
+    "ast_hash": "1e094d62b0d777100f09f92855f5a7e3",
+    "semantic_hash": "1e094d62b0d777100f09f92855f5a7e3"
+  },
+  "src/AudioCapture.h": {
+    "mtime": 1784289797.8333862,
+    "ast_hash": "6e7ffcd8124d39288559905eabcb4e5f",
+    "semantic_hash": "6e7ffcd8124d39288559905eabcb4e5f"
+  },
+  "src/Config.cpp": {
+    "mtime": 1784302221.0121472,
+    "ast_hash": "f04c561a6043969d95a9f4bf76291ff7",
+    "semantic_hash": "f04c561a6043969d95a9f4bf76291ff7"
+  },
+  "src/Config.h": {
+    "mtime": 1784302211.438642,
+    "ast_hash": "5827b4e48aaa3f9e1b248383ea5740b7",
+    "semantic_hash": "5827b4e48aaa3f9e1b248383ea5740b7"
+  },
+  "src/Display.cpp": {
+    "mtime": 1784305520.1222548,
+    "ast_hash": "00528b527c1d1ee98cad88de88b08f4b",
+    "semantic_hash": "00528b527c1d1ee98cad88de88b08f4b"
+  },
+  "src/Display.h": {
+    "mtime": 1784305523.8463159,
+    "ast_hash": "a2744ed766d359539558b3a76fc69999",
+    "semantic_hash": "a2744ed766d359539558b3a76fc69999"
+  },
+  "src/GfxText.cpp": {
+    "mtime": 1784306642.6769707,
+    "ast_hash": "6d5e2357d621dbe574757b0b5dd3b9c6",
+    "semantic_hash": "6d5e2357d621dbe574757b0b5dd3b9c6"
+  },
+  "src/GfxText.h": {
+    "mtime": 1784306631.0511656,
+    "ast_hash": "fd1d8fff4fb9a358963f39139c1c0c3d",
+    "semantic_hash": "fd1d8fff4fb9a358963f39139c1c0c3d"
+  },
+  "src/Log.cpp": {
+    "mtime": 1784289553.5658615,
+    "ast_hash": "e7409310de236525cbaf49d84c5bce0b",
+    "semantic_hash": "e7409310de236525cbaf49d84c5bce0b"
+  },
+  "src/Log.h": {
+    "mtime": 1784289545.528748,
+    "ast_hash": "0011fc5f7962d487b2ba76e75d77bde3",
+    "semantic_hash": "0011fc5f7962d487b2ba76e75d77bde3"
+  },
+  "src/NetManager.cpp": {
+    "mtime": 1784305142.8830369,
+    "ast_hash": "a1d0b66273e7c3c3cd1e5e7ec1db028f",
+    "semantic_hash": "a1d0b66273e7c3c3cd1e5e7ec1db028f"
+  },
+  "src/NetManager.h": {
+    "mtime": 1784305116.638934,
+    "ast_hash": "1ecc3c443d9abb3e35ac07e870205e83",
+    "semantic_hash": "1ecc3c443d9abb3e35ac07e870205e83"
+  },
+  "src/OtaManager.cpp": {
+    "mtime": 1784289635.2574618,
+    "ast_hash": "800a0e8af377a04251948d9fbebf1436",
+    "semantic_hash": "800a0e8af377a04251948d9fbebf1436"
+  },
+  "src/OtaManager.h": {
+    "mtime": 1784289627.7709627,
+    "ast_hash": "8cb496d16593a16b289f7bcdfb1bc59c",
+    "semantic_hash": "8cb496d16593a16b289f7bcdfb1bc59c"
+  },
+  "src/Page.h": {
+    "mtime": 1784289705.9589844,
+    "ast_hash": "4822d1ef5c772865567dbfc87b1e6375",
+    "semantic_hash": "4822d1ef5c772865567dbfc87b1e6375"
+  },
+  "src/PageManager.cpp": {
+    "mtime": 1784289719.567837,
+    "ast_hash": "a99585ffc81a31e15aac09abb77eb2b2",
+    "semantic_hash": "a99585ffc81a31e15aac09abb77eb2b2"
+  },
+  "src/PageManager.h": {
+    "mtime": 1784289712.2926264,
+    "ast_hash": "8d7bd5c5d8ecdd6ce2ebeb5b02f75403",
+    "semantic_hash": "8d7bd5c5d8ecdd6ce2ebeb5b02f75403"
+  },
+  "src/SensorTask.cpp": {
+    "mtime": 1784290058.270954,
+    "ast_hash": "45ff61600e889fe85d31af7efb83e672",
+    "semantic_hash": "45ff61600e889fe85d31af7efb83e672"
+  },
+  "src/SensorTask.h": {
+    "mtime": 1784289723.889299,
+    "ast_hash": "7b349932cba989735e94c4a454eb90e2",
+    "semantic_hash": "7b349932cba989735e94c4a454eb90e2"
+  },
+  "src/SerialConsole.cpp": {
+    "mtime": 1784290343.9549158,
+    "ast_hash": "e7fd60c2467479f212cbeb2e3929fedd",
+    "semantic_hash": "e7fd60c2467479f212cbeb2e3929fedd"
+  },
+  "src/SerialConsole.h": {
+    "mtime": 1784289982.9136832,
+    "ast_hash": "a146b4db97c1a1367d1cbbfaf733746d",
+    "semantic_hash": "a146b4db97c1a1367d1cbbfaf733746d"
+  },
+  "src/WeatherTask.cpp": {
+    "mtime": 1784305204.5905042,
+    "ast_hash": "a6baf5f14a70f1dd9599bf8d03e2d23c",
+    "semantic_hash": "a6baf5f14a70f1dd9599bf8d03e2d23c"
+  },
+  "src/WeatherTask.h": {
+    "mtime": 1784289742.1928668,
+    "ast_hash": "5e03afb19f3adcbc2e7bb650f3d70469",
+    "semantic_hash": "5e03afb19f3adcbc2e7bb650f3d70469"
+  },
+  "src/main.cpp": {
+    "mtime": 1785437679.129077,
+    "ast_hash": "7e6a6d22915326b2c78d3e817f33131f",
+    "semantic_hash": "7e6a6d22915326b2c78d3e817f33131f"
+  },
+  "src/pages/AssistantPage.cpp": {
+    "mtime": 1784305548.3352127,
+    "ast_hash": "8a5b3bb5d358daec84f2289bebfd4556",
+    "semantic_hash": "8a5b3bb5d358daec84f2289bebfd4556"
+  },
+  "src/pages/AssistantPage.h": {
+    "mtime": 1784289944.3543134,
+    "ast_hash": "29ecb579fbcbd190295e7c586bd78ea6",
+    "semantic_hash": "29ecb579fbcbd190295e7c586bd78ea6"
+  },
+  "src/pages/ClockPage.cpp": {
+    "mtime": 1784307850.1502829,
+    "ast_hash": "97e94ed17c49b4008a515868862dcd05",
+    "semantic_hash": "97e94ed17c49b4008a515868862dcd05"
+  },
+  "src/pages/ClockPage.h": {
+    "mtime": 1784289898.43459,
+    "ast_hash": "43e03736663a0192b1a9a4581caecb3f",
+    "semantic_hash": "43e03736663a0192b1a9a4581caecb3f"
+  },
+  "src/pages/WeatherPage.cpp": {
+    "mtime": 1784290325.735768,
+    "ast_hash": "8b30c9e2c053dbfc79d3f4c9d1c9ac30",
+    "semantic_hash": "8b30c9e2c053dbfc79d3f4c9d1c9ac30"
+  },
+  "src/pages/WeatherPage.h": {
+    "mtime": 1784289914.7125964,
+    "ast_hash": "5608ef282ee94ba271e4ba8bd0b8ecfd",
+    "semantic_hash": "5608ef282ee94ba271e4ba8bd0b8ecfd"
+  },
+  "PLAN.md": {
+    "mtime": 1784302350.554194,
+    "ast_hash": "431627101d5badf7681667abeceef10f",
+    "semantic_hash": "431627101d5badf7681667abeceef10f"
+  },
+  "README.md": {
+    "mtime": 1784303155.1363559,
+    "ast_hash": "4e9d6dcde135da2fbdc9b8d88916f313",
+    "semantic_hash": "4e9d6dcde135da2fbdc9b8d88916f313"
+  },
+  "server/README.md": {
+    "mtime": 1784304672.944366,
+    "ast_hash": "20472e5f8eb3a3e6de851ecafae004ef",
+    "semantic_hash": "20472e5f8eb3a3e6de851ecafae004ef"
+  },
+  "server/requirements.txt": {
+    "mtime": 1784290115.171495,
+    "ast_hash": "e59953fcaf9023590322ac45464532a7",
+    "semantic_hash": "e59953fcaf9023590322ac45464532a7"
+  },
+  "src/RockerButtonTask.cpp": {
+    "mtime": 1785437672.002394,
+    "ast_hash": "dfb39d90d4c27dd7bc9f079bea92ce67",
+    "semantic_hash": "dfb39d90d4c27dd7bc9f079bea92ce67"
+  },
+  "src/RockerButtonTask.h": {
+    "mtime": 1785437658.4475646,
+    "ast_hash": "51764531a47280df2cb4fc794889717b",
+    "semantic_hash": "51764531a47280df2cb4fc794889717b"
+  }
+}

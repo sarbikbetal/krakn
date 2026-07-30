@@ -27,3 +27,4 @@ models/
 Thumbs.db
 *.log
 *.swp
+graphify-out/cache/
