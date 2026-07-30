@@ -12,14 +12,17 @@
 #include "RockerButtonTask.h"
 #include "SensorTask.h"
 #include "SerialConsole.h"
+#include "SpectrumTask.h"
 #include "WeatherTask.h"
 #include "pages/AssistantPage.h"
 #include "pages/ClockPage.h"
+#include "pages/SpectrumPage.h"
 #include "pages/WeatherPage.h"
 
 namespace {
 ClockPage clockPage;
 WeatherPage weatherPage;
+SpectrumPage spectrumPage;
 AssistantPage assistantPage;
 
 // UI task: owns the display. Drains button events, then renders the active
@@ -53,7 +56,7 @@ void setup() {
   delay(200);
   Log::info("DeskMate booting...");
 
-  Wire.begin();  // shared I2C bus (SHT31 0x44, OLED 0x3C)
+  Wire.begin();  // shared I2C bus (SHT31, OLED, PCF8574T)
 
   State::begin();
   g_config.begin();
@@ -65,9 +68,10 @@ void setup() {
     Log::err("Audio capture unavailable; assistant page will error out");
   }
 
-  // Register pages (order = B1 navigation order). New pages: add here only.
+  // Register pages in LEFT/RIGHT navigation order. New pages: add here only.
   g_pages.add(&clockPage);
   g_pages.add(&weatherPage);
+  g_pages.add(&spectrumPage);
   g_pages.add(&assistantPage);
   g_pages.begin();
 
@@ -75,6 +79,7 @@ void setup() {
   AssistantTask::start();
   SensorTask::start();
   WeatherTask::start();
+  SpectrumTask::start();
   RockerButtonTask::start();
   SerialConsole::start();
 

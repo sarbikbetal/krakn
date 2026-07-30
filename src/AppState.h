@@ -34,6 +34,14 @@ struct WeatherData {
   char city[40] = {0};
 };
 
+// One 256-sample FFT at 32 kHz yields 128 usable magnitudes from 0 through
+// 16 kHz, covering the INMP441's approximately 15 kHz response range.
+// Values are normalized to 0.0-1.0 for direct display rendering.
+struct SpectrumReading {
+  float bins[128] = {0};
+  bool valid = false;
+};
+
 // Voice assistant phases, rendered by AssistantPage.
 enum AssistantPhase : uint8_t {
   AS_IDLE,
@@ -62,6 +70,9 @@ SensorReading sensor();
 
 void setWeather(const WeatherData &w);
 WeatherData weather();
+
+void setSpectrum(const SpectrumReading &s);
+SpectrumReading spectrum();
 
 // Assistant state is mutated field-by-field, so expose lock/unlock plus a
 // direct reference for the owning code paths.

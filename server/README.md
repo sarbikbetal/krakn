@@ -48,7 +48,7 @@ curl http://<your-mac-ip>:8000/health
 
 ## Endpoints
 
-- `POST /transcribe` — raw WAV body (16 kHz / 16-bit / mono) -> `{"text": "..."}`
+- `POST /transcribe` — raw WAV body (32 kHz / 16-bit / mono) -> `{"text": "..."}`
 - `POST /chat` — `{"prompt": "..."}` -> streamed `text/plain` answer tokens
 - `GET /health` — sanity check
 

@@ -9,10 +9,12 @@ void i2cUnlock() { xSemaphoreGive(g_i2cMutex); }
 namespace {
 SemaphoreHandle_t sensorMtx = nullptr;
 SemaphoreHandle_t weatherMtx = nullptr;
+SemaphoreHandle_t spectrumMtx = nullptr;
 SemaphoreHandle_t assistantMtx = nullptr;
 
 SensorReading sensorData;
 WeatherData weatherDataStore;
+SpectrumReading spectrumData;
 AssistantState assistantData;
 
 inline void take(SemaphoreHandle_t m) { xSemaphoreTake(m, portMAX_DELAY); }
@@ -24,6 +26,7 @@ namespace State {
 void begin() {
   sensorMtx = xSemaphoreCreateMutex();
   weatherMtx = xSemaphoreCreateMutex();
+  spectrumMtx = xSemaphoreCreateMutex();
   assistantMtx = xSemaphoreCreateMutex();
   g_i2cMutex = xSemaphoreCreateMutex();
 }
@@ -51,6 +54,19 @@ WeatherData weather() {
   take(weatherMtx);
   WeatherData copy = weatherDataStore;
   give(weatherMtx);
+  return copy;
+}
+
+void setSpectrum(const SpectrumReading &s) {
+  take(spectrumMtx);
+  spectrumData = s;
+  give(spectrumMtx);
+}
+
+SpectrumReading spectrum() {
+  take(spectrumMtx);
+  SpectrumReading copy = spectrumData;
+  give(spectrumMtx);
   return copy;
 }
 

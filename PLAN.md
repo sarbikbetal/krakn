@@ -4,7 +4,8 @@
 A FreeRTOS-based multi-page desk device on the Seeed XIAO ESP32-S3:
 1. Clock/date + SHT31 temperature & humidity
 2. Internet weather via Open-Meteo (no API key)
-3. No-wake-word voice assistant backed by a local Mac-hosted server (faster-whisper STT + Ollama LLM), with streamed responses on a scrollable OLED
+3. Live microphone spectrum analyzer with a pause/resume line graph
+4. No-wake-word voice assistant backed by a local Mac-hosted server (faster-whisper STT + Ollama LLM), with streamed responses on a scrollable OLED
 
 Configurable and debuggable over Serial. Wireless OTA firmware updates.
 
@@ -12,11 +13,12 @@ Configurable and debuggable over Serial. Wireless OTA firmware updates.
 - STT + LLM: local, on the user's M4 MacBook — faster-whisper (STT) + LM Studio (LLM, OpenAI-compatible API), wrapped in one FastAPI companion server (`server/`).
 - ESP32 discovers the Mac server via mDNS; default hostname `darksaber.local:8000` is baked in at build time (`-DDESKMATE_SERVER_HOST` in `platformio.ini`) and overridable via the serial `SERVER` command.
 - Weather: Open-Meteo (no key). Location defaults to auto-geolocation via `ip-api.com`, overridable via serial.
-- Buttons: 5D rocker + set/reset wired to a PCF8574T I2C IO expander (shared I2C bus, auto-detected in `0x20-0x27`). `LEFT`/`RIGHT` = change page (wraps); `UP`/`DOWN` = scroll within a page; `MIDDLE`/`SET`/`RESET` = per-page context actions. Polled + debounced in `RockerButtonTask`, which pushes `ButtonId` onto the same event queue.
+- Buttons: 5D rocker + set/reset wired to a PCF8574T I2C IO expander (shared I2C bus, auto-detected in `0x20-0x27`). `LEFT`/`RIGHT` = change page (wraps); `UP`/`DOWN` = scroll within a page; `MIDDLE` pauses/resumes the Spectrum page; `SET`/`RESET` remain per-page context actions. Polled + debounced in `RockerButtonTask`, which pushes `ButtonId` onto the same event queue.
 - Config (WiFi, location, server host, VAD threshold): entered via Serial, persisted to NVS (`Preferences`). BLE/phone provisioning deferred.
 - OTA updates via `ArduinoOTA` so firmware can be flashed over WiFi.
 - LLM responses streamed end-to-end: LM Studio SSE tokens -> FastAPI plain-text chunked stream -> ESP32 reads incrementally via `HTTPClient::getStream()`, appending + auto-scrolling as tokens arrive.
 - Latest firmware: `platformio.ini` uses the community `pioarduino` fork of platform-espressif32 (stable release = Arduino-ESP32 core 3.x / ESP-IDF 5.x), because official PlatformIO does not support core 3.x. Audio uses the new `driver/i2s_std.h`. All libs pinned to latest.
+- Spectrum analysis uses `kosme/arduinoFFT` with 256 samples at 32 kHz (128 display bins from 0 to 16 kHz), covering the INMP441's approximately 15 kHz response range.
 
 ## Hardware
 - Board: `seeed_xiao_esp32s3`, `BOARD_HAS_PSRAM`.
@@ -36,9 +38,10 @@ Configurable and debuggable over Serial. Wireless OTA firmware updates.
 - `PageManager.{h,cpp}` — ordered `Page*` registry; LEFT/RIGHT change page, everything else -> page context action.
 - `SensorTask.{h,cpp}` — poll SHT31 ~2s, share latest reading (mutex).
 - `WeatherTask.{h,cpp}` — ip-api.com geolocation fallback + Open-Meteo periodic fetch with caching.
-- `AudioCapture.{h,cpp}` — `driver/i2s_std.h` RX (D8/D9/D10), PSRAM ring buffer, RMS VAD endpointing.
+- `AudioCapture.{h,cpp}` — `driver/i2s_std.h` RX (D8/D9/D10), PSRAM buffers, RMS VAD endpointing, and exclusive raw PCM streaming for the spectrum analyzer.
 - `AssistantTask.{h,cpp}` — listen -> transcribe -> display -> streaming chat -> auto-scroll.
-- Pages: `ClockPage`, `WeatherPage`, `AssistantPage`.
+- `SpectrumTask.{h,cpp}` — captures 256-sample microphone frames, learns and suppresses the idle noise floor, runs `arduinoFFT`, and publishes normalized magnitudes.
+- Pages: `ClockPage`, `WeatherPage`, `SpectrumPage`, `AssistantPage`.
 
 ## Companion server (`server/`)
 - `app.py` — FastAPI:

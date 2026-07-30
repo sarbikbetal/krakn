@@ -1,6 +1,6 @@
 {
   ".vscode/extensions.json": {
-    "mtime": 1785436853.4855826,
+    "mtime": 1785439374.1850069,
     "ast_hash": "43ab6a31f2dca728b1f1a7898608d434",
     "semantic_hash": "43ab6a31f2dca728b1f1a7898608d434"
   },
@@ -30,14 +30,14 @@
     "semantic_hash": "e7df949114f3afddd09b11e591809db8"
   },
   "src/AppState.cpp": {
-    "mtime": 1784290049.9989448,
-    "ast_hash": "270e0d5ac469f6c919e710ec91d1fa44",
-    "semantic_hash": "270e0d5ac469f6c919e710ec91d1fa44"
+    "mtime": 1785439235.2306185,
+    "ast_hash": "e29cd39797036e3f3f2b2bc7db0a5d1b",
+    "semantic_hash": ""
   },
   "src/AppState.h": {
-    "mtime": 1784290040.524723,
-    "ast_hash": "5b7a83a1d8a7d64c360ebe08e217c475",
-    "semantic_hash": "5b7a83a1d8a7d64c360ebe08e217c475"
+    "mtime": 1785439787.6604629,
+    "ast_hash": "0d08ec162807d0a8a0e6fe145c29cf70",
+    "semantic_hash": ""
   },
   "src/AssistantTask.cpp": {
     "mtime": 1784309072.338719,
@@ -50,14 +50,14 @@
     "semantic_hash": "8b6c877a3fddc0bc90009739e0abe808"
   },
   "src/AudioCapture.cpp": {
-    "mtime": 1784304609.477906,
-    "ast_hash": "1e094d62b0d777100f09f92855f5a7e3",
-    "semantic_hash": "1e094d62b0d777100f09f92855f5a7e3"
+    "mtime": 1785439743.1481006,
+    "ast_hash": "66ac8f8df9aa7a8241dd95fed7eb5b09",
+    "semantic_hash": ""
   },
   "src/AudioCapture.h": {
-    "mtime": 1784289797.8333862,
-    "ast_hash": "6e7ffcd8124d39288559905eabcb4e5f",
-    "semantic_hash": "6e7ffcd8124d39288559905eabcb4e5f"
+    "mtime": 1785439748.6277642,
+    "ast_hash": "fd106dfc845f6c962f7187cdc89e3036",
+    "semantic_hash": ""
   },
   "src/Config.cpp": {
     "mtime": 1784302221.0121472,
@@ -120,19 +120,19 @@
     "semantic_hash": "8cb496d16593a16b289f7bcdfb1bc59c"
   },
   "src/Page.h": {
-    "mtime": 1784289705.9589844,
-    "ast_hash": "4822d1ef5c772865567dbfc87b1e6375",
-    "semantic_hash": "4822d1ef5c772865567dbfc87b1e6375"
+    "mtime": 1785438382.3992472,
+    "ast_hash": "fb09137ee4a64fde1eaf00c422d07320",
+    "semantic_hash": ""
   },
   "src/PageManager.cpp": {
-    "mtime": 1784289719.567837,
-    "ast_hash": "a99585ffc81a31e15aac09abb77eb2b2",
-    "semantic_hash": "a99585ffc81a31e15aac09abb77eb2b2"
+    "mtime": 1785438392.1004694,
+    "ast_hash": "734b4f74bc48f7802de265eb977b2074",
+    "semantic_hash": ""
   },
   "src/PageManager.h": {
-    "mtime": 1784289712.2926264,
-    "ast_hash": "8d7bd5c5d8ecdd6ce2ebeb5b02f75403",
-    "semantic_hash": "8d7bd5c5d8ecdd6ce2ebeb5b02f75403"
+    "mtime": 1785438386.6748233,
+    "ast_hash": "6a5568935f155bbe86b268f981efa9ec",
+    "semantic_hash": ""
   },
   "src/SensorTask.cpp": {
     "mtime": 1784290058.270954,
@@ -145,9 +145,9 @@
     "semantic_hash": "7b349932cba989735e94c4a454eb90e2"
   },
   "src/SerialConsole.cpp": {
-    "mtime": 1784290343.9549158,
-    "ast_hash": "e7fd60c2467479f212cbeb2e3929fedd",
-    "semantic_hash": "e7fd60c2467479f212cbeb2e3929fedd"
+    "mtime": 1785438418.1211896,
+    "ast_hash": "6804881a6f8d31d4fe1556e067b7a99d",
+    "semantic_hash": ""
   },
   "src/SerialConsole.h": {
     "mtime": 1784289982.9136832,
@@ -165,19 +165,19 @@
     "semantic_hash": "5e03afb19f3adcbc2e7bb650f3d70469"
   },
   "src/main.cpp": {
-    "mtime": 1785437679.129077,
-    "ast_hash": "7e6a6d22915326b2c78d3e817f33131f",
-    "semantic_hash": "7e6a6d22915326b2c78d3e817f33131f"
+    "mtime": 1785439271.5886085,
+    "ast_hash": "9fce429b197dcc576de7de775af763c7",
+    "semantic_hash": ""
   },
   "src/pages/AssistantPage.cpp": {
-    "mtime": 1784305548.3352127,
-    "ast_hash": "8a5b3bb5d358daec84f2289bebfd4556",
-    "semantic_hash": "8a5b3bb5d358daec84f2289bebfd4556"
+    "mtime": 1785438404.5599823,
+    "ast_hash": "c26446a20428b1f3542f0a41efac801b",
+    "semantic_hash": ""
   },
   "src/pages/AssistantPage.h": {
-    "mtime": 1784289944.3543134,
-    "ast_hash": "29ecb579fbcbd190295e7c586bd78ea6",
-    "semantic_hash": "29ecb579fbcbd190295e7c586bd78ea6"
+    "mtime": 1785438396.7232819,
+    "ast_hash": "47c8a86bfcd736f1aec64d9638415d99",
+    "semantic_hash": ""
   },
   "src/pages/ClockPage.cpp": {
     "mtime": 1784307850.1502829,
@@ -200,19 +200,19 @@
     "semantic_hash": "5608ef282ee94ba271e4ba8bd0b8ecfd"
   },
   "PLAN.md": {
-    "mtime": 1784302350.554194,
-    "ast_hash": "431627101d5badf7681667abeceef10f",
-    "semantic_hash": "431627101d5badf7681667abeceef10f"
+    "mtime": 1785439793.0769277,
+    "ast_hash": "1f67d4d430efd22c4d8ff80d619bc74a",
+    "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1784303155.1363559,
-    "ast_hash": "4e9d6dcde135da2fbdc9b8d88916f313",
-    "semantic_hash": "4e9d6dcde135da2fbdc9b8d88916f313"
+    "mtime": 1785439283.476668,
+    "ast_hash": "e51a03c7d9f0c6846bdace591ee5cf6b",
+    "semantic_hash": ""
   },
   "server/README.md": {
-    "mtime": 1784304672.944366,
-    "ast_hash": "20472e5f8eb3a3e6de851ecafae004ef",
-    "semantic_hash": "20472e5f8eb3a3e6de851ecafae004ef"
+    "mtime": 1785439798.288638,
+    "ast_hash": "00c88078554bf85c41ec53177311fd82",
+    "semantic_hash": ""
   },
   "server/requirements.txt": {
     "mtime": 1784290115.171495,
@@ -220,13 +220,33 @@
     "semantic_hash": "e59953fcaf9023590322ac45464532a7"
   },
   "src/RockerButtonTask.cpp": {
-    "mtime": 1785437672.002394,
-    "ast_hash": "dfb39d90d4c27dd7bc9f079bea92ce67",
-    "semantic_hash": "dfb39d90d4c27dd7bc9f079bea92ce67"
+    "mtime": 1785438438.5155997,
+    "ast_hash": "41f0484100c6763c7fc7540359876b27",
+    "semantic_hash": ""
   },
   "src/RockerButtonTask.h": {
-    "mtime": 1785437658.4475646,
-    "ast_hash": "51764531a47280df2cb4fc794889717b",
-    "semantic_hash": "51764531a47280df2cb4fc794889717b"
+    "mtime": 1785438423.3958957,
+    "ast_hash": "14422c190b27b229b763781703a0d5ab",
+    "semantic_hash": ""
+  },
+  "src/SpectrumTask.cpp": {
+    "mtime": 1785439760.8992326,
+    "ast_hash": "b3732403f8ae9407cb52130dd109919c",
+    "semantic_hash": ""
+  },
+  "src/SpectrumTask.h": {
+    "mtime": 1785439245.9493184,
+    "ast_hash": "df6635951a316619b92e1ccd0e0bd60b",
+    "semantic_hash": ""
+  },
+  "src/pages/SpectrumPage.cpp": {
+    "mtime": 1785439769.4359276,
+    "ast_hash": "36281315547f7a3e8b6cf78ea8bf8bf7",
+    "semantic_hash": ""
+  },
+  "src/pages/SpectrumPage.h": {
+    "mtime": 1785439260.7161853,
+    "ast_hash": "4a564150131b6443bfd1d23b8603f5dc",
+    "semantic_hash": ""
   }
 }

@@ -1,10 +1,11 @@
 # DeskMate
 
-A three-page desk assistant on the Seeed XIAO ESP32-S3:
+A four-page desk assistant on the Seeed XIAO ESP32-S3:
 
 1. **Clock** — time/date (NTP) + SHT31 temperature & humidity
 2. **Weather** — internet weather via Open-Meteo
-3. **Assistant** — no-wake-word voice assistant (records on page open, transcribes,
+3. **Spectrum** — live INMP441 microphone FFT shown as a frequency/magnitude line graph
+4. **Assistant** — no-wake-word voice assistant (records on page open, transcribes,
    and streams an LLM answer to a scrollable OLED)
 
 For architecture details see [PLAN.md](PLAN.md). For the Mac companion server
@@ -68,4 +69,5 @@ events onto the same queue physical GPIO buttons would use.
 |---|---|
 | `LEFT` / `RIGHT` | Change page (wraps around). |
 | `UP` / `DOWN` | Scroll within the active page (e.g. the Assistant page's answer text). |
-| `MIDDLE` / `SET` / `RESET` | Reserved for per-page context actions. |
+| `MIDDLE` | Pause or resume the live Spectrum page graph. |
+| `SET` / `RESET` | Reserved for per-page context actions. |
