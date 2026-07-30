@@ -68,9 +68,74 @@ void formatTime(char *timeStr, size_t tn, char *ampm, size_t an, char *dateStr,
   strftime(yr, sizeof(yr), "%y", &tmv);
   snprintf(dateStr, dn, "%s, %d %s '%s", wd, tmv.tm_mday, mo, yr);
 }
+
+int daysInMonth(int year, int month) {
+  static constexpr int DAYS[] = {31, 28, 31, 30, 31, 30,
+                                 31, 31, 30, 31, 30, 31};
+  if (month != 1) return DAYS[month];
+  bool leap = (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
+  return leap ? 29 : 28;
+}
+
+void drawCalendar(U8G2 &gfx) {
+  gfx.clearBuffer();
+  gfx.setFont(u8g2_font_6x10_tf);
+  if (!Net::timeValid()) {
+    gfx.drawStr(12, 32, "Calendar syncing...");
+    gfx.sendBuffer();
+    return;
+  }
+
+  time_t now = time(nullptr);
+  struct tm tmv;
+  localtime_r(&now, &tmv);
+
+  char title[20];
+  strftime(title, sizeof(title), "%B %Y", &tmv);
+  gfx.drawStr((gfx.getDisplayWidth() - gfx.getStrWidth(title)) / 2, 8, title);
+  gfx.drawHLine(0, 10, gfx.getDisplayWidth());
+
+  static constexpr char DAYS[] = "SMTWTFS";
+  constexpr int COLUMN_WIDTH = 18;
+  constexpr int GRID_TOP = 20;
+  constexpr int ROW_HEIGHT = 7;
+  gfx.setFont(u8g2_font_5x7_tf);
+  for (int col = 0; col < 7; col++) {
+    char day[2] = {DAYS[col], '\0'};
+    int x = col * COLUMN_WIDTH +
+            (COLUMN_WIDTH - gfx.getStrWidth(day)) / 2;
+    gfx.drawStr(x, 18, day);
+  }
+
+  int firstWeekday = tmv.tm_wday - ((tmv.tm_mday - 1) % 7);
+  if (firstWeekday < 0) firstWeekday += 7;
+  int monthDays = daysInMonth(tmv.tm_year + 1900, tmv.tm_mon);
+  for (int day = 1; day <= monthDays; day++) {
+    int slot = firstWeekday + day - 1;
+    int row = slot / 7;
+    int col = slot % 7;
+    int x = col * COLUMN_WIDTH;
+    int y = GRID_TOP + row * ROW_HEIGHT;
+    if (day == tmv.tm_mday) gfx.drawFrame(x, y, COLUMN_WIDTH, ROW_HEIGHT);
+
+    char number[3];
+    snprintf(number, sizeof(number), "%d", day);
+    gfx.drawStr(x + (COLUMN_WIDTH - gfx.getStrWidth(number)) / 2,
+                y + ROW_HEIGHT - 1, number);
+  }
+  gfx.sendBuffer();
+}
 }  // namespace
 
+void ClockPage::onButton(ButtonId btn) {
+  if (btn == BTN_UP || btn == BTN_DOWN) showCalendar_ = !showCalendar_;
+}
+
 void ClockPage::render(U8G2 &gfx) {
+  if (showCalendar_) {
+    drawCalendar(gfx);
+    return;
+  }
   gfx.clearBuffer();
 
   char timeStr[8], ampm[3], dateStr[28];

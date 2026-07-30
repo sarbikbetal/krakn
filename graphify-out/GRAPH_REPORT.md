@@ -1,16 +1,16 @@
 # Graph Report - deskmate  (2026-07-31)
 
 ## Corpus Check
-- 49 files · ~14,939 words
+- 49 files · ~15,257 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 333 nodes · 554 edges · 17 communities (16 shown, 1 thin omitted)
-- Extraction: 92% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 40 edges (avg confidence: 0.84)
+- 339 nodes · 564 edges · 16 communities (15 shown, 1 thin omitted)
+- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 40 edges (avg confidence: 0.84)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `edb4402c`
+- Built from commit: `0f7bf1c3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -27,7 +27,6 @@
 - app.py
 - NetManager.cpp
 - RockerButtonTask.cpp
-- AssistantPage.cpp
 - SpectrumPage
 - AssistantState
 - Log.cpp
@@ -42,8 +41,8 @@
 6. `give()` - 10 edges
 7. `AssistantState` - 10 edges
 8. `WeatherData` - 9 edges
-9. `SensorReading` - 8 edges
-10. `SpectrumReading` - 8 edges
+9. `render` - 9 edges
+10. `SensorReading` - 8 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `requests>=2.31` --semantically_similar_to--> `ip-api.com auto-geolocation`  [AMBIGUOUS] [semantically similar]
@@ -65,7 +64,7 @@
 - **Firmware pages implementing the Page interface** — plan_page_interface, plan_clockpage, plan_weatherpage, plan_assistantpage, plan_pagemanager_module [INFERRED 0.85]
 - **Server discovery & configuration flow (mDNS + serial + NVS)** — plan_mdns_discovery, plan_netmanager_module, plan_serialconsole_module, plan_config_module, plan_nvs_keys [INFERRED 0.85]
 
-## Communities (17 total, 1 thin omitted)
+## Communities (16 total, 1 thin omitted)
 
 ### Community 0 - "AppState.cpp"
 Cohesion: 0.11
@@ -76,24 +75,24 @@ Cohesion: 0.06
 Nodes (49): server/app.py (FastAPI), AssistantPage, AssistantTask.{h,cpp}, AudioCapture.{h,cpp}, Button event queue (B1/B2, Serial-emulated), POST /chat endpoint, ClockPage, FastAPI companion server (server/) (+41 more)
 
 ### Community 2 - "Page"
-Cohesion: 0.12
-Nodes (16): ButtonId, Page, name, render, ButtonId, U8G2, PageManager, add (+8 more)
+Cohesion: 0.09
+Nodes (21): ButtonId, Page, name, render, ButtonId, U8G2, PageManager, add (+13 more)
 
 ### Community 3 - "AudioCapture.cpp"
-Cohesion: 0.24
+Cohesion: 0.27
 Nodes (6): convertSample(), frameRms(), readFrame(), record(), streamRead(), writeWavHeader()
 
 ### Community 4 - "main.cpp"
-Cohesion: 0.08
-Nodes (11): String, handleLine(), printHelp(), printStatus(), task(), publishSpectrum(), sampleRms(), task() (+3 more)
+Cohesion: 0.09
+Nodes (12): AssistantPage, onButton, onEnter, onExit, render, ButtonId, String, U8G2 (+4 more)
 
 ### Community 5 - "Config"
 Cohesion: 0.18
 Nodes (12): Config, begin, locAuto_, reset, save, setLocationAuto, setLocationManual, setServerHost (+4 more)
 
 ### Community 6 - "ClockPage.cpp"
-Cohesion: 0.18
-Nodes (10): GFXfont, U8G2, drawGfxText(), gfxStrWidth(), ClockPage, render, U8G2, drawGfxBitmap() (+2 more)
+Cohesion: 0.13
+Nodes (15): GFXfont, U8G2, drawGfxText(), gfxStrWidth(), ClockPage, onButton, render, showCalendar_ (+7 more)
 
 ### Community 7 - "AssistantTask.cpp"
 Cohesion: 0.24
@@ -108,16 +107,12 @@ Cohesion: 0.17
 Nodes (16): get, on_event, post, Request, chat(), get_model(), health(), local_ip() (+8 more)
 
 ### Community 10 - "NetManager.cpp"
-Cohesion: 0.22
-Nodes (11): IPAddress, begin(), String, localIp(), loop(), onConnected(), reconnect(), resolveServer() (+3 more)
+Cohesion: 0.12
+Nodes (14): IPAddress, begin(), String, localIp(), loop(), onConnected(), reconnect(), resolveServer() (+6 more)
 
 ### Community 11 - "RockerButtonTask.cpp"
 Cohesion: 0.24
 Nodes (10): i2cLock(), i2cUnlock(), uiTask(), buttonName(), ButtonId, pushButton(), readPort(), scanForExpander() (+2 more)
-
-### Community 12 - "AssistantPage.cpp"
-Cohesion: 0.22
-Nodes (9): AssistantPage, onButton, onEnter, onExit, render, ButtonId, String, U8G2 (+1 more)
 
 ### Community 13 - "SpectrumPage"
 Cohesion: 0.11
@@ -138,7 +133,7 @@ Nodes (5): err(), info(), vlog(), warn(), va_list
   server/README.md · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **51 isolated node(s):** `tempC`, `humidity`, `valid`, `ts`, `valid` (+46 more)
+- **52 isolated node(s):** `tempC`, `humidity`, `valid`, `ts`, `valid` (+47 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -149,13 +144,13 @@ _Questions this graph is uniquely positioned to answer:_
   _Edge tagged AMBIGUOUS (relation: semantically_similar_to) - confidence is low._
 - **What is the exact relationship between `pioarduino fork of platform-espressif32` and `Environment variable configuration (DESKMATE_*)`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
-- **Why does `SpectrumPage` connect `SpectrumPage` to `Page`, `main.cpp`?**
-  _High betweenness centrality (0.083) - this node is a cross-community bridge._
-- **Why does `Page` connect `Page` to `main.cpp`, `ClockPage.cpp`, `Display.cpp`, `AssistantPage.cpp`, `SpectrumPage`?**
-  _High betweenness centrality (0.068) - this node is a cross-community bridge._
-- **Why does `Config` connect `Config` to `AudioCapture.cpp`?**
-  _High betweenness centrality (0.051) - this node is a cross-community bridge._
+- **Why does `SpectrumPage` connect `SpectrumPage` to `Page`?**
+  _High betweenness centrality (0.082) - this node is a cross-community bridge._
+- **Why does `Page` connect `Page` to `Display.cpp`, `main.cpp`, `SpectrumPage`, `ClockPage.cpp`?**
+  _High betweenness centrality (0.071) - this node is a cross-community bridge._
 - **What connects `tempC`, `humidity`, `valid` to the rest of the system?**
-  _51 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _52 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `AppState.cpp` be split into smaller, more focused modules?**
   _Cohesion score 0.10752688172043011 - nodes in this community are weakly interconnected._
+- **Should `server/app.py (FastAPI)` be split into smaller, more focused modules?**
+  _Cohesion score 0.058673469387755105 - nodes in this community are weakly interconnected._

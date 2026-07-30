@@ -68,7 +68,7 @@ events onto the same queue physical GPIO buttons would use.
 | Button | Action |
 |---|---|
 | `LEFT` / `RIGHT` | Change page (wraps around). |
-| `UP` / `DOWN` | Scroll within text pages; on the Spectrum page, cycle 0–8 kHz FFT, 0–16 kHz FFT, and volume-history modes. |
+| `UP` / `DOWN` | On the Clock page, toggle this month's calendar; scroll within text pages; on the Spectrum page, cycle 0–8 kHz FFT, 0–16 kHz FFT, and volume-history modes. |
 | `MIDDLE` | Pause or resume the live Spectrum page graph. |
 | `SET` | In Spectrum FFT modes, sample about two seconds of ambient sound and replace the baseline; `CAL` is shown while sampling. |
 | `RESET` | In Spectrum FFT modes, remove the captured baseline. |

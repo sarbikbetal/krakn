@@ -1,7 +1,7 @@
 # Graph Report - deskmate  (2026-07-31)
 
 ## Corpus Check
-- 49 files · ~14,916 words
+- 49 files · ~14,939 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary

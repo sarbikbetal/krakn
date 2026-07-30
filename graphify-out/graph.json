@@ -960,8 +960,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_assistanttask_h_src_assistanttask",
-      "community": 12,
-      "community_name": "AssistantPage.cpp",
+      "community": 4,
+      "community_name": "main.cpp",
       "norm_label": "assistanttask.h"
     },
     {
@@ -1125,8 +1125,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_config_h_src_config",
-      "community": 3,
-      "community_name": "AudioCapture.cpp",
+      "community": 5,
+      "community_name": "Config",
       "norm_label": "config.h"
     },
     {
@@ -1598,8 +1598,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_log_h_src_log",
-      "community": 4,
-      "community_name": "main.cpp",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "log.h"
     },
     {
@@ -1785,8 +1785,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_otamanager_cpp_src_otamanager",
-      "community": 4,
-      "community_name": "main.cpp",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "otamanager.cpp"
     },
     {
@@ -1796,8 +1796,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "src_otamanager_begin",
-      "community": 4,
-      "community_name": "main.cpp",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "begin()"
     },
     {
@@ -1807,8 +1807,8 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "src_otamanager_loop",
-      "community": 4,
-      "community_name": "main.cpp",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "loop()"
     },
     {
@@ -1818,8 +1818,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_otamanager_h_src_otamanager",
-      "community": 4,
-      "community_name": "main.cpp",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "otamanager.h"
     },
     {
@@ -1829,8 +1829,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_page",
-      "community": 4,
-      "community_name": "main.cpp",
+      "community": 2,
+      "community_name": "Page",
       "norm_label": "page.h"
     },
     {
@@ -1961,8 +1961,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_pagemanager_h_src_pagemanager",
-      "community": 4,
-      "community_name": "main.cpp",
+      "community": 2,
+      "community_name": "Page",
       "norm_label": "pagemanager.h"
     },
     {
@@ -2236,8 +2236,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_serialconsole_cpp_src_serialconsole",
-      "community": 4,
-      "community_name": "main.cpp",
+      "community": 2,
+      "community_name": "Page",
       "norm_label": "serialconsole.cpp"
     },
     {
@@ -2247,8 +2247,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "src_serialconsole_printhelp",
-      "community": 4,
-      "community_name": "main.cpp",
+      "community": 2,
+      "community_name": "Page",
       "norm_label": "printhelp()"
     },
     {
@@ -2258,8 +2258,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "src_serialconsole_printstatus",
-      "community": 4,
-      "community_name": "main.cpp",
+      "community": 2,
+      "community_name": "Page",
       "norm_label": "printstatus()"
     },
     {
@@ -2269,8 +2269,8 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "src_serialconsole_handleline",
-      "community": 4,
-      "community_name": "main.cpp",
+      "community": 2,
+      "community_name": "Page",
       "norm_label": "handleline()"
     },
     {
@@ -2280,8 +2280,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_serialconsole_cpp_string",
-      "community": 4,
-      "community_name": "main.cpp",
+      "community": 2,
+      "community_name": "Page",
       "norm_label": "string"
     },
     {
@@ -2291,8 +2291,8 @@
       "source_location": "L115",
       "_origin": "ast",
       "id": "src_serialconsole_task",
-      "community": 4,
-      "community_name": "main.cpp",
+      "community": 2,
+      "community_name": "Page",
       "norm_label": "task()"
     },
     {
@@ -2302,8 +2302,8 @@
       "source_location": "L137",
       "_origin": "ast",
       "id": "src_serialconsole_start",
-      "community": 4,
-      "community_name": "main.cpp",
+      "community": 2,
+      "community_name": "Page",
       "norm_label": "start()"
     },
     {
@@ -2412,8 +2412,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_weathertask_cpp_src_weathertask",
-      "community": 4,
-      "community_name": "main.cpp",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "weathertask.cpp"
     },
     {
@@ -2423,8 +2423,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "src_weathertask_geolocate",
-      "community": 4,
-      "community_name": "main.cpp",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "geolocate()"
     },
     {
@@ -2434,8 +2434,8 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "src_weathertask_fetchweather",
-      "community": 4,
-      "community_name": "main.cpp",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "fetchweather()"
     },
     {
@@ -2445,8 +2445,8 @@
       "source_location": "L102",
       "_origin": "ast",
       "id": "src_weathertask_task",
-      "community": 4,
-      "community_name": "main.cpp",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "task()"
     },
     {
@@ -2456,8 +2456,8 @@
       "source_location": "L128",
       "_origin": "ast",
       "id": "src_weathertask_start",
-      "community": 4,
-      "community_name": "main.cpp",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "start()"
     },
     {
@@ -2467,8 +2467,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_weathertask_h_src_weathertask",
-      "community": 4,
-      "community_name": "main.cpp",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "weathertask.h"
     },
     {
@@ -2533,8 +2533,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_pages_assistantpage_cpp_src_pages_assistantpage",
-      "community": 12,
-      "community_name": "AssistantPage.cpp",
+      "community": 4,
+      "community_name": "main.cpp",
       "norm_label": "assistantpage.cpp"
     },
     {
@@ -2544,8 +2544,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "src_pages_assistantpage_dots",
-      "community": 12,
-      "community_name": "AssistantPage.cpp",
+      "community": 4,
+      "community_name": "main.cpp",
       "norm_label": "dots()"
     },
     {
@@ -2555,8 +2555,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_pages_assistantpage_cpp_string",
-      "community": 12,
-      "community_name": "AssistantPage.cpp",
+      "community": 4,
+      "community_name": "main.cpp",
       "norm_label": "string"
     },
     {
@@ -2566,8 +2566,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_pages_assistantpage_cpp_buttonid",
-      "community": 12,
-      "community_name": "AssistantPage.cpp",
+      "community": 4,
+      "community_name": "main.cpp",
       "norm_label": "buttonid"
     },
     {
@@ -2577,8 +2577,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_pages_assistantpage_cpp_u8g2",
-      "community": 12,
-      "community_name": "AssistantPage.cpp",
+      "community": 4,
+      "community_name": "main.cpp",
       "norm_label": "u8g2"
     },
     {
@@ -2588,8 +2588,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_pages_assistantpage_h_src_pages_assistantpage",
-      "community": 12,
-      "community_name": "AssistantPage.cpp",
+      "community": 4,
+      "community_name": "main.cpp",
       "norm_label": "assistantpage.h"
     },
     {
@@ -2599,8 +2599,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "src_pages_assistantpage_assistantpage",
-      "community": 12,
-      "community_name": "AssistantPage.cpp",
+      "community": 4,
+      "community_name": "main.cpp",
       "norm_label": "assistantpage"
     },
     {
@@ -2610,8 +2610,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "src_pages_assistantpage_assistantpage_name",
-      "community": 12,
-      "community_name": "AssistantPage.cpp",
+      "community": 4,
+      "community_name": "main.cpp",
       "norm_label": ".name()"
     },
     {
@@ -2621,8 +2621,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "src_pages_assistantpage_assistantpage_onenter",
-      "community": 12,
-      "community_name": "AssistantPage.cpp",
+      "community": 4,
+      "community_name": "main.cpp",
       "norm_label": "onenter"
     },
     {
@@ -2632,8 +2632,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "src_pages_assistantpage_assistantpage_onexit",
-      "community": 12,
-      "community_name": "AssistantPage.cpp",
+      "community": 4,
+      "community_name": "main.cpp",
       "norm_label": "onexit"
     },
     {
@@ -2643,8 +2643,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_pages_assistantpage_assistantpage_onbutton",
-      "community": 12,
-      "community_name": "AssistantPage.cpp",
+      "community": 4,
+      "community_name": "main.cpp",
       "norm_label": "onbutton"
     },
     {
@@ -2654,8 +2654,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "src_pages_assistantpage_assistantpage_render",
-      "community": 12,
-      "community_name": "AssistantPage.cpp",
+      "community": 4,
+      "community_name": "main.cpp",
       "norm_label": "render"
     },
     {
@@ -2714,6 +2714,39 @@
       "norm_label": "formattime()"
     },
     {
+      "label": "daysInMonth()",
+      "file_type": "code",
+      "source_file": "src/pages/ClockPage.cpp",
+      "source_location": "L72",
+      "_origin": "ast",
+      "id": "src_pages_clockpage_daysinmonth",
+      "community": 6,
+      "community_name": "ClockPage.cpp",
+      "norm_label": "daysinmonth()"
+    },
+    {
+      "label": "drawCalendar()",
+      "file_type": "code",
+      "source_file": "src/pages/ClockPage.cpp",
+      "source_location": "L80",
+      "_origin": "ast",
+      "id": "src_pages_clockpage_drawcalendar",
+      "community": 6,
+      "community_name": "ClockPage.cpp",
+      "norm_label": "drawcalendar()"
+    },
+    {
+      "label": "ButtonId",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "src_pages_clockpage_cpp_buttonid",
+      "community": 6,
+      "community_name": "ClockPage.cpp",
+      "norm_label": "buttonid"
+    },
+    {
       "label": "ClockPage.h",
       "file_type": "code",
       "source_file": "src/pages/ClockPage.h",
@@ -2728,7 +2761,7 @@
       "label": "ClockPage",
       "file_type": "code",
       "source_file": "src/pages/ClockPage.h",
-      "source_location": "L5",
+      "source_location": "L6",
       "_origin": "ast",
       "id": "src_pages_clockpage_clockpage",
       "community": 6,
@@ -2739,7 +2772,7 @@
       "label": ".name()",
       "file_type": "code",
       "source_file": "src/pages/ClockPage.h",
-      "source_location": "L7",
+      "source_location": "L8",
       "_origin": "ast",
       "id": "src_pages_clockpage_clockpage_name",
       "community": 6,
@@ -2747,15 +2780,48 @@
       "norm_label": ".name()"
     },
     {
+      "label": ".onEnter()",
+      "file_type": "code",
+      "source_file": "src/pages/ClockPage.h",
+      "source_location": "L9",
+      "_origin": "ast",
+      "id": "src_pages_clockpage_clockpage_onenter",
+      "community": 6,
+      "community_name": "ClockPage.cpp",
+      "norm_label": ".onenter()"
+    },
+    {
+      "label": "onButton",
+      "file_type": "code",
+      "source_file": "src/pages/ClockPage.h",
+      "source_location": "L10",
+      "_origin": "ast",
+      "id": "src_pages_clockpage_clockpage_onbutton",
+      "community": 6,
+      "community_name": "ClockPage.cpp",
+      "norm_label": "onbutton"
+    },
+    {
       "label": "render",
       "file_type": "code",
       "source_file": "src/pages/ClockPage.h",
-      "source_location": "L8",
+      "source_location": "L11",
       "_origin": "ast",
       "id": "src_pages_clockpage_clockpage_render",
       "community": 6,
       "community_name": "ClockPage.cpp",
       "norm_label": "render"
+    },
+    {
+      "label": "showCalendar_",
+      "file_type": "code",
+      "source_file": "src/pages/ClockPage.h",
+      "source_location": "L14",
+      "_origin": "ast",
+      "id": "src_pages_clockpage_clockpage_showcalendar",
+      "community": 6,
+      "community_name": "ClockPage.cpp",
+      "norm_label": "showcalendar_"
     },
     {
       "label": "SpectrumPage.cpp",
@@ -2808,8 +2874,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_pages_spectrumpage_h_src_pages_spectrumpage",
-      "community": 4,
-      "community_name": "main.cpp",
+      "community": 2,
+      "community_name": "Page",
       "norm_label": "spectrumpage.h"
     },
     {
@@ -6717,7 +6783,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/ClockPage.cpp",
-      "source_location": "L90",
+      "source_location": "L155",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_clockpage_clockpage_render",
@@ -6765,7 +6831,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/ClockPage.cpp",
-      "source_location": "L101",
+      "source_location": "L166",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_clockpage_clockpage_render",
@@ -7602,7 +7668,7 @@
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/ClockPage.h",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_clockpage_clockpage",
@@ -8746,11 +8812,44 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/ClockPage.cpp",
-      "source_location": "L73",
+      "source_location": "L130",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_pages_clockpage_cpp_src_pages_clockpage",
+      "target": "src_pages_clockpage_clockpage_onbutton",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/ClockPage.cpp",
+      "source_location": "L134",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_clockpage_cpp_src_pages_clockpage",
       "target": "src_pages_clockpage_clockpage_render",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/ClockPage.cpp",
+      "source_location": "L72",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_pages_clockpage_cpp_src_pages_clockpage",
+      "target": "src_pages_clockpage_daysinmonth",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/ClockPage.cpp",
+      "source_location": "L80",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_pages_clockpage_cpp_src_pages_clockpage",
+      "target": "src_pages_clockpage_drawcalendar",
       "confidence_score": 1.0
     },
     {
@@ -8803,7 +8902,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/ClockPage.cpp",
-      "source_location": "L106",
+      "source_location": "L171",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_clockpage_clockpage_render",
@@ -8826,11 +8925,23 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/ClockPage.cpp",
-      "source_location": "L73",
+      "source_location": "L134",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
       "source": "src_pages_clockpage_clockpage_render",
+      "target": "src_pages_clockpage_cpp_u8g2",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/ClockPage.cpp",
+      "source_location": "L80",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "source": "src_pages_clockpage_drawcalendar",
       "target": "src_pages_clockpage_cpp_u8g2",
       "confidence_score": 1.0
     },
@@ -8851,7 +8962,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/ClockPage.cpp",
-      "source_location": "L91",
+      "source_location": "L156",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_clockpage_clockpage_render",
@@ -8863,7 +8974,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/ClockPage.cpp",
-      "source_location": "L77",
+      "source_location": "L142",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_clockpage_clockpage_render",
@@ -8871,10 +8982,46 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/ClockPage.cpp",
+      "source_location": "L112",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_pages_clockpage_drawcalendar",
+      "target": "src_pages_clockpage_daysinmonth",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/ClockPage.cpp",
+      "source_location": "L136",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_pages_clockpage_clockpage_render",
+      "target": "src_pages_clockpage_drawcalendar",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/ClockPage.cpp",
+      "source_location": "L130",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "source": "src_pages_clockpage_clockpage_onbutton",
+      "target": "src_pages_clockpage_cpp_buttonid",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/ClockPage.h",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_clockpage_h_src_pages_clockpage",
@@ -8885,7 +9032,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/ClockPage.h",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_clockpage_clockpage",
@@ -8896,12 +9043,47 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/ClockPage.h",
-      "source_location": "L8",
+      "source_location": "L10",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "source": "src_pages_clockpage_clockpage",
+      "target": "src_pages_clockpage_clockpage_onbutton",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/ClockPage.h",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_pages_clockpage_clockpage",
+      "target": "src_pages_clockpage_clockpage_onenter",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/ClockPage.h",
+      "source_location": "L11",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
       "source": "src_pages_clockpage_clockpage",
       "target": "src_pages_clockpage_clockpage_render",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/ClockPage.h",
+      "source_location": "L14",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "source": "src_pages_clockpage_clockpage",
+      "target": "src_pages_clockpage_clockpage_showcalendar",
       "confidence_score": 1.0
     },
     {
@@ -10262,5 +10444,5 @@
       "source_file": "PLAN.md"
     }
   ],
-  "built_at_commit": "edb4402c8a4e23c49951064807fe5b115a6c9199"
+  "built_at_commit": "0f7bf1c3ce2d6268bc50687dd0c23ddd82ace386"
 }
