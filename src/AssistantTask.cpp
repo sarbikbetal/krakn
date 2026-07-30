@@ -84,6 +84,66 @@ bool transcribe(const uint8_t *wav, size_t len, String &out) {
   return true;
 }
 
+// Append raw bytes to the assistant answer so the UI updates live.
+void appendAnswer(const uint8_t *data, size_t n) {
+  State::lockAssistant();
+  AssistantState &s = State::assistantLocked();
+  for (size_t i = 0; i < n; i++) s.answer += (char)data[i];
+  State::unlockAssistant();
+}
+
+// Read a single line (terminated by '\n', with an optional trailing '\r')
+// from the stream. Used to parse the hex chunk-size prefix that precedes
+// each chunk of an HTTP "Transfer-Encoding: chunked" body. Returns false on
+// abort, disconnect, or if no data arrives within timeoutMs.
+bool readChunkedLine(WiFiClient *stream, HTTPClient &http, String &line,
+                     uint32_t timeoutMs) {
+  line = "";
+  uint32_t idleStart = millis();
+  while (http.connected() && !abortFlag) {
+    if (stream->available()) {
+      char c = (char)stream->read();
+      idleStart = millis();
+      if (c == '\n') {
+        if (line.endsWith("\r")) line.remove(line.length() - 1);
+        return true;
+      }
+      line += c;
+    } else {
+      if (millis() - idleStart > timeoutMs) return false;
+      vTaskDelay(pdMS_TO_TICKS(10));
+    }
+  }
+  return false;
+}
+
+// Read exactly n bytes of chunk data from the stream, appending each burst
+// to the assistant answer as it arrives (so partial chunks still stream
+// live to the screen).
+bool readChunkedData(WiFiClient *stream, HTTPClient &http, size_t n,
+                     uint32_t timeoutMs) {
+  size_t got = 0;
+  uint32_t idleStart = millis();
+  uint8_t buf[128];
+  while (got < n) {
+    if (!http.connected() || abortFlag) return false;
+    size_t avail = stream->available();
+    if (avail) {
+      size_t want = min(n - got, sizeof(buf));
+      int r = stream->readBytes(buf, min(avail, want));
+      if (r > 0) {
+        got += r;
+        idleStart = millis();
+        appendAnswer(buf, r);
+      }
+    } else {
+      if (millis() - idleStart > timeoutMs) return false;
+      vTaskDelay(pdMS_TO_TICKS(10));
+    }
+  }
+  return true;
+}
+
 // POST prompt to /chat and stream the plain-text response, appending tokens to
 // the assistant answer as they arrive.
 bool chatStream(const String &prompt) {
@@ -117,25 +177,46 @@ bool chatStream(const String &prompt) {
   Log::info("/chat streaming...");
 
   WiFiClient *stream = http.getStreamPtr();
-  uint8_t buf[128];
+  constexpr uint32_t STALL_TIMEOUT_MS = 60000;
   bool gotAny = false;
-  uint32_t idleStart = millis();
 
-  while (http.connected() && !abortFlag) {
-    size_t avail = stream->available();
-    if (avail) {
-      int n = stream->readBytes(buf, min(avail, sizeof(buf)));
-      if (n > 0) {
-        gotAny = true;
-        idleStart = millis();
-        State::lockAssistant();
-        AssistantState &s = State::assistantLocked();
-        for (int i = 0; i < n; i++) s.answer += (char)buf[i];
-        State::unlockAssistant();
+  // getStreamPtr() exposes the raw TCP stream, bypassing HTTPClient's own
+  // chunk decoding. FastAPI's StreamingResponse (no Content-Length) always
+  // sends "Transfer-Encoding: chunked", so each write on the wire is framed
+  // as "<hex length>\r\n<data>\r\n" — we must strip that framing ourselves,
+  // otherwise the hex lengths and chunk boundaries show up as extra text
+  // and newlines on screen.
+  if (http.getSize() < 0) {
+    for (;;) {
+      String sizeLine;
+      if (!readChunkedLine(stream, http, sizeLine, STALL_TIMEOUT_MS)) break;
+      if (sizeLine.isEmpty()) continue;  // tolerate stray blank lines
+      long chunkLen = strtol(sizeLine.c_str(), nullptr, 16);
+      if (chunkLen <= 0) break;  // 0-length chunk marks end of body
+      if (!readChunkedData(stream, http, (size_t)chunkLen, STALL_TIMEOUT_MS))
+        break;
+      gotAny = true;
+      // Consume the trailing CRLF that follows every chunk's data.
+      char crlf[2];
+      if (stream->readBytes(crlf, 2) != 2) break;
+    }
+  } else {
+    // Content-Length was provided; read the body as-is.
+    uint8_t buf[128];
+    uint32_t idleStart = millis();
+    while (http.connected() && !abortFlag) {
+      size_t avail = stream->available();
+      if (avail) {
+        int n = stream->readBytes(buf, min(avail, sizeof(buf)));
+        if (n > 0) {
+          gotAny = true;
+          idleStart = millis();
+          appendAnswer(buf, n);
+        }
+      } else {
+        if (millis() - idleStart > STALL_TIMEOUT_MS) break;
+        vTaskDelay(pdMS_TO_TICKS(20));
       }
-    } else {
-      if (millis() - idleStart > 60000) break;  // stall guard
-      vTaskDelay(pdMS_TO_TICKS(20));
     }
   }
   http.end();
