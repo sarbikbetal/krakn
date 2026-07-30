@@ -10,18 +10,10 @@ constexpr uint16_t FFT_SAMPLES = 256;
 constexpr double SAMPLE_RATE = 32000.0;
 constexpr uint32_t FRAME_INTERVAL_MS = 80;
 constexpr float MAX_FFT_MAGNITUDE = FFT_SAMPLES * 32768.0f / 2.0f;
-// Suppress frames quieter than normal speech before auto-scaling. This is
-// deliberately independent of the assistant VAD threshold so visual tuning
-// does not alter speech-capture behavior.
-constexpr float NOISE_GATE_RMS = 300.0f;
-constexpr float NOISE_FLOOR_MULTIPLIER = 1.5f;
-constexpr float NOISE_FLOOR_ALPHA = 0.05f;
 
 int16_t samples[FFT_SAMPLES];
 float real[FFT_SAMPLES];
 float imag[FFT_SAMPLES];
-float noiseFloor[FFT_SAMPLES / 2] = {0};
-bool noiseFloorReady = false;
 ArduinoFFT<float> fft(real, imag, FFT_SAMPLES, SAMPLE_RATE);
 
 volatile bool requestedRunning = false;
@@ -38,6 +30,7 @@ float sampleRms() {
 }
 
 void publishSpectrum() {
+  float rms = sampleRms();
   for (uint16_t i = 0; i < FFT_SAMPLES; i++) {
     real[i] = samples[i];
     imag[i] = 0.0f;
@@ -48,23 +41,13 @@ void publishSpectrum() {
   fft.complexToMagnitude();
 
   SpectrumReading reading;
-  if (sampleRms() < NOISE_GATE_RMS) {
-    // Learn the idle spectral profile, then publish a stable zero frame.
-    // The display's per-frame auto-scale can otherwise magnify this floor.
-    for (uint16_t i = 0; i < FFT_SAMPLES / 2; i++) {
-      noiseFloor[i] = noiseFloorReady
-                          ? noiseFloor[i] * (1.0f - NOISE_FLOOR_ALPHA) +
-                                real[i] * NOISE_FLOOR_ALPHA
-                          : real[i];
-    }
-    noiseFloorReady = true;
-  } else {
-    for (uint16_t i = 0; i < FFT_SAMPLES / 2; i++) {
-      float suppressed = real[i] - noiseFloor[i] * NOISE_FLOOR_MULTIPLIER;
-      reading.bins[i] =
-          constrain(suppressed / MAX_FFT_MAGNITUDE, 0.0f, 1.0f);
-    }
+  for (uint16_t i = 0; i < FFT_SAMPLES / 2; i++) {
+    reading.bins[i] =
+        constrain(real[i] / MAX_FFT_MAGNITUDE, 0.0f, 1.0f);
   }
+  // Volume mode intentionally reports the unfiltered microphone signal.
+  reading.volumeDb = fmaxf(-90.0f, 20.0f * log10f(rms / 32768.0f));
+  reading.ts = millis();
   reading.valid = true;
   State::setSpectrum(reading);
 }

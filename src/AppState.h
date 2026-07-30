@@ -39,6 +39,8 @@ struct WeatherData {
 // Values are normalized to 0.0-1.0 for direct display rendering.
 struct SpectrumReading {
   float bins[128] = {0};
+  float volumeDb = -90.0f;  // RMS dBFS after ambient-noise suppression
+  uint32_t ts = 0;          // millis() when this FFT frame was captured
   bool valid = false;
 };
 

@@ -4,7 +4,7 @@ A four-page desk assistant on the Seeed XIAO ESP32-S3:
 
 1. **Clock** — time/date (NTP) + SHT31 temperature & humidity
 2. **Weather** — internet weather via Open-Meteo
-3. **Spectrum** — live INMP441 microphone FFT shown as a frequency/magnitude line graph
+3. **Spectrum** — live INMP441 analyzer with 0–8 kHz, 0–16 kHz, and volume-history modes; volume shows current dBFS and a loudness gauge
 4. **Assistant** — no-wake-word voice assistant (records on page open, transcribes,
    and streams an LLM answer to a scrollable OLED)
 
@@ -68,6 +68,7 @@ events onto the same queue physical GPIO buttons would use.
 | Button | Action |
 |---|---|
 | `LEFT` / `RIGHT` | Change page (wraps around). |
-| `UP` / `DOWN` | Scroll within the active page (e.g. the Assistant page's answer text). |
+| `UP` / `DOWN` | Scroll within text pages; on the Spectrum page, cycle 0–8 kHz FFT, 0–16 kHz FFT, and volume-history modes. |
 | `MIDDLE` | Pause or resume the live Spectrum page graph. |
-| `SET` / `RESET` | Reserved for per-page context actions. |
+| `SET` | In Spectrum FFT modes, sample about two seconds of ambient sound and replace the baseline; `CAL` is shown while sampling. |
+| `RESET` | In Spectrum FFT modes, remove the captured baseline. |
