@@ -1,6 +1,6 @@
 {
   ".vscode/extensions.json": {
-    "mtime": 1785439374.1850069,
+    "mtime": 1785503912.1756265,
     "ast_hash": "43ab6a31f2dca728b1f1a7898608d434",
     "semantic_hash": "43ab6a31f2dca728b1f1a7898608d434"
   },
@@ -165,8 +165,8 @@
     "semantic_hash": "5e03afb19f3adcbc2e7bb650f3d70469"
   },
   "src/main.cpp": {
-    "mtime": 1785439271.5886085,
-    "ast_hash": "9fce429b197dcc576de7de775af763c7",
+    "mtime": 1785504742.2793186,
+    "ast_hash": "f955a21228fd746219095286a115e571",
     "semantic_hash": ""
   },
   "src/pages/AssistantPage.cpp": {
@@ -190,14 +190,14 @@
     "semantic_hash": ""
   },
   "src/pages/WeatherPage.cpp": {
-    "mtime": 1785446981.4978466,
-    "ast_hash": "3ec651c8781331afeb837d7087341736",
+    "mtime": 1785503609.0397584,
+    "ast_hash": "e269342dfcc2338da1d67b093c64ef48",
     "semantic_hash": ""
   },
   "src/pages/WeatherPage.h": {
-    "mtime": 1784289914.7125964,
-    "ast_hash": "5608ef282ee94ba271e4ba8bd0b8ecfd",
-    "semantic_hash": "5608ef282ee94ba271e4ba8bd0b8ecfd"
+    "mtime": 1785500582.1850424,
+    "ast_hash": "d0eba1fe6e863648c3c8b5d13b8b53cd",
+    "semantic_hash": ""
   },
   "PLAN.md": {
     "mtime": 1785444592.9271674,
@@ -252,6 +252,16 @@
   "src/WeatherIcons.h": {
     "mtime": 1785446977.4424787,
     "ast_hash": "0933ce1ea57a5ae0cbfc8c3d779cb56b",
+    "semantic_hash": ""
+  },
+  "src/pages/WifiScannerPage.cpp": {
+    "mtime": 1785505858.764868,
+    "ast_hash": "d097a9cadd8413b1071460811625f538",
+    "semantic_hash": ""
+  },
+  "src/pages/WifiScannerPage.h": {
+    "mtime": 1785505712.3534703,
+    "ast_hash": "0672890482a8f20927daed0c60f4f5ad",
     "semantic_hash": ""
   }
 }
