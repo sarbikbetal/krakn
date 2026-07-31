@@ -23,24 +23,27 @@ void OverlapChartPage::render(U8G2 &gfx) {
     return;
   }
 
-  constexpr int BASELINE_Y = 58;
+  constexpr int BASELINE_Y = 52;  // leaves room below for the channel labels
   constexpr int TOP_Y = 12;
-  constexpr float MARGIN = 5.0f;
+  // Wide enough that even a full-height bell curve centered on channel 1
+  // (whose peak extends 2 channel-widths either side of center) fits inside
+  // the screen instead of getting clipped flush against the left edge.
+  constexpr float MARGIN = 16.0f;
   constexpr float STEP = (128.0f - 2 * MARGIN) / 13.0f;  // px per channel
 
   gfx.drawHLine(0, BASELINE_Y, 128);
 
   // Reference ticks at the classic non-overlapping trio (1/6/11) so the
   // bell curves below have a frame of reference.
-  gfx.setFont(u8g2_font_4x6_tr);
+  gfx.setFont(u8g2_font_5x7_tr);
   constexpr int kRefChannels[3] = {1, 6, 11};
   for (int k = 0; k < 3; k++) {
     int ch = kRefChannels[k];
     int x = (int)(MARGIN + (ch - 1) * STEP);
-    gfx.drawVLine(x, BASELINE_Y, 2);
+    gfx.drawVLine(x, BASELINE_Y, 3);
     char lbl[3];
     snprintf(lbl, sizeof(lbl), "%d", ch);
-    gfx.drawStr(x - 2, 63, lbl);
+    gfx.drawStr(x - gfx.getStrWidth(lbl) / 2, 63, lbl);
   }
 
   // Strongest-first (the table is already RSSI-sorted): cap how many curves

@@ -14,11 +14,12 @@ void SignalWaterfallPage::onEnter() {
 void SignalWaterfallPage::onExit() { scanner_.end(); }
 
 void SignalWaterfallPage::onButton(ButtonId btn) {
-  if (btn == BTN_MIDDLE || btn == BTN_RIGHT) {
+  if (btn == BTN_MIDDLE || btn == BTN_RIGHT || btn == BTN_LEFT) {
     if (watching_) {
       watching_ = false;  // back to the picker
       return;
     }
+    if (btn == BTN_LEFT) return;  // picker view: let PageManager handle LEFT
     int idx = list_.selectedIndex(scanner_);
     if (idx < 0) return;
     trackAp(scanner_.at(idx));

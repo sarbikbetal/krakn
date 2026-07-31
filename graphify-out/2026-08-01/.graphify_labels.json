@@ -17,7 +17,6 @@
   "15": "Display.cpp",
   "16": "Log.{h,cpp}",
   "17": "SignalWaterfallPage",
-  "18": "Log.cpp",
   "19": "RockerButtonTask.cpp",
   "20": "WifiChannelScanner"
 }

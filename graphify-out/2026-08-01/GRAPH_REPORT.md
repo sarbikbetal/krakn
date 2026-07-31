@@ -1,16 +1,16 @@
 # Graph Report - deskmate  (2026-08-01)
 
 ## Corpus Check
-- 65 files · ~22,288 words
+- 65 files · ~22,647 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 524 nodes · 886 edges · 21 communities (20 shown, 1 thin omitted)
-- Extraction: 92% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 66 edges (avg confidence: 0.83)
+- 527 nodes · 893 edges · 20 communities (19 shown, 1 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 68 edges (avg confidence: 0.83)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `07a163f4`
+- Built from commit: `858f51f2`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -33,20 +33,19 @@
 - Display.cpp
 - Log.{h,cpp}
 - SignalWaterfallPage
-- Log.cpp
 - RockerButtonTask.cpp
 - WifiChannelScanner
 
 ## God Nodes (most connected - your core abstractions)
 1. `WifiChannelScanner` - 28 edges
 2. `SpectrumPage` - 27 edges
-3. `Page` - 24 edges
-4. `NavMenu` - 22 edges
-5. `SignalWaterfallPage` - 21 edges
+3. `Page` - 25 edges
+4. `SignalWaterfallPage` - 23 edges
+5. `NavMenu` - 22 edges
 6. `Config` - 20 edges
 7. `WifiScannerPage` - 17 edges
-8. `WeatherData` - 15 edges
-9. `ApInfo` - 15 edges
+8. `ApInfo` - 16 edges
+9. `WeatherData` - 15 edges
 10. `ApListView` - 14 edges
 
 ## Surprising Connections (you probably didn't know these)
@@ -69,7 +68,7 @@
 - **Firmware pages implementing the Page interface** — plan_page_interface, plan_clockpage, plan_weatherpage, plan_assistantpage, plan_pagemanager_module [INFERRED 0.85]
 - **Server discovery & configuration flow (mDNS + serial + NVS)** — plan_mdns_discovery, plan_netmanager_module, plan_serialconsole_module, plan_config_module, plan_nvs_keys [INFERRED 0.85]
 
-## Communities (21 total, 1 thin omitted)
+## Communities (20 total, 1 thin omitted)
 
 ### Community 0 - "AppState.h"
 Cohesion: 0.07
@@ -80,7 +79,7 @@ Cohesion: 0.06
 Nodes (49): server/app.py (FastAPI), AssistantPage, AssistantTask.{h,cpp}, AudioCapture.{h,cpp}, Button event queue (B1/B2, Serial-emulated), POST /chat endpoint, ClockPage, FastAPI companion server (server/) (+41 more)
 
 ### Community 2 - "Page"
-Cohesion: 0.13
+Cohesion: 0.12
 Nodes (17): ButtonId, Page, render, ButtonId, EntryMode, U8G2, EntryMode, PageManager (+9 more)
 
 ### Community 3 - "AudioCapture.cpp"
@@ -112,8 +111,8 @@ Cohesion: 0.17
 Nodes (16): get, on_event, post, Request, chat(), get_model(), health(), local_ip() (+8 more)
 
 ### Community 10 - "NetManager.cpp"
-Cohesion: 0.08
-Nodes (20): IPAddress, begin(), String, localIp(), loop(), onConnected(), reconnect(), resolveServer() (+12 more)
+Cohesion: 0.07
+Nodes (25): IPAddress, err(), info(), vlog(), warn(), begin(), String, localIp() (+17 more)
 
 ### Community 11 - "WeatherPage.cpp"
 Cohesion: 0.15
@@ -136,12 +135,8 @@ Cohesion: 0.25
 Nodes (5): String, drawHeader(), drawWrappedLines(), wrapText(), vector
 
 ### Community 17 - "SignalWaterfallPage"
-Cohesion: 0.14
-Nodes (20): String, ButtonId, U8G2, SignalWaterfallPage, hasTracked_, history_, HISTORY_LEN, historyCount_ (+12 more)
-
-### Community 18 - "Log.cpp"
-Cohesion: 0.43
-Nodes (5): err(), info(), vlog(), warn(), va_list
+Cohesion: 0.13
+Nodes (21): String, ButtonId, U8G2, SignalWaterfallPage, hasTracked_, history_, HISTORY_LEN, historyCount_ (+13 more)
 
 ### Community 19 - "RockerButtonTask.cpp"
 Cohesion: 0.24
@@ -170,11 +165,11 @@ _Questions this graph is uniquely positioned to answer:_
 - **What is the exact relationship between `pioarduino fork of platform-espressif32` and `Environment variable configuration (DESKMATE_*)`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
 - **Why does `Page` connect `Page` to `NavMenu`, `ClockPage.cpp`, `SpectrumPage`, `NetManager.cpp`, `WeatherPage.cpp`, `main.cpp`, `ChannelMatrixPage`, `WifiScannerPage`, `SignalWaterfallPage`?**
-  _High betweenness centrality (0.166) - this node is a cross-community bridge._
+  _High betweenness centrality (0.170) - this node is a cross-community bridge._
 - **Why does `WifiChannelScanner` connect `WifiChannelScanner` to `SignalWaterfallPage`, `main.cpp`, `ChannelMatrixPage`, `WifiScannerPage`?**
-  _High betweenness centrality (0.081) - this node is a cross-community bridge._
-- **Why does `SpectrumPage` connect `SpectrumPage` to `Page`, `main.cpp`?**
-  _High betweenness centrality (0.068) - this node is a cross-community bridge._
+  _High betweenness centrality (0.078) - this node is a cross-community bridge._
+- **Why does `SignalWaterfallPage` connect `SignalWaterfallPage` to `Page`, `main.cpp`, `WifiChannelScanner`?**
+  _High betweenness centrality (0.074) - this node is a cross-community bridge._
 - **What connects `tempC`, `humidity`, `valid` to the rest of the system?**
   _123 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `AppState.h` be split into smaller, more focused modules?**

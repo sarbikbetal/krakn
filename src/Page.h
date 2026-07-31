@@ -24,6 +24,12 @@ class Page {
   // always forwarded as-is.
   virtual void onButton(ButtonId btn) { (void)btn; }
 
+  // Lets a page opt into handling BTN_LEFT itself for this frame instead of
+  // PageManager's default ring-cycle / back-to-menu handling -- e.g. a
+  // modal-like sub-view (SignalWaterfallPage's chart) where LEFT should step
+  // back a level within the page rather than leaving it outright.
+  virtual bool consumesLeft() const { return false; }
+
   // Draw the full frame. Called on every UI tick while this page is active.
   virtual void render(U8G2 &gfx) = 0;
 };

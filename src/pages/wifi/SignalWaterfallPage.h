@@ -16,6 +16,10 @@ class SignalWaterfallPage : public Page {
   void onButton(ButtonId btn) override;
   void render(U8G2 &gfx) override;
 
+  // While watching the chart, LEFT should step back to the AP picker (like
+  // MIDDLE/RIGHT) instead of PageManager treating it as "leave this page".
+  bool consumesLeft() const override { return watching_; }
+
  private:
   static constexpr int HISTORY_LEN = 60;  // 60s @ 1 sample/sec
 
