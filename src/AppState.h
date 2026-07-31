@@ -5,9 +5,13 @@
 #include <freertos/semphr.h>
 
 // Button identifiers, sourced from the 5D rocker + set/reset button wired to
-// a PCF8574T I2C IO expander (see RockerButtonTask). LEFT/RIGHT change pages;
-// UP/DOWN scroll within a page; MIDDLE/SET/RESET are per-page context
-// actions.
+// a PCF8574T I2C IO expander (see RockerButtonTask). On the Clock page,
+// MIDDLE opens the Nav Menu (Tool Categories > Tools); inside it UP/DOWN
+// move the list cursor, MIDDLE/RIGHT drill in or open a tool, LEFT goes
+// back, and SET/RESET favorite/unfavorite the highlighted tool. On any
+// other page, LEFT is "back" (to the menu, or cycling back through
+// favorites) and MIDDLE/UP/DOWN/SET/RESET are per-page context actions
+// (see PageManager and Page).
 enum ButtonId : uint8_t {
   BTN_UP,
   BTN_DOWN,

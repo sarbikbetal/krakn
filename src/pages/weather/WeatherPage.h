@@ -1,5 +1,5 @@
 #pragma once
-#include "../Page.h"
+#include "../../Page.h"
 
 // Page 2: internet weather from Open-Meteo.
 class WeatherPage : public Page {

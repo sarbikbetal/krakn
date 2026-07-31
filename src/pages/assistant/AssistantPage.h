@@ -1,5 +1,5 @@
 #pragma once
-#include "../Page.h"
+#include "../../Page.h"
 
 // Page 3: no-wake-word voice assistant. Entering the page starts a listen
 // session; BTN_UP/BTN_DOWN scroll the answer. Rendering reflects the shared

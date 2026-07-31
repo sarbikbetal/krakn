@@ -76,6 +76,7 @@ void WifiChannelScanner::begin() {
     WiFi.onEvent(onWifiScanEvent, ARDUINO_EVENT_WIFI_SCAN_DONE);
     g_eventRegistered = true;
   }
+  apCount_ = 0;  // drop the previous session's APs; they may be stale/gone
   scanChannel_ = MIN_CHANNEL;
   scanning_ = false;
   lastScanStartMs_ = 0;  // force a scan on the first tick()

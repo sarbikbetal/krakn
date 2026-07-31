@@ -1,8 +1,8 @@
 #include "SpectrumPage.h"
 #include <math.h>
 #include <string.h>
-#include "../AppState.h"
-#include "../SpectrumTask.h"
+#include "../../AppState.h"
+#include "../../SpectrumTask.h"
 
 namespace {
 constexpr int HEADER_BASELINE = 7;
@@ -42,8 +42,7 @@ const char *SpectrumPage::modeName() const {
 
 void SpectrumPage::onEnter() {
   paused_ = false;
-  mode_ = MODE_8KHZ;
-  resetVolumeHistory();
+  if (mode_ == MODE_VOLUME) resetVolumeHistory();
   SpectrumTask::resume();
 }
 
@@ -72,14 +71,6 @@ void SpectrumPage::onButton(ButtonId btn) {
     baselineSet_ = false;
     calibrating_ = false;
     return;
-  }
-
-  if (btn == BTN_UP || btn == BTN_DOWN) {
-    int next = (int)mode_ + (btn == BTN_UP ? 1 : -1);
-    if (next < 0) next = MODE_COUNT - 1;
-    if (next >= MODE_COUNT) next = 0;
-    mode_ = (Mode)next;
-    if (mode_ == MODE_VOLUME) resetVolumeHistory();
   }
 }
 

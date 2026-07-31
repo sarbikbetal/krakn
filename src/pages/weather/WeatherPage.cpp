@@ -1,10 +1,10 @@
 #include "WeatherPage.h"
 #include <pgmspace.h>
-#include "../AppState.h"
-#include "../Display.h"
-#include "../GfxText.h"
-#include "../NetManager.h"
-#include "../WeatherIcons.h"
+#include "../../AppState.h"
+#include "../../Display.h"
+#include "../../GfxText.h"
+#include "../../NetManager.h"
+#include "../../WeatherIcons.h"
 #include "Picopixel.h"
 
 namespace {

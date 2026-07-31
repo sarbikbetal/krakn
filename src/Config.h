@@ -36,6 +36,12 @@ class Config {
   uint16_t vadThreshold() const { return vadThreshold_; }
   void setVadThreshold(uint16_t v);
 
+  // Nav Menu favorites: one bit per tool, indexed by its flattened position
+  // in the ToolCatalog (category order, then tool order within category).
+  // Plenty of headroom -- the catalog currently has well under 32 tools.
+  uint32_t toolFavorites() const { return toolFavorites_; }
+  void setToolFavorites(uint32_t mask);
+
  private:
   String wifiSsid_;
   String wifiPass_;
@@ -44,6 +50,7 @@ class Config {
   float lon_ = 0.0f;
   String serverHost_ = DESKMATE_SERVER_HOST;
   uint16_t vadThreshold_ = 600;
+  uint32_t toolFavorites_ = 0;
 };
 
 extern Config g_config;

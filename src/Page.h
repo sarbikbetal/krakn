@@ -15,9 +15,13 @@ class Page {
   virtual void onEnter() {}
   virtual void onExit() {}
 
-  // Per-page button handling. BTN_LEFT/BTN_RIGHT are reserved by PageManager
-  // for page navigation and never reach here; BTN_UP/BTN_DOWN (scroll) and
-  // BTN_MIDDLE/BTN_SET/BTN_RESET (context actions) are forwarded as-is.
+  // Per-page button handling. BTN_LEFT/BTN_RIGHT are reserved by
+  // PageManager for ring cycling / back-to-menu and usually never reach
+  // here (RIGHT is the one exception -- see PageManager's header comment).
+  // BTN_MIDDLE is reserved too, but only on the Clock page (elsewhere it's
+  // a normal context action forwarded here, e.g. pause or a detail popup).
+  // BTN_UP/BTN_DOWN (scroll) and BTN_SET/BTN_RESET (context actions) are
+  // always forwarded as-is.
   virtual void onButton(ButtonId btn) { (void)btn; }
 
   // Draw the full frame. Called on every UI tick while this page is active.

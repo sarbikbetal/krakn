@@ -7,27 +7,68 @@
 #include "Config.h"
 #include "Display.h"
 #include "Log.h"
+#include "NavMenu.h"
 #include "NetManager.h"
 #include "PageManager.h"
 #include "RockerButtonTask.h"
 #include "SensorTask.h"
 #include "SerialConsole.h"
 #include "SpectrumTask.h"
+#include "ToolCatalog.h"
 #include "WeatherTask.h"
-#include "pages/AssistantPage.h"
-#include "pages/ChannelCongestionPage.h"
 #include "pages/ClockPage.h"
-#include "pages/SpectrumPage.h"
-#include "pages/WeatherPage.h"
-#include "pages/WifiScannerPage.h"
+#include "pages/assistant/AssistantPage.h"
+#include "pages/audio/SpectrumPage.h"
+#include "pages/weather/WeatherPage.h"
+#include "pages/wifi/ChannelMatrixPage.h"
+#include "pages/wifi/OverlapChartPage.h"
+#include "pages/wifi/SignalWaterfallPage.h"
+#include "pages/wifi/WifiScannerPage.h"
 
 namespace {
+// Clock page: the always-reachable home page (not part of any category).
 ClockPage clockPage;
+
+// Tool pages, one instance per catalog entry. Order here doubles as the
+// flat favorites index (see Config::toolFavorites()) via the Category/Tool
+// tables below -- keep both in sync when adding/removing/reordering tools.
 WeatherPage weatherPage;
-SpectrumPage spectrumPage;
-AssistantPage assistantPage;
+
+SpectrumPage spectrum8kHzPage(SpectrumPage::MODE_8KHZ, "Spectrum 8kHz");
+SpectrumPage spectrum16kHzPage(SpectrumPage::MODE_16KHZ, "Spectrum 16kHz");
+SpectrumPage volumeHistoryPage(SpectrumPage::MODE_VOLUME,
+                                "Time series volume");
+
 WifiScannerPage wifiScannerPage;
-ChannelCongestionPage channelCongestionPage;
+OverlapChartPage overlapChartPage;
+ChannelMatrixPage channelMatrixPage;
+SignalWaterfallPage signalWaterfallPage;
+
+// Not part of the Nav Menu catalog by request -- pinned permanently into the
+// Clock page's LEFT/RIGHT ring instead (see g_pages.begin() below), so it's
+// always one press away and can't be favorited/unfavorited or lost.
+AssistantPage assistantPage;
+
+// Nav Menu catalog: Tool Categories > Tools, exactly as shown in the menu.
+const Tool kWeatherTools[] = {{"Internet Weather", &weatherPage}};
+const Tool kAudioTools[] = {
+    {"Spectrum 8kHz", &spectrum8kHzPage},
+    {"Spectrum 16kHz", &spectrum16kHzPage},
+    {"Time series volume", &volumeHistoryPage},
+};
+const Tool kWifiTools[] = {
+    {"Scanner", &wifiScannerPage},
+    {"Overlap Chart", &overlapChartPage},
+    {"Channel Matrix", &channelMatrixPage},
+    {"Signal Waterfall", &signalWaterfallPage},
+};
+const Category kCategories[] = {
+    {"Weather", kWeatherTools, 1},
+    {"Audio", kAudioTools, 3},
+    {"Wifi", kWifiTools, 4},
+    // Bluetooth has no tools yet; the menu renders "No tools yet" for it.
+    {"Bluetooth", nullptr, 0},
+};
 
 // UI task: owns the display. Drains button events, then renders the active
 // page every tick. All display I2C traffic is serialized via i2cLock().
@@ -72,14 +113,8 @@ void setup() {
     Log::err("Audio capture unavailable; assistant page will error out");
   }
 
-  // Register pages in LEFT/RIGHT navigation order. New pages: add here only.
-  g_pages.add(&clockPage);
-  g_pages.add(&weatherPage);
-  g_pages.add(&spectrumPage);
-  g_pages.add(&assistantPage);
-  g_pages.add(&wifiScannerPage);
-  g_pages.add(&channelCongestionPage);
-  g_pages.begin();
+  g_navMenu.begin(kCategories, sizeof(kCategories) / sizeof(kCategories[0]));
+  g_pages.begin(&clockPage, &assistantPage);
 
   // Tasks. Core 0: connectivity + sensors + serial. Core 1: UI + assistant.
   AssistantTask::start();

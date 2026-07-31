@@ -1,16 +1,16 @@
 # Graph Report - deskmate  (2026-07-31)
 
 ## Corpus Check
-- 52 files · ~18,450 words
+- 59 files · ~22,167 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 417 nodes · 685 edges · 22 communities (21 shown, 1 thin omitted)
-- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 49 edges (avg confidence: 0.84)
+- 499 nodes · 842 edges · 20 communities (19 shown, 1 thin omitted)
+- Extraction: 91% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 70 edges (avg confidence: 0.83)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `abc87e8d`
+- Built from commit: `83ac7284`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -19,36 +19,34 @@
 - server/app.py (FastAPI)
 - Page
 - AudioCapture.cpp
-- WifiScannerPage
+- NavMenu
 - Config
 - ClockPage.cpp
 - AssistantTask.cpp
-- toApInfo
+- SpectrumPage
 - app.py
 - NetManager.cpp
 - WeatherPage.cpp
-- ApInfo
-- SpectrumPage
-- WifiScannerPage.cpp
-- Log.cpp
-- Log.{h,cpp}
-- Display.cpp
 - main.cpp
-- OuiEntry
+- ChannelCongestionPage
+- WifiScannerPage
+- Display.cpp
+- Log.{h,cpp}
 - AssistantState
-- render
+- Log.cpp
+- WifiChannelScanner
 
 ## God Nodes (most connected - your core abstractions)
-1. `WifiScannerPage` - 31 edges
-2. `SpectrumPage` - 26 edges
-3. `Config` - 18 edges
-4. `WeatherData` - 15 edges
-5. `Page` - 15 edges
-6. `ApInfo` - 15 edges
-7. `PageManager` - 12 edges
-8. `take()` - 10 edges
-9. `give()` - 10 edges
-10. `AssistantState` - 10 edges
+1. `SpectrumPage` - 27 edges
+2. `ChannelCongestionPage` - 27 edges
+3. `WifiScannerPage` - 23 edges
+4. `NavMenu` - 22 edges
+5. `Page` - 22 edges
+6. `WifiChannelScanner` - 21 edges
+7. `Config` - 20 edges
+8. `WeatherData` - 15 edges
+9. `ApInfo` - 15 edges
+10. `PageManager` - 13 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `requests>=2.31` --semantically_similar_to--> `ip-api.com auto-geolocation`  [AMBIGUOUS] [semantically similar]
@@ -70,7 +68,7 @@
 - **Firmware pages implementing the Page interface** — plan_page_interface, plan_clockpage, plan_weatherpage, plan_assistantpage, plan_pagemanager_module [INFERRED 0.85]
 - **Server discovery & configuration flow (mDNS + serial + NVS)** — plan_mdns_discovery, plan_netmanager_module, plan_serialconsole_module, plan_config_module, plan_nvs_keys [INFERRED 0.85]
 
-## Communities (22 total, 1 thin omitted)
+## Communities (20 total, 1 thin omitted)
 
 ### Community 0 - "AppState.cpp"
 Cohesion: 0.08
@@ -81,20 +79,20 @@ Cohesion: 0.06
 Nodes (49): server/app.py (FastAPI), AssistantPage, AssistantTask.{h,cpp}, AudioCapture.{h,cpp}, Button event queue (B1/B2, Serial-emulated), POST /chat endpoint, ClockPage, FastAPI companion server (server/) (+41 more)
 
 ### Community 2 - "Page"
-Cohesion: 0.11
-Nodes (16): ButtonId, Page, name, render, ButtonId, U8G2, PageManager, add (+8 more)
+Cohesion: 0.10
+Nodes (21): ButtonId, Page, name, render, ButtonId, EntryMode, U8G2, EntryMode (+13 more)
 
 ### Community 3 - "AudioCapture.cpp"
 Cohesion: 0.14
 Nodes (9): convertSample(), frameRms(), readFrame(), record(), streamRead(), writeWavHeader(), publishSpectrum(), sampleRms() (+1 more)
 
-### Community 4 - "WifiScannerPage"
-Cohesion: 0.10
-Nodes (19): WifiScannerPage, apCount_, aps_, APS_PER_PAGE, DETAIL_LINE_COUNT, DETAIL_MAX_LINES, detailOpen_, detailScrollLine_ (+11 more)
+### Community 4 - "NavMenu"
+Cohesion: 0.12
+Nodes (28): DrawRow, Level, ButtonId, U8G2, NavMenu, begin, categories_, categoryCount_ (+20 more)
 
 ### Community 5 - "Config"
-Cohesion: 0.18
-Nodes (12): Config, begin, locAuto_, reset, save, setLocationAuto, setLocationManual, setServerHost (+4 more)
+Cohesion: 0.17
+Nodes (13): Config, begin, locAuto_, reset, save, setLocationAuto, setLocationManual, setServerHost (+5 more)
 
 ### Community 6 - "ClockPage.cpp"
 Cohesion: 0.13
@@ -104,57 +102,49 @@ Nodes (15): GFXfont, U8G2, drawGfxText(), gfxStrWidth(), ClockPage, onButton, re
 Cohesion: 0.24
 Nodes (14): HTTPClient, appendAnswer(), chatStream(), AssistantPhase, String, readChunkedData(), readChunkedLine(), resetState() (+6 more)
 
-### Community 8 - "toApInfo"
-Cohesion: 0.29
-Nodes (7): classifySecurity(), ApSecurity, securityName(), toApInfo(), driveScanCycle, wifi_ap_record_t, wifi_auth_mode_t
+### Community 8 - "SpectrumPage"
+Cohesion: 0.10
+Nodes (27): ButtonId, U8G2, Mode, magnitudeToY(), SpectrumPage, appendVolume, baseline_, baselineFrames_ (+19 more)
 
 ### Community 9 - "app.py"
 Cohesion: 0.17
 Nodes (16): get, on_event, post, Request, chat(), get_model(), health(), local_ip() (+8 more)
 
 ### Community 10 - "NetManager.cpp"
-Cohesion: 0.22
-Nodes (11): IPAddress, begin(), String, localIp(), loop(), onConnected(), reconnect(), resolveServer() (+3 more)
+Cohesion: 0.09
+Nodes (19): IPAddress, begin(), String, localIp(), loop(), onConnected(), reconnect(), resolveServer() (+11 more)
 
 ### Community 11 - "WeatherPage.cpp"
 Cohesion: 0.15
 Nodes (16): adafruitGlyph(), codeToText(), U8G2, drawAdafruitText(), drawBitmap(), drawConditionIcon(), WeatherPage, conditionCode_ (+8 more)
 
-### Community 12 - "ApInfo"
-Cohesion: 0.17
-Nodes (12): ApInfo, bssid, channel, lastSeenMs, phy11b, phy11g, phy11n, rssi (+4 more)
+### Community 12 - "main.cpp"
+Cohesion: 0.08
+Nodes (19): i2cLock(), i2cUnlock(), uiTask(), AssistantPage, onButton, onEnter, onExit, render (+11 more)
 
-### Community 13 - "SpectrumPage"
-Cohesion: 0.11
-Nodes (27): Mode, ButtonId, U8G2, magnitudeToY(), SpectrumPage, appendVolume, baseline_, baselineFrames_ (+19 more)
-
-### Community 14 - "WifiScannerPage.cpp"
-Cohesion: 0.27
-Nodes (10): arduino_event_id_t, ButtonId, onWifiScanEvent(), findByBssid, mergeResult, onButton, onEnter, onExit (+2 more)
-
-### Community 15 - "Log.cpp"
-Cohesion: 0.43
-Nodes (5): err(), info(), vlog(), warn(), va_list
-
-### Community 17 - "Display.cpp"
+### Community 13 - "ChannelCongestionPage"
 Cohesion: 0.12
-Nodes (14): String, drawHeader(), drawWrappedLines(), wrapText(), AssistantPage, onButton, onEnter, onExit (+6 more)
+Nodes (27): ChannelCongestionPage, hasTracked_, history_, HISTORY_LEN, historyCount_, lastSampleMs_, MATRIX_ROWS_PER_PAGE, matrixCursor_ (+19 more)
 
-### Community 18 - "main.cpp"
-Cohesion: 0.07
-Nodes (18): i2cLock(), i2cUnlock(), uiTask(), buttonName(), ButtonId, pushButton(), readPort(), scanForExpander() (+10 more)
+### Community 14 - "WifiScannerPage"
+Cohesion: 0.09
+Nodes (28): ButtonId, String, U8G2, drawStatusBar(), OuiEntry, oui, vendor, vendorForBssid() (+20 more)
 
-### Community 19 - "OuiEntry"
-Cohesion: 0.67
-Nodes (3): OuiEntry, oui, vendor
+### Community 15 - "Display.cpp"
+Cohesion: 0.25
+Nodes (5): String, drawHeader(), drawWrappedLines(), wrapText(), vector
 
-### Community 20 - "AssistantState"
+### Community 17 - "AssistantState"
 Cohesion: 0.22
 Nodes (9): AssistantState, answer, error, phase, scrollLine, streaming, transcript, AssistantPhase (+1 more)
 
-### Community 21 - "render"
-Cohesion: 0.50
-Nodes (5): String, U8G2, drawStatusBar(), vendorForBssid(), render
+### Community 18 - "Log.cpp"
+Cohesion: 0.43
+Nodes (5): err(), info(), vlog(), warn(), va_list
+
+### Community 20 - "WifiChannelScanner"
+Cohesion: 0.07
+Nodes (34): arduino_event_id_t, ApInfo, bssid, channel, lastSeenMs, phy11b, phy11g, phy11n (+26 more)
 
 ## Ambiguous Edges - Review These
 - `ip-api.com auto-geolocation` → `requests>=2.31`  [AMBIGUOUS]
@@ -163,7 +153,7 @@ Nodes (5): String, U8G2, drawStatusBar(), vendorForBssid(), render
   server/README.md · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **94 isolated node(s):** `tempC`, `humidity`, `valid`, `ts`, `valid` (+89 more)
+- **120 isolated node(s):** `tempC`, `humidity`, `valid`, `ts`, `valid` (+115 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -174,13 +164,13 @@ _Questions this graph is uniquely positioned to answer:_
   _Edge tagged AMBIGUOUS (relation: semantically_similar_to) - confidence is low._
 - **What is the exact relationship between `pioarduino fork of platform-espressif32` and `Environment variable configuration (DESKMATE_*)`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
-- **Why does `WifiScannerPage` connect `WifiScannerPage` to `Page`, `toApInfo`, `ApInfo`, `WifiScannerPage.cpp`, `main.cpp`, `render`?**
-  _High betweenness centrality (0.102) - this node is a cross-community bridge._
-- **Why does `Page` connect `Page` to `WifiScannerPage`, `ClockPage.cpp`, `WeatherPage.cpp`, `SpectrumPage`, `Display.cpp`, `main.cpp`?**
-  _High betweenness centrality (0.102) - this node is a cross-community bridge._
-- **Why does `SpectrumPage` connect `SpectrumPage` to `main.cpp`, `Page`?**
-  _High betweenness centrality (0.073) - this node is a cross-community bridge._
+- **Why does `Page` connect `Page` to `NavMenu`, `ClockPage.cpp`, `SpectrumPage`, `WeatherPage.cpp`, `main.cpp`, `ChannelCongestionPage`, `WifiScannerPage`?**
+  _High betweenness centrality (0.162) - this node is a cross-community bridge._
+- **Why does `ChannelCongestionPage` connect `ChannelCongestionPage` to `Page`, `WifiChannelScanner`, `main.cpp`?**
+  _High betweenness centrality (0.094) - this node is a cross-community bridge._
+- **Why does `WifiScannerPage` connect `WifiScannerPage` to `Page`, `main.cpp`, `WifiChannelScanner`?**
+  _High betweenness centrality (0.086) - this node is a cross-community bridge._
 - **What connects `tempC`, `humidity`, `valid` to the rest of the system?**
-  _94 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _120 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `AppState.cpp` be split into smaller, more focused modules?**
   _Cohesion score 0.08408408408408409 - nodes in this community are weakly interconnected._

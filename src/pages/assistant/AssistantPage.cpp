@@ -1,7 +1,7 @@
 #include "AssistantPage.h"
-#include "../AppState.h"
-#include "../AssistantTask.h"
-#include "../Display.h"
+#include "../../AppState.h"
+#include "../../AssistantTask.h"
+#include "../../Display.h"
 
 namespace {
 constexpr int BODY_TOP_Y = 8;   // first baseline

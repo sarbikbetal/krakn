@@ -18,6 +18,7 @@ void Config::begin() {
   lon_ = prefs.getFloat("loc_lon", 0.0f);
   serverHost_ = prefs.getString("server_host", DESKMATE_SERVER_HOST);
   vadThreshold_ = prefs.getUShort("vad_thresh", 600);
+  toolFavorites_ = prefs.getULong("tool_favs", 0);
   prefs.end();
   Log::info("Config loaded: ssid='%s' loc=%s(%.4f,%.4f) server='%s' vad=%u",
             wifiSsid_.c_str(), locAuto_ ? "auto" : "manual", lat_, lon_,
@@ -33,6 +34,7 @@ void Config::save() {
   prefs.putFloat("loc_lon", lon_);
   prefs.putString("server_host", serverHost_);
   prefs.putUShort("vad_thresh", vadThreshold_);
+  prefs.putULong("tool_favs", toolFavorites_);
   prefs.end();
   Log::info("Config saved");
 }
@@ -48,6 +50,7 @@ void Config::reset() {
   lon_ = 0.0f;
   serverHost_ = DESKMATE_SERVER_HOST;
   vadThreshold_ = 600;
+  toolFavorites_ = 0;
   Log::warn("Config reset to defaults");
 }
 
@@ -76,5 +79,10 @@ void Config::setServerHost(const String &host) {
 
 void Config::setVadThreshold(uint16_t v) {
   vadThreshold_ = v;
+  save();
+}
+
+void Config::setToolFavorites(uint32_t mask) {
+  toolFavorites_ = mask;
   save();
 }
