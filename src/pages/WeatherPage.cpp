@@ -124,13 +124,16 @@ const uint8_t *adafruitGlyph(char c) {
 }
 
 void drawAdafruitText(U8G2 &gfx, int x, int y, const char *text,
-                      uint8_t scale = 1) {
+                      uint8_t scale = 1, int clipLeft = 0,
+                      int clipRight = 128) {
   for (const char *p = text; *p; p++) {
     const uint8_t *glyph = adafruitGlyph(*p);
     for (int row = 0; row < 7; row++) {
       for (int col = 0; col < 5; col++) {
         if (pgm_read_byte(glyph + col) & (1 << row)) {
-          gfx.drawBox(x + col * scale, y + row * scale, scale, scale);
+          int pixelX = x + col * scale;
+          if (pixelX >= clipLeft && pixelX + scale <= clipRight)
+            gfx.drawBox(pixelX, y + row * scale, scale, scale);
         }
       }
     }
@@ -205,9 +208,25 @@ void WeatherPage::render(U8G2 &gfx) {
   drawGfxText(gfx, 31, 21, "o", &Picopixel, 2);
   drawAdafruitText(gfx, 40, 18, "C");
 
-  // Remaining labels use the source's unscaled, default-font geometry.
+  // Scroll a long condition through its fixed 51px display area.
   String condition = codeToText(w.weatherCode);
-  drawAdafruitText(gfx, 77, 23, condition.c_str());
+  constexpr int CONDITION_X = 77;
+  constexpr int CONDITION_WIDTH = 51;
+  constexpr uint32_t CONDITION_SCROLL_INTERVAL_MS = 100;
+  int conditionWidth = condition.length() * 6;
+  if (conditionCode_ != w.weatherCode || conditionWidth <= CONDITION_WIDTH) {
+    conditionCode_ = w.weatherCode;
+    conditionScrollOffset_ = 0;
+  } else if (millis() - lastConditionScrollMs_ >=
+             CONDITION_SCROLL_INTERVAL_MS) {
+    lastConditionScrollMs_ = millis();
+    int maxOffset = conditionWidth - CONDITION_WIDTH;
+    conditionScrollOffset_ =
+        (conditionScrollOffset_ >= maxOffset) ? 0 : conditionScrollOffset_ + 1;
+  }
+  drawAdafruitText(gfx, CONDITION_X - conditionScrollOffset_, 23,
+                   condition.c_str(), 1, CONDITION_X,
+                   CONDITION_X + CONDITION_WIDTH);
 
   char highLow[12], humidity[8], wind[14], precip[8];
   if (!isnan(w.highC) && !isnan(w.lowC)) {

@@ -729,8 +729,8 @@
       "source_location": "L63",
       "_origin": "ast",
       "id": "src_appstate_assistantstate",
-      "community": 13,
-      "community_name": "SpectrumPage",
+      "community": 14,
+      "community_name": "AssistantState",
       "norm_label": "assistantstate"
     },
     {
@@ -740,8 +740,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_appstate_h_assistantphase",
-      "community": 13,
-      "community_name": "SpectrumPage",
+      "community": 14,
+      "community_name": "AssistantState",
       "norm_label": "assistantphase"
     },
     {
@@ -751,8 +751,8 @@
       "source_location": "L64",
       "_origin": "ast",
       "id": "src_appstate_assistantstate_phase",
-      "community": 13,
-      "community_name": "SpectrumPage",
+      "community": 14,
+      "community_name": "AssistantState",
       "norm_label": "phase"
     },
     {
@@ -762,8 +762,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_appstate_h_string",
-      "community": 13,
-      "community_name": "SpectrumPage",
+      "community": 14,
+      "community_name": "AssistantState",
       "norm_label": "string"
     },
     {
@@ -773,8 +773,8 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "src_appstate_assistantstate_transcript",
-      "community": 13,
-      "community_name": "SpectrumPage",
+      "community": 14,
+      "community_name": "AssistantState",
       "norm_label": "transcript"
     },
     {
@@ -784,8 +784,8 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "src_appstate_assistantstate_answer",
-      "community": 13,
-      "community_name": "SpectrumPage",
+      "community": 14,
+      "community_name": "AssistantState",
       "norm_label": "answer"
     },
     {
@@ -795,8 +795,8 @@
       "source_location": "L67",
       "_origin": "ast",
       "id": "src_appstate_assistantstate_error",
-      "community": 13,
-      "community_name": "SpectrumPage",
+      "community": 14,
+      "community_name": "AssistantState",
       "norm_label": "error"
     },
     {
@@ -806,8 +806,8 @@
       "source_location": "L68",
       "_origin": "ast",
       "id": "src_appstate_assistantstate_scrollline",
-      "community": 13,
-      "community_name": "SpectrumPage",
+      "community": 14,
+      "community_name": "AssistantState",
       "norm_label": "scrollline"
     },
     {
@@ -817,8 +817,8 @@
       "source_location": "L69",
       "_origin": "ast",
       "id": "src_appstate_assistantstate_streaming",
-      "community": 13,
-      "community_name": "SpectrumPage",
+      "community": 14,
+      "community_name": "AssistantState",
       "norm_label": "streaming"
     },
     {
@@ -1158,8 +1158,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_audiocapture_h_src_audiocapture",
-      "community": 17,
-      "community_name": "main.cpp",
+      "community": 3,
+      "community_name": "AudioCapture.cpp",
       "norm_label": "audiocapture.h"
     },
     {
@@ -1191,8 +1191,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_config_h_src_config",
-      "community": 5,
-      "community_name": "Config",
+      "community": 17,
+      "community_name": "main.cpp",
       "norm_label": "config.h"
     },
     {
@@ -1400,7 +1400,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_display_cpp_src_display",
-      "community": 4,
+      "community": 12,
       "community_name": "Display.cpp",
       "norm_label": "display.cpp"
     },
@@ -1411,7 +1411,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "src_display_setbodyfont",
-      "community": 4,
+      "community": 12,
       "community_name": "Display.cpp",
       "norm_label": "setbodyfont()"
     },
@@ -1422,7 +1422,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "src_display_begin",
-      "community": 4,
+      "community": 12,
       "community_name": "Display.cpp",
       "norm_label": "begin()"
     },
@@ -1433,7 +1433,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "src_display_width",
-      "community": 4,
+      "community": 12,
       "community_name": "Display.cpp",
       "norm_label": "width()"
     },
@@ -1444,7 +1444,7 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "src_display_height",
-      "community": 4,
+      "community": 12,
       "community_name": "Display.cpp",
       "norm_label": "height()"
     },
@@ -1455,7 +1455,7 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "src_display_wraptext",
-      "community": 4,
+      "community": 12,
       "community_name": "Display.cpp",
       "norm_label": "wraptext()"
     },
@@ -1466,7 +1466,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "vector",
-      "community": 4,
+      "community": 12,
       "community_name": "Display.cpp",
       "norm_label": "vector"
     },
@@ -1477,7 +1477,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_display_cpp_string",
-      "community": 4,
+      "community": 12,
       "community_name": "Display.cpp",
       "norm_label": "string"
     },
@@ -1488,7 +1488,7 @@
       "source_location": "L95",
       "_origin": "ast",
       "id": "src_display_drawwrappedlines",
-      "community": 4,
+      "community": 12,
       "community_name": "Display.cpp",
       "norm_label": "drawwrappedlines()"
     },
@@ -1499,7 +1499,7 @@
       "source_location": "L111",
       "_origin": "ast",
       "id": "src_display_drawheader",
-      "community": 4,
+      "community": 12,
       "community_name": "Display.cpp",
       "norm_label": "drawheader()"
     },
@@ -1510,7 +1510,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_display_h_src_display",
-      "community": 4,
+      "community": 12,
       "community_name": "Display.cpp",
       "norm_label": "display.h"
     },
@@ -1840,8 +1840,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_netmanager_h_src_netmanager",
-      "community": 17,
-      "community_name": "main.cpp",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "netmanager.h"
     },
     {
@@ -2247,8 +2247,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_rockerbuttontask_h_src_rockerbuttontask",
-      "community": 18,
-      "community_name": "RockerButtonTask.cpp",
+      "community": 17,
+      "community_name": "main.cpp",
       "norm_label": "rockerbuttontask.h"
     },
     {
@@ -2390,8 +2390,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_spectrumtask_cpp_src_spectrumtask",
-      "community": 17,
-      "community_name": "main.cpp",
+      "community": 3,
+      "community_name": "AudioCapture.cpp",
       "norm_label": "spectrumtask.cpp"
     },
     {
@@ -2401,8 +2401,8 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "src_spectrumtask_samplerms",
-      "community": 17,
-      "community_name": "main.cpp",
+      "community": 3,
+      "community_name": "AudioCapture.cpp",
       "norm_label": "samplerms()"
     },
     {
@@ -2412,8 +2412,8 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "src_spectrumtask_publishspectrum",
-      "community": 17,
-      "community_name": "main.cpp",
+      "community": 3,
+      "community_name": "AudioCapture.cpp",
       "norm_label": "publishspectrum()"
     },
     {
@@ -2423,8 +2423,8 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "src_spectrumtask_task",
-      "community": 17,
-      "community_name": "main.cpp",
+      "community": 3,
+      "community_name": "AudioCapture.cpp",
       "norm_label": "task()"
     },
     {
@@ -2434,8 +2434,8 @@
       "source_location": "L90",
       "_origin": "ast",
       "id": "src_spectrumtask_start",
-      "community": 17,
-      "community_name": "main.cpp",
+      "community": 3,
+      "community_name": "AudioCapture.cpp",
       "norm_label": "start()"
     },
     {
@@ -2445,8 +2445,8 @@
       "source_location": "L95",
       "_origin": "ast",
       "id": "src_spectrumtask_resume",
-      "community": 17,
-      "community_name": "main.cpp",
+      "community": 3,
+      "community_name": "AudioCapture.cpp",
       "norm_label": "resume()"
     },
     {
@@ -2456,8 +2456,8 @@
       "source_location": "L97",
       "_origin": "ast",
       "id": "src_spectrumtask_pause",
-      "community": 17,
-      "community_name": "main.cpp",
+      "community": 3,
+      "community_name": "AudioCapture.cpp",
       "norm_label": "pause()"
     },
     {
@@ -2467,8 +2467,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_spectrumtask_h_src_spectrumtask",
-      "community": 17,
-      "community_name": "main.cpp",
+      "community": 3,
+      "community_name": "AudioCapture.cpp",
       "norm_label": "spectrumtask.h"
     },
     {
@@ -2655,7 +2655,7 @@
       "_origin": "ast",
       "id": "src_pages_assistantpage_cpp_src_pages_assistantpage",
       "community": 4,
-      "community_name": "Display.cpp",
+      "community_name": "AssistantPage.cpp",
       "norm_label": "assistantpage.cpp"
     },
     {
@@ -2666,7 +2666,7 @@
       "_origin": "ast",
       "id": "src_pages_assistantpage_dots",
       "community": 4,
-      "community_name": "Display.cpp",
+      "community_name": "AssistantPage.cpp",
       "norm_label": "dots()"
     },
     {
@@ -2677,7 +2677,7 @@
       "_origin": "ast",
       "id": "src_pages_assistantpage_cpp_string",
       "community": 4,
-      "community_name": "Display.cpp",
+      "community_name": "AssistantPage.cpp",
       "norm_label": "string"
     },
     {
@@ -2688,7 +2688,7 @@
       "_origin": "ast",
       "id": "src_pages_assistantpage_cpp_buttonid",
       "community": 4,
-      "community_name": "Display.cpp",
+      "community_name": "AssistantPage.cpp",
       "norm_label": "buttonid"
     },
     {
@@ -2699,7 +2699,7 @@
       "_origin": "ast",
       "id": "src_pages_assistantpage_cpp_u8g2",
       "community": 4,
-      "community_name": "Display.cpp",
+      "community_name": "AssistantPage.cpp",
       "norm_label": "u8g2"
     },
     {
@@ -2710,7 +2710,7 @@
       "_origin": "ast",
       "id": "src_pages_assistantpage_h_src_pages_assistantpage",
       "community": 4,
-      "community_name": "Display.cpp",
+      "community_name": "AssistantPage.cpp",
       "norm_label": "assistantpage.h"
     },
     {
@@ -2721,7 +2721,7 @@
       "_origin": "ast",
       "id": "src_pages_assistantpage_assistantpage",
       "community": 4,
-      "community_name": "Display.cpp",
+      "community_name": "AssistantPage.cpp",
       "norm_label": "assistantpage"
     },
     {
@@ -2732,7 +2732,7 @@
       "_origin": "ast",
       "id": "src_pages_assistantpage_assistantpage_name",
       "community": 4,
-      "community_name": "Display.cpp",
+      "community_name": "AssistantPage.cpp",
       "norm_label": ".name()"
     },
     {
@@ -2743,7 +2743,7 @@
       "_origin": "ast",
       "id": "src_pages_assistantpage_assistantpage_onenter",
       "community": 4,
-      "community_name": "Display.cpp",
+      "community_name": "AssistantPage.cpp",
       "norm_label": "onenter"
     },
     {
@@ -2754,7 +2754,7 @@
       "_origin": "ast",
       "id": "src_pages_assistantpage_assistantpage_onexit",
       "community": 4,
-      "community_name": "Display.cpp",
+      "community_name": "AssistantPage.cpp",
       "norm_label": "onexit"
     },
     {
@@ -2765,7 +2765,7 @@
       "_origin": "ast",
       "id": "src_pages_assistantpage_assistantpage_onbutton",
       "community": 4,
-      "community_name": "Display.cpp",
+      "community_name": "AssistantPage.cpp",
       "norm_label": "onbutton"
     },
     {
@@ -2776,7 +2776,7 @@
       "_origin": "ast",
       "id": "src_pages_assistantpage_assistantpage_render",
       "community": 4,
-      "community_name": "Display.cpp",
+      "community_name": "AssistantPage.cpp",
       "norm_label": "render"
     },
     {
@@ -3344,7 +3344,7 @@
       "label": "drawConditionIcon()",
       "file_type": "code",
       "source_file": "src/pages/WeatherPage.cpp",
-      "source_location": "L156",
+      "source_location": "L159",
       "_origin": "ast",
       "id": "src_pages_weatherpage_drawconditionicon",
       "community": 11,
@@ -3355,7 +3355,7 @@
       "label": "windDirection()",
       "file_type": "code",
       "source_file": "src/pages/WeatherPage.cpp",
-      "source_location": "L169",
+      "source_location": "L172",
       "_origin": "ast",
       "id": "src_pages_weatherpage_winddirection",
       "community": 11,
@@ -3405,6 +3405,39 @@
       "community": 11,
       "community_name": "WeatherPage.cpp",
       "norm_label": "render"
+    },
+    {
+      "label": "conditionCode_",
+      "file_type": "code",
+      "source_file": "src/pages/WeatherPage.h",
+      "source_location": "L11",
+      "_origin": "ast",
+      "id": "src_pages_weatherpage_weatherpage_conditioncode",
+      "community": 11,
+      "community_name": "WeatherPage.cpp",
+      "norm_label": "conditioncode_"
+    },
+    {
+      "label": "conditionScrollOffset_",
+      "file_type": "code",
+      "source_file": "src/pages/WeatherPage.h",
+      "source_location": "L12",
+      "_origin": "ast",
+      "id": "src_pages_weatherpage_weatherpage_conditionscrolloffset",
+      "community": 11,
+      "community_name": "WeatherPage.cpp",
+      "norm_label": "conditionscrolloffset_"
+    },
+    {
+      "label": "lastConditionScrollMs_",
+      "file_type": "code",
+      "source_file": "src/pages/WeatherPage.h",
+      "source_location": "L13",
+      "_origin": "ast",
+      "id": "src_pages_weatherpage_weatherpage_lastconditionscrollms",
+      "community": 11,
+      "community_name": "WeatherPage.cpp",
+      "norm_label": "lastconditionscrollms_"
     },
     {
       "label": "DeskMate ESP32-S3 Desk Assistant",
@@ -7055,7 +7088,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/WeatherPage.cpp",
-      "source_location": "L205",
+      "source_location": "L208",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_weatherpage_weatherpage_render",
@@ -10005,7 +10038,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/WeatherPage.cpp",
-      "source_location": "L156",
+      "source_location": "L159",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_weatherpage_cpp_src_pages_weatherpage",
@@ -10028,7 +10061,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/WeatherPage.cpp",
-      "source_location": "L177",
+      "source_location": "L180",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_weatherpage_cpp_src_pages_weatherpage",
@@ -10039,7 +10072,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/WeatherPage.cpp",
-      "source_location": "L169",
+      "source_location": "L172",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_weatherpage_cpp_src_pages_weatherpage",
@@ -10051,7 +10084,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/WeatherPage.cpp",
-      "source_location": "L209",
+      "source_location": "L212",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_weatherpage_weatherpage_render",
@@ -10075,7 +10108,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/WeatherPage.cpp",
-      "source_location": "L235",
+      "source_location": "L254",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_weatherpage_weatherpage_render",
@@ -10098,7 +10131,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/WeatherPage.cpp",
-      "source_location": "L156",
+      "source_location": "L159",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -10110,7 +10143,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/WeatherPage.cpp",
-      "source_location": "L177",
+      "source_location": "L180",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -10123,7 +10156,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/WeatherPage.cpp",
-      "source_location": "L129",
+      "source_location": "L130",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_weatherpage_drawadafruittext",
@@ -10135,7 +10168,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/WeatherPage.cpp",
-      "source_location": "L197",
+      "source_location": "L200",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_weatherpage_weatherpage_render",
@@ -10147,7 +10180,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/WeatherPage.cpp",
-      "source_location": "L199",
+      "source_location": "L202",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_weatherpage_weatherpage_render",
@@ -10159,7 +10192,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/WeatherPage.cpp",
-      "source_location": "L225",
+      "source_location": "L244",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_weatherpage_weatherpage_render",
@@ -10175,6 +10208,42 @@
       "_origin": "ast",
       "source": "src_pages_weatherpage_h_src_pages_weatherpage",
       "target": "src_pages_weatherpage_weatherpage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/WeatherPage.h",
+      "source_location": "L11",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "source": "src_pages_weatherpage_weatherpage",
+      "target": "src_pages_weatherpage_weatherpage_conditioncode",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/WeatherPage.h",
+      "source_location": "L12",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "source": "src_pages_weatherpage_weatherpage",
+      "target": "src_pages_weatherpage_weatherpage_conditionscrolloffset",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/WeatherPage.h",
+      "source_location": "L13",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "source": "src_pages_weatherpage_weatherpage",
+      "target": "src_pages_weatherpage_weatherpage_lastconditionscrollms",
       "confidence_score": 1.0
     },
     {
@@ -10938,5 +11007,5 @@
       "source_file": "PLAN.md"
     }
   ],
-  "built_at_commit": "b2660c1b0924d5329b385ce5f511f75e3635afd9"
+  "built_at_commit": "b642327d523edeefbffbea3c783731d6056d0b2a"
 }
