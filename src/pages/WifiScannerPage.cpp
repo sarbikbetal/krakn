@@ -1,81 +1,9 @@
 #include "WifiScannerPage.h"
-#include <WiFi.h>
-#include <esp_wifi.h>
 #include <string.h>
-#include <utility>
 #include "../AppState.h"
 #include "../Display.h"
 
-// Target reconnaissance / AP explorer. Scanning is driven directly through
-// the IDF esp_wifi_scan_start() API (rather than the Arduino WiFiScanClass
-// wrapper) so we can read per-AP fields it doesn't expose -- notably the WPS
-// capability bit and PHY mode flags used by the detail popup.
 namespace {
-// Both the per-channel scan window and the hold time between hops.
-constexpr uint32_t CHANNEL_HOLD_MS = 120;
-constexpr uint8_t MIN_CHANNEL = 1;
-constexpr uint8_t MAX_CHANNEL = 14;
-
-// Set from the ARDUINO_EVENT_WIFI_SCAN_DONE callback, which fires on the
-// network task's event-loop context; the UI task only ever reads/clears it,
-// so a plain bool (no mutex) is sufficient here.
-volatile bool g_scanDone = false;
-bool g_eventRegistered = false;
-
-void onWifiScanEvent(arduino_event_id_t event) {
-  if (event == ARDUINO_EVENT_WIFI_SCAN_DONE) g_scanDone = true;
-}
-
-ApSecurity classifySecurity(wifi_auth_mode_t auth) {
-  switch (auth) {
-    case WIFI_AUTH_OPEN:
-    case WIFI_AUTH_OWE:
-      return SEC_OPEN;
-    case WIFI_AUTH_WEP:
-      return SEC_WEP;
-    case WIFI_AUTH_WPA_PSK:
-    case WIFI_AUTH_WPA_ENTERPRISE:
-      return SEC_WPA;
-    case WIFI_AUTH_WPA3_PSK:
-    case WIFI_AUTH_WPA2_WPA3_PSK:
-    case WIFI_AUTH_WPA3_ENT_192:
-    case WIFI_AUTH_WPA3_ENTERPRISE:
-    case WIFI_AUTH_WPA2_WPA3_ENTERPRISE:
-    case WIFI_AUTH_WPA3_EXT_PSK:
-    case WIFI_AUTH_WPA3_EXT_PSK_MIXED_MODE:
-      return SEC_WPA3;
-    default:
-      return SEC_WPA2;  // WPA2_PSK, WPA_WPA2_PSK, enterprise, WAPI, DPP, ...
-  }
-}
-
-const char *securityName(ApSecurity s) {
-  switch (s) {
-    case SEC_OPEN: return "OPEN";
-    case SEC_WEP: return "WEP";
-    case SEC_WPA: return "WPA";
-    case SEC_WPA2: return "WPA2";
-    case SEC_WPA3: return "WPA3";
-    default: return "?";
-  }
-}
-
-ApInfo toApInfo(const wifi_ap_record_t &rec) {
-  ApInfo info;
-  memcpy(info.bssid, rec.bssid, 6);
-  strlcpy(info.ssid, rec.ssid[0] ? (const char *)rec.ssid : "<hidden>",
-          sizeof(info.ssid));
-  info.rssi = rec.rssi;
-  info.channel = rec.primary;
-  info.security = classifySecurity(rec.authmode);
-  info.wps = rec.wps;
-  info.phy11b = rec.phy_11b;
-  info.phy11g = rec.phy_11g;
-  info.phy11n = rec.phy_11n;
-  info.lastSeenMs = millis();
-  return info;
-}
-
 // A handful of confidently-known Espressif OUI blocks -- this board and many
 // nearby IoT devices are ESP-based, so this covers a meaningful slice of
 // real scans. Anything else falls back to "Unknown"; MACs with the
@@ -134,38 +62,29 @@ void WifiScannerPage::onEnter() {
   memset(listScrollBssid_, 0, sizeof(listScrollBssid_));
   detailScrollOffset_ = 0;
 
-  hasSelection_ = apCount_ > 0;
-  if (hasSelection_) memcpy(selectedBssid_, aps_[0].bssid, 6);
+  hasSelection_ = scanner_.count() > 0;
+  if (hasSelection_) memcpy(selectedBssid_, scanner_.at(0).bssid, 6);
 
-  if (!g_eventRegistered) {
-    WiFi.onEvent(onWifiScanEvent, ARDUINO_EVENT_WIFI_SCAN_DONE);
-    g_eventRegistered = true;
-  }
-
-  scanChannel_ = MIN_CHANNEL;
-  scanning_ = false;
-  lastScanStartMs_ = 0;  // force a scan on the first render tick
+  scanner_.begin();
 }
 
-void WifiScannerPage::onExit() {
-  if (scanning_) esp_wifi_scan_stop();
-  scanning_ = false;
-}
+void WifiScannerPage::onExit() { scanner_.end(); }
 
 int WifiScannerPage::selectedIndex() const {
   if (!hasSelection_) return -1;
-  return findByBssid(selectedBssid_);
+  return scanner_.findByBssid(selectedBssid_);
 }
 
 void WifiScannerPage::selectIndex(int idx) {
-  if (idx < 0 || idx >= apCount_) return;
-  memcpy(selectedBssid_, aps_[idx].bssid, 6);
+  if (idx < 0 || idx >= scanner_.count()) return;
+  memcpy(selectedBssid_, scanner_.at(idx).bssid, 6);
   hasSelection_ = true;
 }
 
 void WifiScannerPage::onButton(ButtonId btn) {
+  int apCount = scanner_.count();
   if (btn == BTN_MIDDLE) {
-    if (apCount_ > 0) {
+    if (apCount > 0) {
       detailOpen_ = !detailOpen_;
       if (detailOpen_) detailScrollLine_ = 0;
     }
@@ -185,103 +104,32 @@ void WifiScannerPage::onButton(ButtonId btn) {
     return;
   }
 
-  if (apCount_ == 0) return;
+  if (apCount == 0) return;
   int idx = selectedIndex();
   if (idx < 0) idx = 0;
   if (btn == BTN_UP) {
-    idx = (idx <= 0) ? apCount_ - 1 : idx - 1;
+    idx = (idx <= 0) ? apCount - 1 : idx - 1;
   } else if (btn == BTN_DOWN) {
-    idx = (idx >= apCount_ - 1) ? 0 : idx + 1;
+    idx = (idx >= apCount - 1) ? 0 : idx + 1;
   } else {
     return;
   }
   selectIndex(idx);
 }
 
-int WifiScannerPage::findByBssid(const uint8_t *bssid) const {
-  for (int i = 0; i < apCount_; i++) {
-    if (memcmp(aps_[i].bssid, bssid, 6) == 0) return i;
-  }
-  return -1;
-}
-
-void WifiScannerPage::mergeResult(const ApInfo &incoming) {
-  int slot = findByBssid(incoming.bssid);
-  if (slot < 0) {
-    if (apCount_ < MAX_APS) {
-      slot = apCount_++;
-    } else {
-      // Table full: only displace the weakest entry if this AP is stronger.
-      int weakest = 0;
-      for (int i = 1; i < apCount_; i++) {
-        if (aps_[i].rssi < aps_[weakest].rssi) weakest = i;
-      }
-      if (incoming.rssi <= aps_[weakest].rssi) return;
-      slot = weakest;
-    }
-  }
-  aps_[slot] = incoming;
-
-  // Bubble into RSSI-descending sorted position (insertion sort step; the
-  // rest of the array is already sorted so this settles in O(n) worst case).
-  // Selection is tracked by BSSID (see selectedIndex()/selectIndex()), so
-  // this reordering never disturbs what's currently selected.
-  while (slot > 0 && aps_[slot - 1].rssi < aps_[slot].rssi) {
-    std::swap(aps_[slot - 1], aps_[slot]);
-    slot--;
-  }
-  while (slot < apCount_ - 1 && aps_[slot].rssi < aps_[slot + 1].rssi) {
-    std::swap(aps_[slot], aps_[slot + 1]);
-    slot++;
-  }
-
-  if (!hasSelection_) selectIndex(0);
-}
-
-void WifiScannerPage::driveScanCycle() {
-  if (scanning_) {
-    if (!g_scanDone) return;  // still in flight
-    g_scanDone = false;
-    scanning_ = false;
-
-    uint16_t num = 0;
-    esp_wifi_scan_get_ap_num(&num);
-    if (num > 0) {
-      if (num > MAX_APS) num = MAX_APS;
-      wifi_ap_record_t records[MAX_APS];
-      if (esp_wifi_scan_get_ap_records(&num, records) == ESP_OK) {
-        for (uint16_t i = 0; i < num; i++) mergeResult(toApInfo(records[i]));
-      }
-    } else {
-      esp_wifi_clear_ap_list();  // release driver-side scan memory
-    }
-  }
-
-  if (millis() - lastScanStartMs_ < CHANNEL_HOLD_MS) return;
-
-  wifi_scan_config_t config = {};
-  config.channel = scanChannel_;
-  config.show_hidden = true;
-  config.scan_type = WIFI_SCAN_TYPE_ACTIVE;
-  config.scan_time.active.min = CHANNEL_HOLD_MS;
-  config.scan_time.active.max = CHANNEL_HOLD_MS;
-
-  g_scanDone = false;
-  lastScanStartMs_ = millis();
-  // ESP_ERR_WIFI_STATE ("still connecting") is expected occasionally while
-  // NetManager retries the uplink; just retry the next channel next cycle.
-  scanning_ = esp_wifi_scan_start(&config, false) == ESP_OK;
-  scanChannel_ = (scanChannel_ >= MAX_CHANNEL) ? MIN_CHANNEL : scanChannel_ + 1;
-}
-
 void WifiScannerPage::render(U8G2 &gfx) {
-  driveScanCycle();
+  scanner_.tick();
   gfx.clearBuffer();
 
+  int apCount = scanner_.count();
   int selIdx = selectedIndex();
+  if (!hasSelection_ && apCount > 0) {
+    selectIndex(0);
+    selIdx = 0;
+  }
 
   if (detailOpen_ && selIdx >= 0) {
-    const ApInfo &ap = aps_[selIdx];
+    const ApInfo &ap = scanner_.at(selIdx);
     gfx.setFont(u8g2_font_5x7_tf);
 
     const char *ssid = ap.ssid[0] ? ap.ssid : "<hidden>";
@@ -313,8 +161,8 @@ void WifiScannerPage::render(U8G2 &gfx) {
 
     lines.push_back("Vendor: " + vendorForBssid(ap.bssid));
 
-    snprintf(line, sizeof(line), "Sec: %s  WPS: %s", securityName(ap.security),
-             ap.wps ? "Yes" : "No");
+    snprintf(line, sizeof(line), "Sec: %s  WPS: %s",
+             ApSecurityName(ap.security), ap.wps ? "Yes" : "No");
     lines.push_back(line);
 
     snprintf(line, sizeof(line), "RSSI: %ddBm  CH: %u", ap.rssi, ap.channel);
@@ -339,7 +187,8 @@ void WifiScannerPage::render(U8G2 &gfx) {
     return;
   }
 
-  drawStatusBar(gfx, apCount_, selIdx, scanChannel_, scanning_);
+  drawStatusBar(gfx, apCount, selIdx, scanner_.currentChannel(),
+               scanner_.isScanning());
 
   constexpr int VIEWPORT_TOP = 10;
   constexpr int ROW_HEIGHT = 13;  // 4 rows x 13px fill the 54px below the status bar
@@ -348,15 +197,15 @@ void WifiScannerPage::render(U8G2 &gfx) {
   constexpr int SUFFIX_X = SSID_X + SSID_WIDTH + 7;
   gfx.setFont(u8g2_font_5x7_tf);
 
-  if (apCount_ == 0) {
+  if (apCount == 0) {
     gfx.drawStr(18, 34, "Scanning for APs...");
   } else {
     int page = selIdx / APS_PER_PAGE;
     int firstIndex = page * APS_PER_PAGE;
     for (int row = 0; row < APS_PER_PAGE; row++) {
       int idx = firstIndex + row;
-      if (idx >= apCount_) break;
-      const ApInfo &ap = aps_[idx];
+      if (idx >= apCount) break;
+      const ApInfo &ap = scanner_.at(idx);
       int rowTop = VIEWPORT_TOP + row * ROW_HEIGHT;
       int baseline = rowTop + 8;
 
@@ -389,7 +238,7 @@ void WifiScannerPage::render(U8G2 &gfx) {
 
       char suffix[24];
       snprintf(suffix, sizeof(suffix), "CH%02u %d %s", ap.channel, ap.rssi,
-               securityName(ap.security));
+               ApSecurityName(ap.security));
       gfx.setClipWindow(SUFFIX_X, rowTop, 128, rowTop + ROW_HEIGHT);
       gfx.drawStr(SUFFIX_X, baseline, suffix);
       gfx.setMaxClipWindow();

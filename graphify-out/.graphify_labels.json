@@ -7,18 +7,15 @@
   "5": "Config",
   "6": "ClockPage.cpp",
   "7": "AssistantTask.cpp",
-  "8": "toApInfo",
+  "8": "ChannelCongestionPage",
   "9": "app.py",
   "10": "NetManager.cpp",
   "11": "WeatherPage.cpp",
-  "12": "ApInfo",
+  "12": "Display.cpp",
   "13": "SpectrumPage",
-  "14": "WifiScannerPage.cpp",
   "15": "Log.cpp",
   "16": "Log.{h,cpp}",
-  "17": "Display.cpp",
-  "18": "main.cpp",
-  "19": "OuiEntry",
-  "20": "AssistantState",
-  "21": "render"
+  "17": "main.cpp",
+  "18": "RockerButtonTask.cpp",
+  "20": "WifiChannelScanner"
 }

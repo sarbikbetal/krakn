@@ -165,8 +165,8 @@
     "semantic_hash": "5e03afb19f3adcbc2e7bb650f3d70469"
   },
   "src/main.cpp": {
-    "mtime": 1785504742.2793186,
-    "ast_hash": "f955a21228fd746219095286a115e571",
+    "mtime": 1785508189.3243506,
+    "ast_hash": "ec3c666d9e9a63d14a422dcfbcdfb7b0",
     "semantic_hash": ""
   },
   "src/pages/AssistantPage.cpp": {
@@ -255,13 +255,33 @@
     "semantic_hash": ""
   },
   "src/pages/WifiScannerPage.cpp": {
-    "mtime": 1785505966.1058488,
-    "ast_hash": "2056957e524618888989c7d8644a648f",
+    "mtime": 1785507973.7494454,
+    "ast_hash": "54d09be1d6c38228c28560af0e01772b",
     "semantic_hash": ""
   },
   "src/pages/WifiScannerPage.h": {
-    "mtime": 1785505961.0662894,
-    "ast_hash": "654662a78db348f6e9b7322966fcb2de",
+    "mtime": 1785507942.2598896,
+    "ast_hash": "c4af38cf3b67f34f023c699df81d446c",
+    "semantic_hash": ""
+  },
+  "src/WifiChannelScanner.cpp": {
+    "mtime": 1785507931.721881,
+    "ast_hash": "de02cc3964f8eea2493404f0353df229",
+    "semantic_hash": ""
+  },
+  "src/WifiChannelScanner.h": {
+    "mtime": 1785507911.4917755,
+    "ast_hash": "6843074abf356d69f12dc3c339402e1b",
+    "semantic_hash": ""
+  },
+  "src/pages/ChannelCongestionPage.cpp": {
+    "mtime": 1785508175.8277297,
+    "ast_hash": "0f12cea2e3c7a066f91efd08ab7d981d",
+    "semantic_hash": ""
+  },
+  "src/pages/ChannelCongestionPage.h": {
+    "mtime": 1785508140.1906657,
+    "ast_hash": "fe48f1c3c14737b6d6edea5284918e29",
     "semantic_hash": ""
   }
 }

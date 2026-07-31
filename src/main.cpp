@@ -15,6 +15,7 @@
 #include "SpectrumTask.h"
 #include "WeatherTask.h"
 #include "pages/AssistantPage.h"
+#include "pages/ChannelCongestionPage.h"
 #include "pages/ClockPage.h"
 #include "pages/SpectrumPage.h"
 #include "pages/WeatherPage.h"
@@ -26,6 +27,7 @@ WeatherPage weatherPage;
 SpectrumPage spectrumPage;
 AssistantPage assistantPage;
 WifiScannerPage wifiScannerPage;
+ChannelCongestionPage channelCongestionPage;
 
 // UI task: owns the display. Drains button events, then renders the active
 // page every tick. All display I2C traffic is serialized via i2cLock().
@@ -76,6 +78,7 @@ void setup() {
   g_pages.add(&spectrumPage);
   g_pages.add(&assistantPage);
   g_pages.add(&wifiScannerPage);
+  g_pages.add(&channelCongestionPage);
   g_pages.begin();
 
   // Tasks. Core 0: connectivity + sensors + serial. Core 1: UI + assistant.
