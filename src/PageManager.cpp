@@ -83,6 +83,10 @@ void PageManager::handleButton(ButtonId btn) {
       active_->onButton(btn);
       return;
     }
+    if (btn == BTN_RIGHT && active_->consumesRight()) {
+      active_->onButton(btn);
+      return;
+    }
     if (active_ == home_ || entryMode_ == ENTERED_VIA_RING) {
       cycleFavorite(btn == BTN_RIGHT ? 1 : -1);
       return;

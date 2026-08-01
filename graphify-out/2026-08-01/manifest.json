@@ -120,13 +120,13 @@
     "semantic_hash": "8cb496d16593a16b289f7bcdfb1bc59c"
   },
   "src/Page.h": {
-    "mtime": 1785530593.4278347,
-    "ast_hash": "1fafcf8f386d0f6b1e9969b573b536e2",
+    "mtime": 1785532675.6660151,
+    "ast_hash": "55b5460dd1f2d5d3e5ee9dace145b376",
     "semantic_hash": ""
   },
   "src/PageManager.cpp": {
-    "mtime": 1785530597.6887822,
-    "ast_hash": "dc47e4f7dda00e5ca115f6a6a5261a36",
+    "mtime": 1785532680.7740767,
+    "ast_hash": "6c0948edc479b1fae5383f81b7718776",
     "semantic_hash": ""
   },
   "src/PageManager.h": {
@@ -165,8 +165,8 @@
     "semantic_hash": "5e03afb19f3adcbc2e7bb650f3d70469"
   },
   "src/main.cpp": {
-    "mtime": 1785528110.9756532,
-    "ast_hash": "fbf29dde49ef0e53c427f6d7ae771bb8",
+    "mtime": 1785532889.6594546,
+    "ast_hash": "3aa6a1850e6e0e044ca3a646e9dbfa88",
     "semantic_hash": ""
   },
   "src/pages/ClockPage.cpp": {
@@ -225,13 +225,13 @@
     "semantic_hash": ""
   },
   "src/WifiChannelScanner.cpp": {
-    "mtime": 1785529405.5426817,
-    "ast_hash": "89cfcbfb6cf8544349ff4c3cde245ad1",
+    "mtime": 1785533864.758542,
+    "ast_hash": "429d3302e9b5b542f63587efc899b2d1",
     "semantic_hash": ""
   },
   "src/WifiChannelScanner.h": {
-    "mtime": 1785507911.4917755,
-    "ast_hash": "6843074abf356d69f12dc3c339402e1b",
+    "mtime": 1785533841.2571673,
+    "ast_hash": "70b9e007391098ca963371e1f5bee570",
     "semantic_hash": ""
   },
   "src/NavMenu.cpp": {
@@ -280,23 +280,13 @@
     "semantic_hash": ""
   },
   "src/pages/wifi/WifiScannerPage.cpp": {
-    "mtime": 1785528110.975755,
-    "ast_hash": "0cc96cc03697ed7b477ebdb49a7a0696",
+    "mtime": 1785532732.6277757,
+    "ast_hash": "ac1af0a8922a670efa86d79e21e3154b",
     "semantic_hash": ""
   },
   "src/pages/wifi/WifiScannerPage.h": {
-    "mtime": 1785528110.9757733,
-    "ast_hash": "1420f41af70c69229d6713d28bd932d4",
-    "semantic_hash": ""
-  },
-  "src/pages/wifi/ChannelMatrixPage.cpp": {
-    "mtime": 1785528110.9757526,
-    "ast_hash": "0ee1bca750a40e18ea4d766f5fc5ba44",
-    "semantic_hash": ""
-  },
-  "src/pages/wifi/ChannelMatrixPage.h": {
-    "mtime": 1785528110.9757097,
-    "ast_hash": "f14a9fd92803e6970e8bf45866157bb9",
+    "mtime": 1785532726.529681,
+    "ast_hash": "85e50da5276967eef07674fe227bf0b2",
     "semantic_hash": ""
   },
   "src/pages/wifi/OverlapChartPage.cpp": {
@@ -327,6 +317,26 @@
   "src/pages/wifi/ApListView.h": {
     "mtime": 1785529411.844034,
     "ast_hash": "2c382545fe0b046310294587f1c7bce5",
+    "semantic_hash": ""
+  },
+  "src/pages/wifi/ApDetailView.cpp": {
+    "mtime": 1785533877.8707745,
+    "ast_hash": "aa978e348f95268550493e7adad83564",
+    "semantic_hash": ""
+  },
+  "src/pages/wifi/ApDetailView.h": {
+    "mtime": 1785533882.1299703,
+    "ast_hash": "9405f52df1711b885abf44b557fa0e57",
+    "semantic_hash": ""
+  },
+  "src/pages/wifi/ChannelHistogramPage.cpp": {
+    "mtime": 1785533515.435347,
+    "ast_hash": "247955224173ac5ee4e3f2dd14278b13",
+    "semantic_hash": ""
+  },
+  "src/pages/wifi/ChannelHistogramPage.h": {
+    "mtime": 1785533528.3176703,
+    "ast_hash": "b569cacb3a00d5bae2742729f3359345",
     "semantic_hash": ""
   }
 }

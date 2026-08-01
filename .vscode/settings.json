@@ -1,0 +1,7 @@
+{
+    "clangd.arguments": [
+        "--compile-commands-dir=/Users/sarbik/code/deskmate/.cache/clangd",
+        "--query-driver=/Users/sarbik/.platformio/packages/toolchain-*/bin/*,/Users/sarbik/.platformio/packages/tool-*/bin/*"
+    ],
+    "clangd.path": "/Users/sarbik/.platformio/packages/tool-clangd-esp/bin/clangd"
+}

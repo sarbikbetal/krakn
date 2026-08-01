@@ -51,10 +51,14 @@ ApInfo toApInfo(const wifi_ap_record_t &rec) {
   info.rssi = rec.rssi;
   info.channel = rec.primary;
   info.security = classifySecurity(rec.authmode);
+  info.authMode = (uint8_t)rec.authmode;
+  info.pairwiseCipher = (uint8_t)rec.pairwise_cipher;
+  info.groupCipher = (uint8_t)rec.group_cipher;
   info.wps = rec.wps;
   info.phy11b = rec.phy_11b;
   info.phy11g = rec.phy_11g;
   info.phy11n = rec.phy_11n;
+  info.phy11ax = rec.phy_11ax;
   info.lastSeenMs = millis();
   return info;
 }
@@ -68,6 +72,108 @@ const char *ApSecurityName(ApSecurity s) {
     case SEC_WPA2: return "WPA2";
     case SEC_WPA3: return "WPA3";
     default: return "?";
+  }
+}
+
+const char *ApAuthModeName(uint8_t authMode) {
+  switch ((wifi_auth_mode_t)authMode) {
+    case WIFI_AUTH_OPEN: return "OPEN";
+    case WIFI_AUTH_WEP: return "WEP";
+    case WIFI_AUTH_WPA_PSK: return "WPA-PSK";
+    case WIFI_AUTH_WPA2_PSK: return "WPA2-PSK";
+    case WIFI_AUTH_WPA_WPA2_PSK: return "WPA/WPA2-PSK";
+    case WIFI_AUTH_WPA2_ENTERPRISE: return "WPA2-Enterprise";
+    case WIFI_AUTH_WPA3_PSK: return "WPA3-SAE";
+    case WIFI_AUTH_WPA2_WPA3_PSK: return "WPA2/WPA3-SAE";
+    case WIFI_AUTH_WAPI_PSK: return "WAPI-PSK";
+    case WIFI_AUTH_OWE: return "OWE";
+    case WIFI_AUTH_WPA3_ENT_192: return "WPA3-Ent-192";
+#ifdef WIFI_AUTH_WPA3_EXT_PSK
+    case WIFI_AUTH_WPA3_EXT_PSK: return "WPA3-Ext-PSK";
+#endif
+#ifdef WIFI_AUTH_WPA3_EXT_PSK_MIXED_MODE
+    case WIFI_AUTH_WPA3_EXT_PSK_MIXED_MODE: return "WPA3-Ext-Mixed";
+#endif
+#ifdef WIFI_AUTH_DPP
+    case WIFI_AUTH_DPP: return "DPP";
+#endif
+#ifdef WIFI_AUTH_WPA3_ENTERPRISE
+    case WIFI_AUTH_WPA3_ENTERPRISE: return "WPA3-Enterprise";
+#endif
+#ifdef WIFI_AUTH_WPA2_WPA3_ENTERPRISE
+    case WIFI_AUTH_WPA2_WPA3_ENTERPRISE: return "WPA2/3-Enterprise";
+#endif
+#ifdef WIFI_AUTH_WPA_ENTERPRISE
+    case WIFI_AUTH_WPA_ENTERPRISE: return "WPA-Enterprise";
+#endif
+    default: return "?";
+  }
+}
+
+const char *ApAuthMechanismName(uint8_t authMode) {
+  switch ((wifi_auth_mode_t)authMode) {
+    case WIFI_AUTH_OPEN: return "None";
+    case WIFI_AUTH_WEP: return "WEP key";
+    case WIFI_AUTH_OWE: return "OWE";
+#ifdef WIFI_AUTH_DPP
+    case WIFI_AUTH_DPP: return "DPP";
+#endif
+    case WIFI_AUTH_WAPI_PSK: return "WAPI-PSK";
+    case WIFI_AUTH_WPA_PSK:
+    case WIFI_AUTH_WPA2_PSK:
+    case WIFI_AUTH_WPA_WPA2_PSK:
+    case WIFI_AUTH_WPA3_PSK:
+    case WIFI_AUTH_WPA2_WPA3_PSK:
+#ifdef WIFI_AUTH_WPA3_EXT_PSK
+    case WIFI_AUTH_WPA3_EXT_PSK:
+#endif
+#ifdef WIFI_AUTH_WPA3_EXT_PSK_MIXED_MODE
+    case WIFI_AUTH_WPA3_EXT_PSK_MIXED_MODE:
+#endif
+      return "PSK";
+    case WIFI_AUTH_WPA2_ENTERPRISE:
+    case WIFI_AUTH_WPA3_ENT_192:
+#ifdef WIFI_AUTH_WPA3_ENTERPRISE
+    case WIFI_AUTH_WPA3_ENTERPRISE:
+#endif
+#ifdef WIFI_AUTH_WPA2_WPA3_ENTERPRISE
+    case WIFI_AUTH_WPA2_WPA3_ENTERPRISE:
+#endif
+#ifdef WIFI_AUTH_WPA_ENTERPRISE
+    case WIFI_AUTH_WPA_ENTERPRISE:
+#endif
+      return "802.1X";
+    default: return "?";
+  }
+}
+
+const char *ApCipherName(uint8_t cipher) {
+  switch ((wifi_cipher_type_t)cipher) {
+    case WIFI_CIPHER_TYPE_NONE: return "None";
+    case WIFI_CIPHER_TYPE_WEP40: return "WEP40";
+    case WIFI_CIPHER_TYPE_WEP104: return "WEP104";
+    case WIFI_CIPHER_TYPE_TKIP: return "TKIP";
+    case WIFI_CIPHER_TYPE_CCMP: return "CCMP";
+    case WIFI_CIPHER_TYPE_TKIP_CCMP: return "TKIP+CCMP";
+#ifdef WIFI_CIPHER_TYPE_AES_CMAC128
+    case WIFI_CIPHER_TYPE_AES_CMAC128: return "AES-CMAC128";
+#endif
+#ifdef WIFI_CIPHER_TYPE_SMS4
+    case WIFI_CIPHER_TYPE_SMS4: return "SMS4";
+#endif
+#ifdef WIFI_CIPHER_TYPE_GCMP
+    case WIFI_CIPHER_TYPE_GCMP: return "GCMP";
+#endif
+#ifdef WIFI_CIPHER_TYPE_GCMP256
+    case WIFI_CIPHER_TYPE_GCMP256: return "GCMP256";
+#endif
+#ifdef WIFI_CIPHER_TYPE_AES_GMAC128
+    case WIFI_CIPHER_TYPE_AES_GMAC128: return "AES-GMAC128";
+#endif
+#ifdef WIFI_CIPHER_TYPE_AES_GMAC256
+    case WIFI_CIPHER_TYPE_AES_GMAC256: return "AES-GMAC256";
+#endif
+    default: return "Unknown";
   }
 }
 

@@ -7,6 +7,13 @@ enum ApSecurity : uint8_t { SEC_OPEN, SEC_WEP, SEC_WPA, SEC_WPA2, SEC_WPA3 };
 
 const char *ApSecurityName(ApSecurity s);
 
+// Human-readable names for the raw esp_wifi enum values stashed on ApInfo
+// below. Defined in the .cpp (which alone pulls in esp_wifi_types.h) so this
+// header stays framework-agnostic; callers just pass through the raw byte.
+const char *ApAuthModeName(uint8_t authMode);       // e.g. "WPA2-PSK", "WPA3-SAE"
+const char *ApAuthMechanismName(uint8_t authMode);  // "PSK", "802.1X", "OWE", ...
+const char *ApCipherName(uint8_t cipher);           // "CCMP", "TKIP", "None", ...
+
 // One discovered access point. Kept intentionally compact (fits comfortably
 // in the 32-entry table) -- SSID is truncated to fit the list/detail
 // layouts pages build around it, not to the full 32-byte 802.11 SSID.
@@ -16,10 +23,17 @@ struct ApInfo {
   int8_t rssi = -127;
   uint8_t channel = 0;
   ApSecurity security = SEC_OPEN;
+  // Raw wifi_auth_mode_t/wifi_cipher_type_t values (esp_wifi_types.h), kept
+  // as plain bytes so this header doesn't need to include esp_wifi.h; look
+  // up display names via ApAuthModeName()/ApAuthMechanismName()/ApCipherName().
+  uint8_t authMode = 0;
+  uint8_t pairwiseCipher = 0;
+  uint8_t groupCipher = 0;
   bool wps = false;
   bool phy11b = false;
   bool phy11g = false;
   bool phy11n = false;
+  bool phy11ax = false;
   uint32_t lastSeenMs = 0;
 };
 

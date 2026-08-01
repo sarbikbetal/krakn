@@ -30,6 +30,11 @@ class Page {
   // back a level within the page rather than leaving it outright.
   virtual bool consumesLeft() const { return false; }
 
+  // Symmetric hook for BTN_RIGHT -- e.g. ChannelHistogramPage's top-level
+  // view claims RIGHT unconditionally (regardless of ring vs. menu entry)
+  // to move its channel cursor instead of cycling the favorites ring.
+  virtual bool consumesRight() const { return false; }
+
   // Draw the full frame. Called on every UI tick while this page is active.
   virtual void render(U8G2 &gfx) = 0;
 };

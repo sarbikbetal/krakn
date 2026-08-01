@@ -1,8 +1,8 @@
 {
-  "0": "AppState.h",
+  "0": "AppState.cpp",
   "1": "server/app.py (FastAPI)",
   "2": "Page",
-  "3": "AudioCapture.cpp",
+  "3": "ApDetailView",
   "4": "NavMenu",
   "5": "Config",
   "6": "ClockPage.cpp",
@@ -12,11 +12,17 @@
   "10": "NetManager.cpp",
   "11": "WeatherPage.cpp",
   "12": "main.cpp",
-  "13": "ChannelMatrixPage",
+  "13": "ChannelHistogramPage",
   "14": "WifiScannerPage",
   "15": "Display.cpp",
   "16": "Log.{h,cpp}",
   "17": "SignalWaterfallPage",
-  "19": "RockerButtonTask.cpp",
-  "20": "WifiChannelScanner"
+  "18": "OverlapChartPage",
+  "19": "WifiChannelScanner.cpp",
+  "20": "ApListView",
+  "21": "AudioCapture.cpp",
+  "22": "ApInfo",
+  "23": "RockerButtonTask.cpp",
+  "24": "WifiChannelScanner",
+  "25": "Log.cpp"
 }

@@ -20,7 +20,8 @@
 #include "pages/assistant/AssistantPage.h"
 #include "pages/audio/SpectrumPage.h"
 #include "pages/weather/WeatherPage.h"
-#include "pages/wifi/ChannelMatrixPage.h"
+#include "pages/wifi/ChannelCongestionPage.h"
+#include "pages/wifi/ChannelHistogramPage.h"
 #include "pages/wifi/OverlapChartPage.h"
 #include "pages/wifi/SignalWaterfallPage.h"
 #include "pages/wifi/WifiScannerPage.h"
@@ -41,7 +42,8 @@ SpectrumPage volumeHistoryPage(SpectrumPage::MODE_VOLUME,
 
 WifiScannerPage wifiScannerPage;
 OverlapChartPage overlapChartPage;
-ChannelMatrixPage channelMatrixPage;
+ChannelCongestionPage channelCongestionPage;
+ChannelHistogramPage channelHistogramPage;
 SignalWaterfallPage signalWaterfallPage;
 
 // Not part of the Nav Menu catalog by request -- pinned permanently into the
@@ -59,13 +61,17 @@ const Tool kAudioTools[] = {
 const Tool kWifiTools[] = {
     {"Scanner", &wifiScannerPage},
     {"Overlap Chart", &overlapChartPage},
-    {"Channel Matrix", &channelMatrixPage},
+    {"Channel Histogram", &channelHistogramPage},
     {"Signal Waterfall", &signalWaterfallPage},
+    // Appended (not inserted above) to avoid shifting the flat favorites
+    // index of the tools before it -- see the ordering note in
+    // ToolCatalog.h.
+    {"Channel Congestion", &channelCongestionPage},
 };
 const Category kCategories[] = {
     {"Weather", kWeatherTools, 1},
     {"Audio", kAudioTools, 3},
-    {"Wifi", kWifiTools, 4},
+    {"Wifi", kWifiTools, 5},
     // Bluetooth has no tools yet; the menu renders "No tools yet" for it.
     {"Bluetooth", nullptr, 0},
 };
