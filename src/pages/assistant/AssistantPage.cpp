@@ -49,6 +49,12 @@ void AssistantPage::render(U8G2 &gfx) {
   Display::setBodyFont();
 
   switch (s.phase) {
+    case AS_CONNECTING: {
+      String msg = "Connecting" + dots();
+      gfx.drawStr((gfx.getDisplayWidth() - gfx.getStrWidth("Connecting...")) / 2,
+                  30, msg.c_str());
+      break;
+    }
     case AS_IDLE:
     case AS_LISTENING: {
       String msg = "Listening" + dots();

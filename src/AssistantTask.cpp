@@ -12,9 +12,26 @@
 namespace {
 // Grace period to start speaking after the page opens before we give up.
 constexpr uint32_t LISTEN_TIMEOUT_MS = 4000;
+// How long to wait for WiFi to come up before giving up on a session --
+// WiFi is off by default now (see NetManager), so opening the Assistant
+// page has to wake it first.
+constexpr uint32_t CONNECT_WAIT_MS = 10000;
+// How much longer to keep WiFi up after the session ends, so asking a
+// quick follow-up question doesn't pay the reconnect cost all over again.
+constexpr uint32_t LINGER_MS = 8000;
 
 SemaphoreHandle_t startSig = nullptr;
 volatile bool abortFlag = false;
+
+// RAII hold on the connection for exactly the lifetime of one session,
+// regardless of which early-return path setError() takes.
+struct NetHold {
+  NetHold() { Net::acquire(); }
+  ~NetHold() {
+    Net::wake(LINGER_MS);  // keep it up briefly after we let go too
+    Net::release();
+  }
+};
 
 void setPhase(AssistantPhase phase) {
   State::lockAssistant();
@@ -225,7 +242,15 @@ bool chatStream(const String &prompt) {
 
 void runSession() {
   abortFlag = false;
+  NetHold netHold;  // holds the connection open for the whole session
 
+  setPhase(AS_CONNECTING);
+  uint32_t waitStart = millis();
+  while (!Net::isConnected() && !abortFlag &&
+         millis() - waitStart < CONNECT_WAIT_MS) {
+    vTaskDelay(pdMS_TO_TICKS(100));
+  }
+  if (abortFlag) return;
   if (!Net::isConnected()) {
     setError("No WiFi");
     return;

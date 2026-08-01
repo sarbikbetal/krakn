@@ -1,16 +1,16 @@
 # Graph Report - deskmate  (2026-08-01)
 
 ## Corpus Check
-- 69 files · ~24,751 words
+- 75 files · ~139,811 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 566 nodes · 967 edges · 27 communities (26 shown, 1 thin omitted)
-- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 79 edges (avg confidence: 0.82)
+- 611 nodes · 1033 edges · 26 communities (25 shown, 1 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 81 edges (avg confidence: 0.82)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ba3520bf`
+- Built from commit: `84ac528b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -26,34 +26,33 @@
 - SpectrumPage
 - app.py
 - NetManager.cpp
-- AssistantState
 - main.cpp
 - ChannelHistogramPage
 - WifiScannerPage
 - Display.cpp
 - Log.{h,cpp}
 - SignalWaterfallPage
-- OverlapChartPage
+- PacketPulsePage
 - WifiChannelScanner.cpp
 - WifiChannelScanner
 - AudioCapture.cpp
 - ApInfo
 - RockerButtonTask.cpp
 - render
-- Log.cpp
-- ApDetailView.cpp
+- OverlapChartPage
+- String
 
 ## God Nodes (most connected - your core abstractions)
 1. `WifiChannelScanner` - 30 edges
-2. `Page` - 27 edges
+2. `Page` - 29 edges
 3. `SpectrumPage` - 27 edges
-4. `ChannelHistogramPage` - 24 edges
-5. `SignalWaterfallPage` - 23 edges
-6. `NavMenu` - 22 edges
-7. `ApInfo` - 21 edges
-8. `Config` - 20 edges
-9. `WeatherData` - 15 edges
-10. `ApListView` - 14 edges
+4. `PacketPulsePage` - 25 edges
+5. `ChannelHistogramPage` - 24 edges
+6. `SignalWaterfallPage` - 23 edges
+7. `NavMenu` - 22 edges
+8. `ApInfo` - 21 edges
+9. `Config` - 20 edges
+10. `WeatherData` - 15 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `requests>=2.31` --semantically_similar_to--> `ip-api.com auto-geolocation`  [AMBIGUOUS] [semantically similar]
@@ -75,11 +74,11 @@
 - **Firmware pages implementing the Page interface** — plan_page_interface, plan_clockpage, plan_weatherpage, plan_assistantpage, plan_pagemanager_module [INFERRED 0.85]
 - **Server discovery & configuration flow (mDNS + serial + NVS)** — plan_mdns_discovery, plan_netmanager_module, plan_serialconsole_module, plan_config_module, plan_nvs_keys [INFERRED 0.85]
 
-## Communities (27 total, 1 thin omitted)
+## Communities (26 total, 1 thin omitted)
 
 ### Community 0 - "AppState.cpp"
-Cohesion: 0.08
-Nodes (35): SemaphoreHandle_t, assistantCopy(), give(), lockAssistant(), sensor(), SensorReading, humidity, tempC (+27 more)
+Cohesion: 0.06
+Nodes (43): SemaphoreHandle_t, assistantCopy(), AssistantState, answer, error, phase, scrollLine, streaming (+35 more)
 
 ### Community 1 - "server/app.py (FastAPI)"
 Cohesion: 0.06
@@ -106,8 +105,8 @@ Cohesion: 0.09
 Nodes (27): GFXfont, U8G2, drawGfxText(), gfxStrWidth(), ClockPage, onButton, render, showCalendar_ (+19 more)
 
 ### Community 7 - "AssistantTask.cpp"
-Cohesion: 0.22
-Nodes (14): HTTPClient, appendAnswer(), chatStream(), AssistantPhase, String, readChunkedData(), readChunkedLine(), resetState() (+6 more)
+Cohesion: 0.19
+Nodes (15): HTTPClient, appendAnswer(), chatStream(), AssistantPhase, String, NetHold, readChunkedData(), readChunkedLine() (+7 more)
 
 ### Community 8 - "SpectrumPage"
 Cohesion: 0.10
@@ -118,12 +117,8 @@ Cohesion: 0.17
 Nodes (16): get, on_event, post, Request, chat(), get_model(), health(), local_ip() (+8 more)
 
 ### Community 10 - "NetManager.cpp"
-Cohesion: 0.09
-Nodes (20): IPAddress, begin(), String, localIp(), loop(), onConnected(), reconnect(), resolveServer() (+12 more)
-
-### Community 11 - "AssistantState"
-Cohesion: 0.25
-Nodes (8): AssistantState, answer, error, phase, scrollLine, streaming, transcript, AssistantPhase
+Cohesion: 0.06
+Nodes (32): IPAddress, err(), info(), vlog(), warn(), String, disconnectNow(), localIp() (+24 more)
 
 ### Community 12 - "main.cpp"
 Cohesion: 0.11
@@ -145,9 +140,9 @@ Nodes (14): String, drawHeader(), drawWrappedLines(), wrapText(), AssistantPage,
 Cohesion: 0.14
 Nodes (20): ButtonId, U8G2, SignalWaterfallPage, hasTracked_, history_, HISTORY_LEN, historyCount_, lastSampleMs_ (+12 more)
 
-### Community 18 - "OverlapChartPage"
-Cohesion: 0.28
-Nodes (7): U8G2, OverlapChartPage, MAX_OVERLAP_APS, onEnter, onExit, render, scanner_
+### Community 18 - "PacketPulsePage"
+Cohesion: 0.09
+Nodes (27): ButtonId, U8G2, onPromiscuousPacket(), PacketPulsePage, ALERT_HOLD_MS, channel_, CHANNEL_HOLD_MS, deauthAt_ (+19 more)
 
 ### Community 19 - "WifiChannelScanner.cpp"
 Cohesion: 0.20
@@ -170,16 +165,16 @@ Cohesion: 0.24
 Nodes (10): i2cLock(), i2cUnlock(), uiTask(), buttonName(), ButtonId, pushButton(), readPort(), scanForExpander() (+2 more)
 
 ### Community 24 - "render"
-Cohesion: 0.29
-Nodes (7): render, String, U8G2, vendorForBssid(), ApAuthMechanismName(), ApAuthModeName(), ApCipherName()
+Cohesion: 0.40
+Nodes (5): render, U8G2, ApAuthMechanismName(), ApAuthModeName(), ApCipherName()
 
-### Community 25 - "Log.cpp"
-Cohesion: 0.43
-Nodes (5): err(), info(), vlog(), warn(), va_list
+### Community 25 - "OverlapChartPage"
+Cohesion: 0.28
+Nodes (7): U8G2, OverlapChartPage, MAX_OVERLAP_APS, onEnter, onExit, render, scanner_
 
-### Community 26 - "ApDetailView.cpp"
-Cohesion: 0.33
-Nodes (5): String, reset, OuiEntry, oui, vendor
+### Community 26 - "String"
+Cohesion: 0.25
+Nodes (7): String, reset, String, OuiEntry, oui, vendor, vendorForBssid()
 
 ## Ambiguous Edges - Review These
 - `ip-api.com auto-geolocation` → `requests>=2.31`  [AMBIGUOUS]
@@ -188,7 +183,7 @@ Nodes (5): String, reset, OuiEntry, oui, vendor
   server/README.md · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **135 isolated node(s):** `tempC`, `humidity`, `valid`, `ts`, `valid` (+130 more)
+- **151 isolated node(s):** `tempC`, `humidity`, `valid`, `ts`, `valid` (+146 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -199,13 +194,13 @@ _Questions this graph is uniquely positioned to answer:_
   _Edge tagged AMBIGUOUS (relation: semantically_similar_to) - confidence is low._
 - **What is the exact relationship between `pioarduino fork of platform-espressif32` and `Environment variable configuration (DESKMATE_*)`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
-- **Why does `Page` connect `Page` to `NavMenu`, `ClockPage.cpp`, `SpectrumPage`, `NetManager.cpp`, `main.cpp`, `ChannelHistogramPage`, `WifiScannerPage`, `Display.cpp`, `SignalWaterfallPage`, `OverlapChartPage`, `WifiChannelScanner`?**
-  _High betweenness centrality (0.175) - this node is a cross-community bridge._
-- **Why does `WifiChannelScanner` connect `WifiChannelScanner` to `main.cpp`, `ChannelHistogramPage`, `WifiScannerPage`, `SignalWaterfallPage`, `OverlapChartPage`, `WifiChannelScanner.cpp`, `ApInfo`?**
-  _High betweenness centrality (0.086) - this node is a cross-community bridge._
+- **Why does `Page` connect `Page` to `NavMenu`, `ClockPage.cpp`, `SpectrumPage`, `NetManager.cpp`, `main.cpp`, `ChannelHistogramPage`, `WifiScannerPage`, `Display.cpp`, `SignalWaterfallPage`, `PacketPulsePage`, `WifiChannelScanner`, `OverlapChartPage`?**
+  _High betweenness centrality (0.204) - this node is a cross-community bridge._
+- **Why does `WifiChannelScanner` connect `WifiChannelScanner` to `main.cpp`, `ChannelHistogramPage`, `WifiScannerPage`, `SignalWaterfallPage`, `WifiChannelScanner.cpp`, `ApInfo`, `OverlapChartPage`?**
+  _High betweenness centrality (0.080) - this node is a cross-community bridge._
 - **Why does `ChannelHistogramPage` connect `ChannelHistogramPage` to `Page`, `ApDetailView`, `WifiChannelScanner`, `main.cpp`?**
-  _High betweenness centrality (0.069) - this node is a cross-community bridge._
+  _High betweenness centrality (0.066) - this node is a cross-community bridge._
 - **What connects `tempC`, `humidity`, `valid` to the rest of the system?**
-  _135 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _151 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `AppState.cpp` be split into smaller, more focused modules?**
-  _Cohesion score 0.08408408408408409 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06464646464646465 - nodes in this community are weakly interconnected._

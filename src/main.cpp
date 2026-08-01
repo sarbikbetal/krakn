@@ -19,10 +19,12 @@
 #include "pages/ClockPage.h"
 #include "pages/assistant/AssistantPage.h"
 #include "pages/audio/SpectrumPage.h"
+#include "pages/system/OtaPage.h"
 #include "pages/weather/WeatherPage.h"
 #include "pages/wifi/ChannelCongestionPage.h"
 #include "pages/wifi/ChannelHistogramPage.h"
 #include "pages/wifi/OverlapChartPage.h"
+#include "pages/wifi/PacketPulsePage.h"
 #include "pages/wifi/SignalWaterfallPage.h"
 #include "pages/wifi/WifiScannerPage.h"
 
@@ -45,6 +47,9 @@ OverlapChartPage overlapChartPage;
 ChannelCongestionPage channelCongestionPage;
 ChannelHistogramPage channelHistogramPage;
 SignalWaterfallPage signalWaterfallPage;
+PacketPulsePage packetPulsePage;
+
+OtaPage otaPage;
 
 // Not part of the Nav Menu catalog by request -- pinned permanently into the
 // Clock page's LEFT/RIGHT ring instead (see g_pages.begin() below), so it's
@@ -67,13 +72,18 @@ const Tool kWifiTools[] = {
     // index of the tools before it -- see the ordering note in
     // ToolCatalog.h.
     {"Channel Congestion", &channelCongestionPage},
+    {"Pulse Monitor", &packetPulsePage},
 };
+const Tool kSystemTools[] = {{"OTA Update", &otaPage}};
 const Category kCategories[] = {
     {"Weather", kWeatherTools, 1},
     {"Audio", kAudioTools, 3},
-    {"Wifi", kWifiTools, 5},
+    {"Wifi", kWifiTools, 6},
     // Bluetooth has no tools yet; the menu renders "No tools yet" for it.
     {"Bluetooth", nullptr, 0},
+    // Appended last (not inserted above) so it doesn't shift the flat
+    // favorites index of any existing category -- see ToolCatalog.h.
+    {"System", kSystemTools, 1},
 };
 
 // UI task: owns the display. Drains button events, then renders the active

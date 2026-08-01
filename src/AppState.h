@@ -57,6 +57,9 @@ struct SpectrumReading {
 // Voice assistant phases, rendered by AssistantPage.
 enum AssistantPhase : uint8_t {
   AS_IDLE,
+  // WiFi is off by default now (see NetManager) -- a session has to wake it
+  // and wait for the connection before anything else can happen.
+  AS_CONNECTING,
   AS_LISTENING,
   AS_TRANSCRIBING,
   AS_THINKING,

@@ -10,6 +10,13 @@
 namespace {
 constexpr TickType_t REFRESH_INTERVAL = pdMS_TO_TICKS(10UL * 60UL * 1000UL);
 constexpr TickType_t RETRY_INTERVAL = pdMS_TO_TICKS(30UL * 1000UL);
+// How long each wake() asks NetManager to stay connected for: comfortably
+// covers a worst-case connect (see NetManager's own CONNECT_TIMEOUT_MS)
+// plus the geolocate + weather HTTP round-trips, so the connection doesn't
+// idle back down mid-fetch. NetManager drops it again shortly after this
+// expires since nothing else is holding it open.
+constexpr uint32_t WAKE_WINDOW_MS = 30000;
+constexpr uint32_t CONNECT_WAIT_MS = 20000;
 
 float g_lat = NAN, g_lon = NAN;
 char g_city[40] = {0};
@@ -112,8 +119,15 @@ bool fetchWeather() {
 
 void task(void *) {
   for (;;) {
+    // WiFi is off by default (see NetManager) -- wake it for this cycle and
+    // wait for the connection before doing anything that needs it.
+    Net::wake(WAKE_WINDOW_MS);
+    uint32_t waitStart = millis();
+    while (!Net::isConnected() && millis() - waitStart < CONNECT_WAIT_MS) {
+      vTaskDelay(pdMS_TO_TICKS(200));
+    }
     if (!Net::isConnected()) {
-      vTaskDelay(pdMS_TO_TICKS(2000));
+      vTaskDelay(RETRY_INTERVAL);
       continue;
     }
 
