@@ -280,13 +280,13 @@
     "semantic_hash": ""
   },
   "src/pages/wifi/WifiScannerPage.cpp": {
-    "mtime": 1785661448.8084006,
-    "ast_hash": "939b51b6c0d579e30d534698f349f457",
+    "mtime": 1785663141.6112237,
+    "ast_hash": "bfdc63eaa82b24681d416f019ca2bf76",
     "semantic_hash": ""
   },
   "src/pages/wifi/WifiScannerPage.h": {
-    "mtime": 1785661448.5413504,
-    "ast_hash": "0315ee8460524d778d65e550bbdc9c24",
+    "mtime": 1785662016.6912737,
+    "ast_hash": "130f9aee81928950d3d808b8e050594c",
     "semantic_hash": ""
   },
   "src/pages/wifi/OverlapChartPage.cpp": {
@@ -420,13 +420,13 @@
     "semantic_hash": ""
   },
   "src/modules/pwnagotchi/QrRender.cpp": {
-    "mtime": 1785659634.5771604,
-    "ast_hash": "b2a1e7f5446851f7dd72fda0f501e31f",
+    "mtime": 1785663146.5225444,
+    "ast_hash": "c8463b8d97c329735e37781631aadfb5",
     "semantic_hash": ""
   },
   "src/modules/pwnagotchi/QrRender.h": {
-    "mtime": 1785659634.5770047,
-    "ast_hash": "5a6ff4642fc625dbe78b2ddf7aa5762e",
+    "mtime": 1785663147.005737,
+    "ast_hash": "3f7b00070f10264cbf7ea72e654ed6b8",
     "semantic_hash": ""
   },
   "src/modules/pwnagotchi/SdStore.cpp": {
@@ -440,13 +440,13 @@
     "semantic_hash": ""
   },
   "src/pages/wifi/PwnagotchiPage.cpp": {
-    "mtime": 1785660998.0107458,
-    "ast_hash": "3bf3184beaf1828ed62289bb718486fd",
+    "mtime": 1785663145.4427774,
+    "ast_hash": "26a8d6a31743b922c0c982baa1f2612c",
     "semantic_hash": ""
   },
   "src/pages/wifi/PwnagotchiPage.h": {
-    "mtime": 1785659634.5686824,
-    "ast_hash": "e6b2ad9a70301ccdd573ae60e518c0c2",
+    "mtime": 1785662007.7121356,
+    "ast_hash": "2d0c211a5d26e38283a1646424ac4083",
     "semantic_hash": ""
   },
   "scripts/patch_net80211.py": {

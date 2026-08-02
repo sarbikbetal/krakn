@@ -301,7 +301,7 @@
       "_origin": "ast",
       "id": "src_appstate_cpp_src_appstate",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "appstate.cpp"
     },
     {
@@ -334,7 +334,7 @@
       "_origin": "ast",
       "id": "src_appstate_take",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "take()"
     },
     {
@@ -345,7 +345,7 @@
       "_origin": "ast",
       "id": "semaphorehandle_t",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "semaphorehandle_t"
     },
     {
@@ -356,7 +356,7 @@
       "_origin": "ast",
       "id": "src_appstate_give",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "give()"
     },
     {
@@ -367,7 +367,7 @@
       "_origin": "ast",
       "id": "src_appstate_begin",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "begin()"
     },
     {
@@ -378,7 +378,7 @@
       "_origin": "ast",
       "id": "src_appstate_setsensor",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "setsensor()"
     },
     {
@@ -389,7 +389,7 @@
       "_origin": "ast",
       "id": "src_appstate_sensor",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "sensor()"
     },
     {
@@ -400,7 +400,7 @@
       "_origin": "ast",
       "id": "src_appstate_setweather",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "setweather()"
     },
     {
@@ -411,7 +411,7 @@
       "_origin": "ast",
       "id": "src_appstate_weather",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "weather()"
     },
     {
@@ -422,7 +422,7 @@
       "_origin": "ast",
       "id": "src_appstate_setspectrum",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "setspectrum()"
     },
     {
@@ -433,7 +433,7 @@
       "_origin": "ast",
       "id": "src_appstate_spectrum",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "spectrum()"
     },
     {
@@ -444,7 +444,7 @@
       "_origin": "ast",
       "id": "src_appstate_lockassistant",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "lockassistant()"
     },
     {
@@ -455,7 +455,7 @@
       "_origin": "ast",
       "id": "src_appstate_unlockassistant",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "unlockassistant()"
     },
     {
@@ -466,7 +466,7 @@
       "_origin": "ast",
       "id": "src_appstate_assistantcopy",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "assistantcopy()"
     },
     {
@@ -476,8 +476,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_appstate_h_src_appstate",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 0,
+      "community_name": "AppState.h",
       "norm_label": "appstate.h"
     },
     {
@@ -488,7 +488,7 @@
       "_origin": "ast",
       "id": "src_appstate_sensorreading",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "sensorreading"
     },
     {
@@ -499,7 +499,7 @@
       "_origin": "ast",
       "id": "src_appstate_sensorreading_tempc",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "tempc"
     },
     {
@@ -510,7 +510,7 @@
       "_origin": "ast",
       "id": "src_appstate_sensorreading_humidity",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "humidity"
     },
     {
@@ -521,7 +521,7 @@
       "_origin": "ast",
       "id": "src_appstate_sensorreading_valid",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "valid"
     },
     {
@@ -532,7 +532,7 @@
       "_origin": "ast",
       "id": "src_appstate_sensorreading_ts",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "ts"
     },
     {
@@ -543,7 +543,7 @@
       "_origin": "ast",
       "id": "src_appstate_weatherdata",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "weatherdata"
     },
     {
@@ -554,7 +554,7 @@
       "_origin": "ast",
       "id": "src_appstate_weatherdata_valid",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "valid"
     },
     {
@@ -565,7 +565,7 @@
       "_origin": "ast",
       "id": "src_appstate_weatherdata_isday",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "isday"
     },
     {
@@ -576,7 +576,7 @@
       "_origin": "ast",
       "id": "src_appstate_weatherdata_ts",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "ts"
     },
     {
@@ -587,7 +587,7 @@
       "_origin": "ast",
       "id": "src_appstate_weatherdata_tempc",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "tempc"
     },
     {
@@ -598,7 +598,7 @@
       "_origin": "ast",
       "id": "src_appstate_weatherdata_humiditypct",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "humiditypct"
     },
     {
@@ -609,7 +609,7 @@
       "_origin": "ast",
       "id": "src_appstate_weatherdata_windkph",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "windkph"
     },
     {
@@ -620,7 +620,7 @@
       "_origin": "ast",
       "id": "src_appstate_weatherdata_winddirectiondeg",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "winddirectiondeg"
     },
     {
@@ -631,7 +631,7 @@
       "_origin": "ast",
       "id": "src_appstate_weatherdata_highc",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "highc"
     },
     {
@@ -642,7 +642,7 @@
       "_origin": "ast",
       "id": "src_appstate_weatherdata_lowc",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "lowc"
     },
     {
@@ -653,7 +653,7 @@
       "_origin": "ast",
       "id": "src_appstate_weatherdata_precipprobabilitypct",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "precipprobabilitypct"
     },
     {
@@ -664,7 +664,7 @@
       "_origin": "ast",
       "id": "src_appstate_weatherdata_weathercode",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "weathercode"
     },
     {
@@ -675,7 +675,7 @@
       "_origin": "ast",
       "id": "src_appstate_weatherdata_city",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "city"
     },
     {
@@ -686,7 +686,7 @@
       "_origin": "ast",
       "id": "src_appstate_spectrumreading",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "spectrumreading"
     },
     {
@@ -697,7 +697,7 @@
       "_origin": "ast",
       "id": "src_appstate_spectrumreading_bins",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "bins"
     },
     {
@@ -708,7 +708,7 @@
       "_origin": "ast",
       "id": "src_appstate_spectrumreading_volumedb",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "volumedb"
     },
     {
@@ -719,7 +719,7 @@
       "_origin": "ast",
       "id": "src_appstate_spectrumreading_ts",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "ts"
     },
     {
@@ -730,7 +730,7 @@
       "_origin": "ast",
       "id": "src_appstate_spectrumreading_valid",
       "community": 0,
-      "community_name": "AppState.cpp",
+      "community_name": "AppState.h",
       "norm_label": "valid"
     },
     {
@@ -740,8 +740,8 @@
       "source_location": "L70",
       "_origin": "ast",
       "id": "src_appstate_assistantstate",
-      "community": 17,
-      "community_name": "SignalWaterfallPage",
+      "community": 0,
+      "community_name": "AppState.h",
       "norm_label": "assistantstate"
     },
     {
@@ -751,8 +751,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_appstate_h_assistantphase",
-      "community": 17,
-      "community_name": "SignalWaterfallPage",
+      "community": 0,
+      "community_name": "AppState.h",
       "norm_label": "assistantphase"
     },
     {
@@ -762,8 +762,8 @@
       "source_location": "L71",
       "_origin": "ast",
       "id": "src_appstate_assistantstate_phase",
-      "community": 17,
-      "community_name": "SignalWaterfallPage",
+      "community": 0,
+      "community_name": "AppState.h",
       "norm_label": "phase"
     },
     {
@@ -784,8 +784,8 @@
       "source_location": "L72",
       "_origin": "ast",
       "id": "src_appstate_assistantstate_transcript",
-      "community": 17,
-      "community_name": "SignalWaterfallPage",
+      "community": 0,
+      "community_name": "AppState.h",
       "norm_label": "transcript"
     },
     {
@@ -795,8 +795,8 @@
       "source_location": "L73",
       "_origin": "ast",
       "id": "src_appstate_assistantstate_answer",
-      "community": 17,
-      "community_name": "SignalWaterfallPage",
+      "community": 0,
+      "community_name": "AppState.h",
       "norm_label": "answer"
     },
     {
@@ -806,8 +806,8 @@
       "source_location": "L74",
       "_origin": "ast",
       "id": "src_appstate_assistantstate_error",
-      "community": 17,
-      "community_name": "SignalWaterfallPage",
+      "community": 0,
+      "community_name": "AppState.h",
       "norm_label": "error"
     },
     {
@@ -817,8 +817,8 @@
       "source_location": "L75",
       "_origin": "ast",
       "id": "src_appstate_assistantstate_scrollline",
-      "community": 17,
-      "community_name": "SignalWaterfallPage",
+      "community": 0,
+      "community_name": "AppState.h",
       "norm_label": "scrollline"
     },
     {
@@ -828,8 +828,8 @@
       "source_location": "L76",
       "_origin": "ast",
       "id": "src_appstate_assistantstate_streaming",
-      "community": 17,
-      "community_name": "SignalWaterfallPage",
+      "community": 0,
+      "community_name": "AppState.h",
       "norm_label": "streaming"
     },
     {
@@ -1059,8 +1059,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_assistanttask_h_src_assistanttask",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 15,
+      "community_name": "AssistantPage.cpp",
       "norm_label": "assistanttask.h"
     },
     {
@@ -1070,8 +1070,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_audiocapture_cpp_src_audiocapture",
-      "community": 19,
-      "community_name": "AudioCapture.cpp",
+      "community": 5,
+      "community_name": "Config",
       "norm_label": "audiocapture.cpp"
     },
     {
@@ -1081,8 +1081,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "src_audiocapture_convertsample",
-      "community": 19,
-      "community_name": "AudioCapture.cpp",
+      "community": 5,
+      "community_name": "Config",
       "norm_label": "convertsample()"
     },
     {
@@ -1092,8 +1092,8 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "src_audiocapture_framerms",
-      "community": 19,
-      "community_name": "AudioCapture.cpp",
+      "community": 5,
+      "community_name": "Config",
       "norm_label": "framerms()"
     },
     {
@@ -1103,8 +1103,8 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "src_audiocapture_writewavheader",
-      "community": 19,
-      "community_name": "AudioCapture.cpp",
+      "community": 5,
+      "community_name": "Config",
       "norm_label": "writewavheader()"
     },
     {
@@ -1114,8 +1114,8 @@
       "source_location": "L68",
       "_origin": "ast",
       "id": "src_audiocapture_readframe",
-      "community": 19,
-      "community_name": "AudioCapture.cpp",
+      "community": 5,
+      "community_name": "Config",
       "norm_label": "readframe()"
     },
     {
@@ -1125,8 +1125,8 @@
       "source_location": "L80",
       "_origin": "ast",
       "id": "src_audiocapture_begin",
-      "community": 19,
-      "community_name": "AudioCapture.cpp",
+      "community": 5,
+      "community_name": "Config",
       "norm_label": "begin()"
     },
     {
@@ -1136,8 +1136,8 @@
       "source_location": "L127",
       "_origin": "ast",
       "id": "src_audiocapture_cancel",
-      "community": 19,
-      "community_name": "AudioCapture.cpp",
+      "community": 5,
+      "community_name": "Config",
       "norm_label": "cancel()"
     },
     {
@@ -1147,8 +1147,8 @@
       "source_location": "L129",
       "_origin": "ast",
       "id": "src_audiocapture_record",
-      "community": 19,
-      "community_name": "AudioCapture.cpp",
+      "community": 5,
+      "community_name": "Config",
       "norm_label": "record()"
     },
     {
@@ -1158,8 +1158,8 @@
       "source_location": "L208",
       "_origin": "ast",
       "id": "src_audiocapture_streambegin",
-      "community": 19,
-      "community_name": "AudioCapture.cpp",
+      "community": 5,
+      "community_name": "Config",
       "norm_label": "streambegin()"
     },
     {
@@ -1169,8 +1169,8 @@
       "source_location": "L218",
       "_origin": "ast",
       "id": "src_audiocapture_streamread",
-      "community": 19,
-      "community_name": "AudioCapture.cpp",
+      "community": 5,
+      "community_name": "Config",
       "norm_label": "streamread()"
     },
     {
@@ -1180,8 +1180,8 @@
       "source_location": "L234",
       "_origin": "ast",
       "id": "src_audiocapture_streamend",
-      "community": 19,
-      "community_name": "AudioCapture.cpp",
+      "community": 5,
+      "community_name": "Config",
       "norm_label": "streamend()"
     },
     {
@@ -1191,8 +1191,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_audiocapture_h_src_audiocapture",
-      "community": 19,
-      "community_name": "AudioCapture.cpp",
+      "community": 7,
+      "community_name": "AssistantTask.cpp",
       "norm_label": "audiocapture.h"
     },
     {
@@ -1224,8 +1224,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_config_h_src_config",
-      "community": 10,
-      "community_name": "NetManager.cpp",
+      "community": 5,
+      "community_name": "Config",
       "norm_label": "config.h"
     },
     {
@@ -1741,8 +1741,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_navmenu_cpp_src_navmenu",
-      "community": 2,
-      "community_name": "Page",
+      "community": 23,
+      "community_name": "NavMenu.cpp",
       "norm_label": "navmenu.cpp"
     },
     {
@@ -1752,8 +1752,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_navmenu_renderlist",
-      "community": 2,
-      "community_name": "Page",
+      "community": 23,
+      "community_name": "NavMenu.cpp",
       "norm_label": "renderlist()"
     },
     {
@@ -1763,8 +1763,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_navmenu_cpp_u8g2",
-      "community": 2,
-      "community_name": "Page",
+      "community": 23,
+      "community_name": "NavMenu.cpp",
       "norm_label": "u8g2"
     },
     {
@@ -1774,8 +1774,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "drawrow",
-      "community": 2,
-      "community_name": "Page",
+      "community": 23,
+      "community_name": "NavMenu.cpp",
       "norm_label": "drawrow"
     },
     {
@@ -1785,8 +1785,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_navmenu_cpp_buttonid",
-      "community": 2,
-      "community_name": "Page",
+      "community": 23,
+      "community_name": "NavMenu.cpp",
       "norm_label": "buttonid"
     },
     {
@@ -1796,8 +1796,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_navmenu_h_src_navmenu",
-      "community": 2,
-      "community_name": "Page",
+      "community": 26,
+      "community_name": "Category",
       "norm_label": "navmenu.h"
     },
     {
@@ -1807,8 +1807,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "src_navmenu_navmenu",
-      "community": 2,
-      "community_name": "Page",
+      "community": 19,
+      "community_name": "NavMenu",
       "norm_label": "navmenu"
     },
     {
@@ -1818,8 +1818,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "src_navmenu_navmenu_begin",
-      "community": 2,
-      "community_name": "Page",
+      "community": 26,
+      "community_name": "Category",
       "norm_label": "begin"
     },
     {
@@ -1829,8 +1829,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "src_navmenu_navmenu_isopen",
-      "community": 2,
-      "community_name": "Page",
+      "community": 19,
+      "community_name": "NavMenu",
       "norm_label": ".isopen()"
     },
     {
@@ -1840,8 +1840,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_navmenu_navmenu_openatroot",
-      "community": 2,
-      "community_name": "Page",
+      "community": 19,
+      "community_name": "NavMenu",
       "norm_label": "openatroot"
     },
     {
@@ -1851,8 +1851,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "src_navmenu_navmenu_openfocusedon",
-      "community": 2,
-      "community_name": "Page",
+      "community": 19,
+      "community_name": "NavMenu",
       "norm_label": "openfocusedon"
     },
     {
@@ -1862,8 +1862,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "src_navmenu_navmenu_handlebutton",
-      "community": 2,
-      "community_name": "Page",
+      "community": 23,
+      "community_name": "NavMenu.cpp",
       "norm_label": "handlebutton"
     },
     {
@@ -1873,8 +1873,8 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "src_navmenu_navmenu_render",
-      "community": 2,
-      "community_name": "Page",
+      "community": 23,
+      "community_name": "NavMenu.cpp",
       "norm_label": "render"
     },
     {
@@ -1884,8 +1884,8 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "src_navmenu_navmenu_favoritecount",
-      "community": 2,
-      "community_name": "Page",
+      "community": 23,
+      "community_name": "NavMenu.cpp",
       "norm_label": "favoritecount"
     },
     {
@@ -1895,8 +1895,8 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "src_navmenu_navmenu_favoritepage",
-      "community": 2,
-      "community_name": "Page",
+      "community": 23,
+      "community_name": "NavMenu.cpp",
       "norm_label": "favoritepage"
     },
     {
@@ -1906,8 +1906,8 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "src_navmenu_navmenu_flatindexof",
-      "community": 2,
-      "community_name": "Page",
+      "community": 19,
+      "community_name": "NavMenu",
       "norm_label": "flatindexof"
     },
     {
@@ -1917,8 +1917,8 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "src_navmenu_navmenu_flatindex",
-      "community": 2,
-      "community_name": "Page",
+      "community": 23,
+      "community_name": "NavMenu.cpp",
       "norm_label": "flatindex"
     },
     {
@@ -1928,8 +1928,8 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "src_navmenu_navmenu_isfavoriteflat",
-      "community": 2,
-      "community_name": "Page",
+      "community": 23,
+      "community_name": "NavMenu.cpp",
       "norm_label": "isfavoriteflat"
     },
     {
@@ -1939,8 +1939,8 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "src_navmenu_navmenu_togglefavorite",
-      "community": 2,
-      "community_name": "Page",
+      "community": 23,
+      "community_name": "NavMenu.cpp",
       "norm_label": "togglefavorite"
     },
     {
@@ -1950,8 +1950,8 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "src_navmenu_navmenu_categories",
-      "community": 2,
-      "community_name": "Page",
+      "community": 19,
+      "community_name": "NavMenu",
       "norm_label": "categories_"
     },
     {
@@ -1961,8 +1961,8 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "src_navmenu_navmenu_categorycount",
-      "community": 2,
-      "community_name": "Page",
+      "community": 19,
+      "community_name": "NavMenu",
       "norm_label": "categorycount_"
     },
     {
@@ -1972,8 +1972,8 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "src_navmenu_navmenu_open",
-      "community": 2,
-      "community_name": "Page",
+      "community": 19,
+      "community_name": "NavMenu",
       "norm_label": "open_"
     },
     {
@@ -1983,8 +1983,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_navmenu_h_level",
-      "community": 2,
-      "community_name": "Page",
+      "community": 19,
+      "community_name": "NavMenu",
       "norm_label": "level"
     },
     {
@@ -1994,8 +1994,8 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "src_navmenu_navmenu_level",
-      "community": 2,
-      "community_name": "Page",
+      "community": 19,
+      "community_name": "NavMenu",
       "norm_label": "level_"
     },
     {
@@ -2005,8 +2005,8 @@
       "source_location": "L49",
       "_origin": "ast",
       "id": "src_navmenu_navmenu_categorycursor",
-      "community": 2,
-      "community_name": "Page",
+      "community": 19,
+      "community_name": "NavMenu",
       "norm_label": "categorycursor_"
     },
     {
@@ -2016,8 +2016,8 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "src_navmenu_navmenu_toolcursor",
-      "community": 2,
-      "community_name": "Page",
+      "community": 19,
+      "community_name": "NavMenu",
       "norm_label": "toolcursor_"
     },
     {
@@ -2027,8 +2027,8 @@
       "source_location": "L51",
       "_origin": "ast",
       "id": "src_navmenu_navmenu_favoritesmask",
-      "community": 2,
-      "community_name": "Page",
+      "community": 19,
+      "community_name": "NavMenu",
       "norm_label": "favoritesmask_"
     },
     {
@@ -2346,7 +2346,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "src_page_page",
-      "community": 2,
+      "community": 33,
       "community_name": "Page",
       "norm_label": "page"
     },
@@ -2357,7 +2357,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "src_page_page_page",
-      "community": 2,
+      "community": 33,
       "community_name": "Page",
       "norm_label": ".~page()"
     },
@@ -2368,8 +2368,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_page_page_name",
-      "community": 10,
-      "community_name": "NetManager.cpp",
+      "community": 27,
+      "community_name": "SerialConsole.cpp",
       "norm_label": "name"
     },
     {
@@ -2379,7 +2379,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "src_page_page_onenter",
-      "community": 2,
+      "community": 33,
       "community_name": "Page",
       "norm_label": ".onenter()"
     },
@@ -2390,7 +2390,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_page_page_onexit",
-      "community": 2,
+      "community": 33,
       "community_name": "Page",
       "norm_label": ".onexit()"
     },
@@ -2401,7 +2401,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "src_page_page_onbutton",
-      "community": 2,
+      "community": 33,
       "community_name": "Page",
       "norm_label": ".onbutton()"
     },
@@ -2412,7 +2412,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_page_h_buttonid",
-      "community": 2,
+      "community": 33,
       "community_name": "Page",
       "norm_label": "buttonid"
     },
@@ -2423,7 +2423,7 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "src_page_page_consumesleft",
-      "community": 2,
+      "community": 33,
       "community_name": "Page",
       "norm_label": ".consumesleft()"
     },
@@ -2434,7 +2434,7 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "src_page_page_consumesright",
-      "community": 2,
+      "community": 33,
       "community_name": "Page",
       "norm_label": ".consumesright()"
     },
@@ -2445,7 +2445,7 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "src_page_page_render",
-      "community": 2,
+      "community": 33,
       "community_name": "Page",
       "norm_label": "render"
     },
@@ -2457,7 +2457,7 @@
       "_origin": "ast",
       "id": "src_pagemanager_cpp_src_pagemanager",
       "community": 2,
-      "community_name": "Page",
+      "community_name": "PageManager",
       "norm_label": "pagemanager.cpp"
     },
     {
@@ -2468,7 +2468,7 @@
       "_origin": "ast",
       "id": "src_pagemanager_cpp_entrymode",
       "community": 2,
-      "community_name": "Page",
+      "community_name": "PageManager",
       "norm_label": "entrymode"
     },
     {
@@ -2479,7 +2479,7 @@
       "_origin": "ast",
       "id": "src_pagemanager_cpp_buttonid",
       "community": 2,
-      "community_name": "Page",
+      "community_name": "PageManager",
       "norm_label": "buttonid"
     },
     {
@@ -2490,7 +2490,7 @@
       "_origin": "ast",
       "id": "src_pagemanager_cpp_u8g2",
       "community": 2,
-      "community_name": "Page",
+      "community_name": "PageManager",
       "norm_label": "u8g2"
     },
     {
@@ -2500,8 +2500,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_pagemanager_h_src_pagemanager",
-      "community": 2,
-      "community_name": "Page",
+      "community": 27,
+      "community_name": "SerialConsole.cpp",
       "norm_label": "pagemanager.h"
     },
     {
@@ -2512,7 +2512,7 @@
       "_origin": "ast",
       "id": "src_pagemanager_pagemanager",
       "community": 2,
-      "community_name": "Page",
+      "community_name": "PageManager",
       "norm_label": "pagemanager"
     },
     {
@@ -2523,7 +2523,7 @@
       "_origin": "ast",
       "id": "src_pagemanager_pagemanager_begin",
       "community": 2,
-      "community_name": "Page",
+      "community_name": "PageManager",
       "norm_label": "begin"
     },
     {
@@ -2534,7 +2534,7 @@
       "_origin": "ast",
       "id": "src_pagemanager_pagemanager_handlebutton",
       "community": 2,
-      "community_name": "Page",
+      "community_name": "PageManager",
       "norm_label": "handlebutton"
     },
     {
@@ -2545,7 +2545,7 @@
       "_origin": "ast",
       "id": "src_pagemanager_pagemanager_render",
       "community": 2,
-      "community_name": "Page",
+      "community_name": "PageManager",
       "norm_label": "render"
     },
     {
@@ -2556,7 +2556,7 @@
       "_origin": "ast",
       "id": "src_pagemanager_pagemanager_current",
       "community": 2,
-      "community_name": "Page",
+      "community_name": "PageManager",
       "norm_label": ".current()"
     },
     {
@@ -2567,7 +2567,7 @@
       "_origin": "ast",
       "id": "src_pagemanager_pagemanager_switchto",
       "community": 2,
-      "community_name": "Page",
+      "community_name": "PageManager",
       "norm_label": "switchto"
     },
     {
@@ -2578,7 +2578,7 @@
       "_origin": "ast",
       "id": "src_pagemanager_pagemanager_cyclefavorite",
       "community": 2,
-      "community_name": "Page",
+      "community_name": "PageManager",
       "norm_label": "cyclefavorite"
     },
     {
@@ -2589,7 +2589,7 @@
       "_origin": "ast",
       "id": "src_pagemanager_pagemanager_home",
       "community": 2,
-      "community_name": "Page",
+      "community_name": "PageManager",
       "norm_label": "home_"
     },
     {
@@ -2600,7 +2600,7 @@
       "_origin": "ast",
       "id": "src_pagemanager_pagemanager_pinned",
       "community": 2,
-      "community_name": "Page",
+      "community_name": "PageManager",
       "norm_label": "pinned_"
     },
     {
@@ -2611,7 +2611,7 @@
       "_origin": "ast",
       "id": "src_pagemanager_pagemanager_active",
       "community": 2,
-      "community_name": "Page",
+      "community_name": "PageManager",
       "norm_label": "active_"
     },
     {
@@ -2622,7 +2622,7 @@
       "_origin": "ast",
       "id": "src_pagemanager_h_entrymode",
       "community": 2,
-      "community_name": "Page",
+      "community_name": "PageManager",
       "norm_label": "entrymode"
     },
     {
@@ -2633,7 +2633,7 @@
       "_origin": "ast",
       "id": "src_pagemanager_pagemanager_entrymode",
       "community": 2,
-      "community_name": "Page",
+      "community_name": "PageManager",
       "norm_label": "entrymode_"
     },
     {
@@ -2742,8 +2742,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_sensortask_cpp_src_sensortask",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 0,
+      "community_name": "AppState.h",
       "norm_label": "sensortask.cpp"
     },
     {
@@ -2764,8 +2764,8 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "src_sensortask_start",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 0,
+      "community_name": "AppState.h",
       "norm_label": "start()"
     },
     {
@@ -2775,8 +2775,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_sensortask_h_src_sensortask",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 0,
+      "community_name": "AppState.h",
       "norm_label": "sensortask.h"
     },
     {
@@ -2786,8 +2786,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_serialconsole_cpp_src_serialconsole",
-      "community": 10,
-      "community_name": "NetManager.cpp",
+      "community": 27,
+      "community_name": "SerialConsole.cpp",
       "norm_label": "serialconsole.cpp"
     },
     {
@@ -2797,8 +2797,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "src_serialconsole_printhelp",
-      "community": 10,
-      "community_name": "NetManager.cpp",
+      "community": 27,
+      "community_name": "SerialConsole.cpp",
       "norm_label": "printhelp()"
     },
     {
@@ -2808,8 +2808,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "src_serialconsole_printstatus",
-      "community": 10,
-      "community_name": "NetManager.cpp",
+      "community": 27,
+      "community_name": "SerialConsole.cpp",
       "norm_label": "printstatus()"
     },
     {
@@ -2819,8 +2819,8 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "src_serialconsole_handleline",
-      "community": 10,
-      "community_name": "NetManager.cpp",
+      "community": 27,
+      "community_name": "SerialConsole.cpp",
       "norm_label": "handleline()"
     },
     {
@@ -2830,8 +2830,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_serialconsole_cpp_string",
-      "community": 10,
-      "community_name": "NetManager.cpp",
+      "community": 27,
+      "community_name": "SerialConsole.cpp",
       "norm_label": "string"
     },
     {
@@ -2841,8 +2841,8 @@
       "source_location": "L115",
       "_origin": "ast",
       "id": "src_serialconsole_task",
-      "community": 10,
-      "community_name": "NetManager.cpp",
+      "community": 27,
+      "community_name": "SerialConsole.cpp",
       "norm_label": "task()"
     },
     {
@@ -2852,8 +2852,8 @@
       "source_location": "L137",
       "_origin": "ast",
       "id": "src_serialconsole_start",
-      "community": 10,
-      "community_name": "NetManager.cpp",
+      "community": 27,
+      "community_name": "SerialConsole.cpp",
       "norm_label": "start()"
     },
     {
@@ -2863,8 +2863,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_serialconsole_h_src_serialconsole",
-      "community": 10,
-      "community_name": "NetManager.cpp",
+      "community": 27,
+      "community_name": "SerialConsole.cpp",
       "norm_label": "serialconsole.h"
     },
     {
@@ -2874,8 +2874,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_spectrumtask_cpp_src_spectrumtask",
-      "community": 19,
-      "community_name": "AudioCapture.cpp",
+      "community": 7,
+      "community_name": "AssistantTask.cpp",
       "norm_label": "spectrumtask.cpp"
     },
     {
@@ -2885,8 +2885,8 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "src_spectrumtask_samplerms",
-      "community": 19,
-      "community_name": "AudioCapture.cpp",
+      "community": 7,
+      "community_name": "AssistantTask.cpp",
       "norm_label": "samplerms()"
     },
     {
@@ -2896,8 +2896,8 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "src_spectrumtask_publishspectrum",
-      "community": 19,
-      "community_name": "AudioCapture.cpp",
+      "community": 7,
+      "community_name": "AssistantTask.cpp",
       "norm_label": "publishspectrum()"
     },
     {
@@ -2907,8 +2907,8 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "src_spectrumtask_task",
-      "community": 19,
-      "community_name": "AudioCapture.cpp",
+      "community": 7,
+      "community_name": "AssistantTask.cpp",
       "norm_label": "task()"
     },
     {
@@ -2918,8 +2918,8 @@
       "source_location": "L90",
       "_origin": "ast",
       "id": "src_spectrumtask_start",
-      "community": 19,
-      "community_name": "AudioCapture.cpp",
+      "community": 7,
+      "community_name": "AssistantTask.cpp",
       "norm_label": "start()"
     },
     {
@@ -2929,8 +2929,8 @@
       "source_location": "L95",
       "_origin": "ast",
       "id": "src_spectrumtask_resume",
-      "community": 19,
-      "community_name": "AudioCapture.cpp",
+      "community": 7,
+      "community_name": "AssistantTask.cpp",
       "norm_label": "resume()"
     },
     {
@@ -2940,8 +2940,8 @@
       "source_location": "L97",
       "_origin": "ast",
       "id": "src_spectrumtask_pause",
-      "community": 19,
-      "community_name": "AudioCapture.cpp",
+      "community": 7,
+      "community_name": "AssistantTask.cpp",
       "norm_label": "pause()"
     },
     {
@@ -2951,8 +2951,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_spectrumtask_h_src_spectrumtask",
-      "community": 19,
-      "community_name": "AudioCapture.cpp",
+      "community": 7,
+      "community_name": "AssistantTask.cpp",
       "norm_label": "spectrumtask.h"
     },
     {
@@ -2962,8 +2962,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_toolcatalog",
-      "community": 2,
-      "community_name": "Page",
+      "community": 26,
+      "community_name": "Category",
       "norm_label": "toolcatalog.h"
     },
     {
@@ -2973,8 +2973,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "src_toolcatalog_tool",
-      "community": 2,
-      "community_name": "Page",
+      "community": 26,
+      "community_name": "Category",
       "norm_label": "tool"
     },
     {
@@ -2984,8 +2984,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_toolcatalog_tool_name",
-      "community": 2,
-      "community_name": "Page",
+      "community": 26,
+      "community_name": "Category",
       "norm_label": "name"
     },
     {
@@ -2995,8 +2995,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "src_toolcatalog_tool_page",
-      "community": 2,
-      "community_name": "Page",
+      "community": 26,
+      "community_name": "Category",
       "norm_label": "page"
     },
     {
@@ -3006,8 +3006,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "src_toolcatalog_category",
-      "community": 2,
-      "community_name": "Page",
+      "community": 26,
+      "community_name": "Category",
       "norm_label": "category"
     },
     {
@@ -3017,8 +3017,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "src_toolcatalog_category_name",
-      "community": 2,
-      "community_name": "Page",
+      "community": 26,
+      "community_name": "Category",
       "norm_label": "name"
     },
     {
@@ -3028,8 +3028,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_toolcatalog_category_tools",
-      "community": 2,
-      "community_name": "Page",
+      "community": 26,
+      "community_name": "Category",
       "norm_label": "tools"
     },
     {
@@ -3039,8 +3039,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "src_toolcatalog_category_toolcount",
-      "community": 2,
-      "community_name": "Page",
+      "community": 26,
+      "community_name": "Category",
       "norm_label": "toolcount"
     },
     {
@@ -3171,8 +3171,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_wifichannelscanner_cpp_src_wifichannelscanner",
-      "community": 15,
-      "community_name": "WifiChannelScanner.cpp",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "wifichannelscanner.cpp"
     },
     {
@@ -3182,8 +3182,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "src_wifichannelscanner_onwifiscanevent",
-      "community": 15,
-      "community_name": "WifiChannelScanner.cpp",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "onwifiscanevent()"
     },
     {
@@ -3193,8 +3193,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "arduino_event_id_t",
-      "community": 15,
-      "community_name": "WifiChannelScanner.cpp",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "arduino_event_id_t"
     },
     {
@@ -3204,8 +3204,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "src_wifichannelscanner_classifysecurity",
-      "community": 15,
-      "community_name": "WifiChannelScanner.cpp",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "classifysecurity()"
     },
     {
@@ -3215,8 +3215,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_wifichannelscanner_cpp_apsecurity",
-      "community": 15,
-      "community_name": "WifiChannelScanner.cpp",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "apsecurity"
     },
     {
@@ -3226,8 +3226,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "wifi_auth_mode_t",
-      "community": 15,
-      "community_name": "WifiChannelScanner.cpp",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "wifi_auth_mode_t"
     },
     {
@@ -3237,8 +3237,8 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "src_wifichannelscanner_toapinfo",
-      "community": 15,
-      "community_name": "WifiChannelScanner.cpp",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "toapinfo()"
     },
     {
@@ -3248,8 +3248,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "wifi_ap_record_t",
-      "community": 15,
-      "community_name": "WifiChannelScanner.cpp",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "wifi_ap_record_t"
     },
     {
@@ -3259,8 +3259,8 @@
       "source_location": "L67",
       "_origin": "ast",
       "id": "src_wifichannelscanner_apsecurityname",
-      "community": 15,
-      "community_name": "WifiChannelScanner.cpp",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "apsecurityname()"
     },
     {
@@ -3270,8 +3270,8 @@
       "source_location": "L78",
       "_origin": "ast",
       "id": "src_wifichannelscanner_apauthmodename",
-      "community": 15,
-      "community_name": "WifiChannelScanner.cpp",
+      "community": 14,
+      "community_name": "ApDetailView",
       "norm_label": "apauthmodename()"
     },
     {
@@ -3281,8 +3281,8 @@
       "source_location": "L113",
       "_origin": "ast",
       "id": "src_wifichannelscanner_apauthmechanismname",
-      "community": 15,
-      "community_name": "WifiChannelScanner.cpp",
+      "community": 14,
+      "community_name": "ApDetailView",
       "norm_label": "apauthmechanismname()"
     },
     {
@@ -3292,8 +3292,8 @@
       "source_location": "L150",
       "_origin": "ast",
       "id": "src_wifichannelscanner_apciphername",
-      "community": 15,
-      "community_name": "WifiChannelScanner.cpp",
+      "community": 14,
+      "community_name": "ApDetailView",
       "norm_label": "apciphername()"
     },
     {
@@ -3314,8 +3314,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_wifichannelscanner_apinfo",
-      "community": 27,
-      "community_name": "ApInfo",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "apinfo"
     },
     {
@@ -3325,8 +3325,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "src_wifichannelscanner_apinfo_bssid",
-      "community": 27,
-      "community_name": "ApInfo",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "bssid"
     },
     {
@@ -3336,8 +3336,8 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "src_wifichannelscanner_apinfo_ssid",
-      "community": 27,
-      "community_name": "ApInfo",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "ssid"
     },
     {
@@ -3347,8 +3347,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "src_wifichannelscanner_apinfo_rssi",
-      "community": 27,
-      "community_name": "ApInfo",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "rssi"
     },
     {
@@ -3358,8 +3358,8 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "src_wifichannelscanner_apinfo_channel",
-      "community": 27,
-      "community_name": "ApInfo",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "channel"
     },
     {
@@ -3369,8 +3369,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_wifichannelscanner_h_apsecurity",
-      "community": 27,
-      "community_name": "ApInfo",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "apsecurity"
     },
     {
@@ -3380,8 +3380,8 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "src_wifichannelscanner_apinfo_security",
-      "community": 27,
-      "community_name": "ApInfo",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "security"
     },
     {
@@ -3391,8 +3391,8 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "src_wifichannelscanner_apinfo_authmode",
-      "community": 27,
-      "community_name": "ApInfo",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "authmode"
     },
     {
@@ -3402,8 +3402,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "src_wifichannelscanner_apinfo_pairwisecipher",
-      "community": 27,
-      "community_name": "ApInfo",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "pairwisecipher"
     },
     {
@@ -3413,8 +3413,8 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "src_wifichannelscanner_apinfo_groupcipher",
-      "community": 27,
-      "community_name": "ApInfo",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "groupcipher"
     },
     {
@@ -3424,8 +3424,8 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "src_wifichannelscanner_apinfo_wps",
-      "community": 27,
-      "community_name": "ApInfo",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "wps"
     },
     {
@@ -3435,8 +3435,8 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "src_wifichannelscanner_apinfo_phy11b",
-      "community": 27,
-      "community_name": "ApInfo",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "phy11b"
     },
     {
@@ -3446,8 +3446,8 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "src_wifichannelscanner_apinfo_phy11g",
-      "community": 27,
-      "community_name": "ApInfo",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "phy11g"
     },
     {
@@ -3457,8 +3457,8 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "src_wifichannelscanner_apinfo_phy11n",
-      "community": 27,
-      "community_name": "ApInfo",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "phy11n"
     },
     {
@@ -3468,8 +3468,8 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "src_wifichannelscanner_apinfo_phy11ax",
-      "community": 27,
-      "community_name": "ApInfo",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "phy11ax"
     },
     {
@@ -3479,8 +3479,8 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "src_wifichannelscanner_apinfo_lastseenms",
-      "community": 27,
-      "community_name": "ApInfo",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "lastseenms"
     },
     {
@@ -3490,7 +3490,7 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "src_wifichannelscanner_wifichannelscanner",
-      "community": 23,
+      "community": 20,
       "community_name": "WifiChannelScanner",
       "norm_label": "wifichannelscanner"
     },
@@ -3501,7 +3501,7 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "src_wifichannelscanner_wifichannelscanner_max_aps",
-      "community": 23,
+      "community": 20,
       "community_name": "WifiChannelScanner",
       "norm_label": "max_aps"
     },
@@ -3512,7 +3512,7 @@
       "source_location": "L53",
       "_origin": "ast",
       "id": "src_wifichannelscanner_wifichannelscanner_min_channel",
-      "community": 23,
+      "community": 20,
       "community_name": "WifiChannelScanner",
       "norm_label": "min_channel"
     },
@@ -3523,7 +3523,7 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "src_wifichannelscanner_wifichannelscanner_max_channel",
-      "community": 23,
+      "community": 20,
       "community_name": "WifiChannelScanner",
       "norm_label": "max_channel"
     },
@@ -3534,8 +3534,8 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "src_wifichannelscanner_wifichannelscanner_begin",
-      "community": 15,
-      "community_name": "WifiChannelScanner.cpp",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "begin"
     },
     {
@@ -3545,8 +3545,8 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "src_wifichannelscanner_wifichannelscanner_end",
-      "community": 15,
-      "community_name": "WifiChannelScanner.cpp",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "end"
     },
     {
@@ -3556,8 +3556,8 @@
       "source_location": "L58",
       "_origin": "ast",
       "id": "src_wifichannelscanner_wifichannelscanner_tick",
-      "community": 15,
-      "community_name": "WifiChannelScanner.cpp",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "tick"
     },
     {
@@ -3567,7 +3567,7 @@
       "source_location": "L60",
       "_origin": "ast",
       "id": "src_wifichannelscanner_wifichannelscanner_count",
-      "community": 23,
+      "community": 20,
       "community_name": "WifiChannelScanner",
       "norm_label": ".count()"
     },
@@ -3578,8 +3578,8 @@
       "source_location": "L62",
       "_origin": "ast",
       "id": "src_wifichannelscanner_wifichannelscanner_findbybssid",
-      "community": 15,
-      "community_name": "WifiChannelScanner.cpp",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "findbybssid"
     },
     {
@@ -3589,7 +3589,7 @@
       "source_location": "L64",
       "_origin": "ast",
       "id": "src_wifichannelscanner_wifichannelscanner_currentchannel",
-      "community": 23,
+      "community": 20,
       "community_name": "WifiChannelScanner",
       "norm_label": ".currentchannel()"
     },
@@ -3600,7 +3600,7 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "src_wifichannelscanner_wifichannelscanner_isscanning",
-      "community": 23,
+      "community": 20,
       "community_name": "WifiChannelScanner",
       "norm_label": ".isscanning()"
     },
@@ -3611,8 +3611,8 @@
       "source_location": "L68",
       "_origin": "ast",
       "id": "src_wifichannelscanner_wifichannelscanner_mergeresult",
-      "community": 15,
-      "community_name": "WifiChannelScanner.cpp",
+      "community": 20,
+      "community_name": "WifiChannelScanner",
       "norm_label": "mergeresult"
     },
     {
@@ -3622,7 +3622,7 @@
       "source_location": "L70",
       "_origin": "ast",
       "id": "src_wifichannelscanner_wifichannelscanner_aps",
-      "community": 23,
+      "community": 20,
       "community_name": "WifiChannelScanner",
       "norm_label": "aps_"
     },
@@ -3633,7 +3633,7 @@
       "source_location": "L71",
       "_origin": "ast",
       "id": "src_wifichannelscanner_wifichannelscanner_apcount",
-      "community": 23,
+      "community": 20,
       "community_name": "WifiChannelScanner",
       "norm_label": "apcount_"
     },
@@ -3644,7 +3644,7 @@
       "source_location": "L72",
       "_origin": "ast",
       "id": "src_wifichannelscanner_wifichannelscanner_scanning",
-      "community": 23,
+      "community": 20,
       "community_name": "WifiChannelScanner",
       "norm_label": "scanning_"
     },
@@ -3655,7 +3655,7 @@
       "source_location": "L73",
       "_origin": "ast",
       "id": "src_wifichannelscanner_wifichannelscanner_scanchannel",
-      "community": 23,
+      "community": 20,
       "community_name": "WifiChannelScanner",
       "norm_label": "scanchannel_"
     },
@@ -3666,7 +3666,7 @@
       "source_location": "L74",
       "_origin": "ast",
       "id": "src_wifichannelscanner_wifichannelscanner_lastscanstartms",
-      "community": 23,
+      "community": 20,
       "community_name": "WifiChannelScanner",
       "norm_label": "lastscanstartms_"
     },
@@ -5052,8 +5052,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_modules_pwnagotchi_pwnface_cpp_src_modules_pwnagotchi_pwnface",
-      "community": 28,
-      "community_name": "LootServer.cpp",
+      "community": 34,
+      "community_name": "drawFace",
       "norm_label": "pwnface.cpp"
     },
     {
@@ -5063,8 +5063,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "src_modules_pwnagotchi_pwnface_blinking",
-      "community": 28,
-      "community_name": "LootServer.cpp",
+      "community": 34,
+      "community_name": "drawFace",
       "norm_label": "blinking()"
     },
     {
@@ -5074,8 +5074,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_modules_pwnagotchi_pwnface_draweye",
-      "community": 28,
-      "community_name": "LootServer.cpp",
+      "community": 34,
+      "community_name": "drawFace",
       "norm_label": "draweye()"
     },
     {
@@ -5085,8 +5085,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_modules_pwnagotchi_pwnface_cpp_u8g2",
-      "community": 28,
-      "community_name": "LootServer.cpp",
+      "community": 34,
+      "community_name": "drawFace",
       "norm_label": "u8g2"
     },
     {
@@ -5096,8 +5096,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_modules_pwnagotchi_pwnface_cpp_mood",
-      "community": 28,
-      "community_name": "LootServer.cpp",
+      "community": 34,
+      "community_name": "drawFace",
       "norm_label": "mood"
     },
     {
@@ -5107,8 +5107,8 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "src_modules_pwnagotchi_pwnface_drawmouth",
-      "community": 28,
-      "community_name": "LootServer.cpp",
+      "community": 34,
+      "community_name": "drawFace",
       "norm_label": "drawmouth()"
     },
     {
@@ -5118,8 +5118,8 @@
       "source_location": "L68",
       "_origin": "ast",
       "id": "src_modules_pwnagotchi_pwnface_drawface",
-      "community": 28,
-      "community_name": "LootServer.cpp",
+      "community": 34,
+      "community_name": "drawFace",
       "norm_label": "drawface()"
     },
     {
@@ -5129,8 +5129,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_modules_pwnagotchi_pwnface_h_src_modules_pwnagotchi_pwnface",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 34,
+      "community_name": "drawFace",
       "norm_label": "pwnface.h"
     },
     {
@@ -5338,8 +5338,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_modules_wifi_atk_deauthflood_h_src_modules_wifi_atk_deauthflood",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 25,
+      "community_name": "DeauthFlood",
       "norm_label": "deauthflood.h"
     },
     {
@@ -5569,8 +5569,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_modules_wifi_atk_stationsniffer_h_src_modules_wifi_atk_stationsniffer",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 21,
+      "community_name": "StationSniffer",
       "norm_label": "stationsniffer.h"
     },
     {
@@ -5899,8 +5899,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_pages_assistant_assistantpage_cpp_src_pages_assistant_assistantpage",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 15,
+      "community_name": "AssistantPage.cpp",
       "norm_label": "assistantpage.cpp"
     },
     {
@@ -5910,8 +5910,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "src_pages_assistant_assistantpage_dots",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 15,
+      "community_name": "AssistantPage.cpp",
       "norm_label": "dots()"
     },
     {
@@ -5921,8 +5921,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_pages_assistant_assistantpage_cpp_string",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 15,
+      "community_name": "AssistantPage.cpp",
       "norm_label": "string"
     },
     {
@@ -5932,8 +5932,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_pages_assistant_assistantpage_cpp_buttonid",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 15,
+      "community_name": "AssistantPage.cpp",
       "norm_label": "buttonid"
     },
     {
@@ -5943,8 +5943,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_pages_assistant_assistantpage_cpp_u8g2",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 15,
+      "community_name": "AssistantPage.cpp",
       "norm_label": "u8g2"
     },
     {
@@ -5954,8 +5954,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_pages_assistant_assistantpage_h_src_pages_assistant_assistantpage",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 15,
+      "community_name": "AssistantPage.cpp",
       "norm_label": "assistantpage.h"
     },
     {
@@ -5965,8 +5965,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "src_pages_assistant_assistantpage_assistantpage",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 15,
+      "community_name": "AssistantPage.cpp",
       "norm_label": "assistantpage"
     },
     {
@@ -5976,8 +5976,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "src_pages_assistant_assistantpage_assistantpage_name",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 15,
+      "community_name": "AssistantPage.cpp",
       "norm_label": ".name()"
     },
     {
@@ -5987,8 +5987,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "src_pages_assistant_assistantpage_assistantpage_onenter",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 15,
+      "community_name": "AssistantPage.cpp",
       "norm_label": "onenter"
     },
     {
@@ -5998,8 +5998,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "src_pages_assistant_assistantpage_assistantpage_onexit",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 15,
+      "community_name": "AssistantPage.cpp",
       "norm_label": "onexit"
     },
     {
@@ -6009,8 +6009,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_pages_assistant_assistantpage_assistantpage_onbutton",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 15,
+      "community_name": "AssistantPage.cpp",
       "norm_label": "onbutton"
     },
     {
@@ -6020,8 +6020,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "src_pages_assistant_assistantpage_assistantpage_render",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 15,
+      "community_name": "AssistantPage.cpp",
       "norm_label": "render"
     },
     {
@@ -6372,8 +6372,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_pages_system_otapage_cpp_src_pages_system_otapage",
-      "community": 10,
-      "community_name": "NetManager.cpp",
+      "community": 35,
+      "community_name": "OtaPage.cpp",
       "norm_label": "otapage.cpp"
     },
     {
@@ -6383,8 +6383,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_pages_system_otapage_cpp_u8g2",
-      "community": 10,
-      "community_name": "NetManager.cpp",
+      "community": 35,
+      "community_name": "OtaPage.cpp",
       "norm_label": "u8g2"
     },
     {
@@ -6394,8 +6394,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_pages_system_otapage_h_src_pages_system_otapage",
-      "community": 10,
-      "community_name": "NetManager.cpp",
+      "community": 35,
+      "community_name": "OtaPage.cpp",
       "norm_label": "otapage.h"
     },
     {
@@ -6405,8 +6405,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "src_pages_system_otapage_otapage",
-      "community": 10,
-      "community_name": "NetManager.cpp",
+      "community": 35,
+      "community_name": "OtaPage.cpp",
       "norm_label": "otapage"
     },
     {
@@ -6416,8 +6416,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_pages_system_otapage_otapage_name",
-      "community": 10,
-      "community_name": "NetManager.cpp",
+      "community": 35,
+      "community_name": "OtaPage.cpp",
       "norm_label": ".name()"
     },
     {
@@ -6427,8 +6427,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "src_pages_system_otapage_otapage_onenter",
-      "community": 10,
-      "community_name": "NetManager.cpp",
+      "community": 35,
+      "community_name": "OtaPage.cpp",
       "norm_label": "onenter"
     },
     {
@@ -6438,8 +6438,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_pages_system_otapage_otapage_onexit",
-      "community": 10,
-      "community_name": "NetManager.cpp",
+      "community": 35,
+      "community_name": "OtaPage.cpp",
       "norm_label": "onexit"
     },
     {
@@ -6449,8 +6449,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "src_pages_system_otapage_otapage_render",
-      "community": 10,
-      "community_name": "NetManager.cpp",
+      "community": 35,
+      "community_name": "OtaPage.cpp",
       "norm_label": "render"
     },
     {
@@ -6713,8 +6713,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_pages_wifi_apdetailview_cpp_u8g2",
-      "community": 15,
-      "community_name": "WifiChannelScanner.cpp",
+      "community": 14,
+      "community_name": "ApDetailView",
       "norm_label": "u8g2"
     },
     {
@@ -6724,8 +6724,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_pages_wifi_apdetailview_h_src_pages_wifi_apdetailview",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 14,
+      "community_name": "ApDetailView",
       "norm_label": "apdetailview.h"
     },
     {
@@ -6768,8 +6768,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "src_pages_wifi_apdetailview_apdetailview_render",
-      "community": 15,
-      "community_name": "WifiChannelScanner.cpp",
+      "community": 14,
+      "community_name": "ApDetailView",
       "norm_label": "render"
     },
     {
@@ -6846,7 +6846,7 @@
       "_origin": "ast",
       "id": "src_pages_wifi_aplistview_cpp_src_pages_wifi_aplistview",
       "community": 20,
-      "community_name": "ApListView",
+      "community_name": "WifiChannelScanner",
       "norm_label": "aplistview.cpp"
     },
     {
@@ -6857,7 +6857,7 @@
       "_origin": "ast",
       "id": "src_pages_wifi_aplistview_drawstatusbar",
       "community": 20,
-      "community_name": "ApListView",
+      "community_name": "WifiChannelScanner",
       "norm_label": "drawstatusbar()"
     },
     {
@@ -6868,7 +6868,7 @@
       "_origin": "ast",
       "id": "src_pages_wifi_aplistview_cpp_u8g2",
       "community": 20,
-      "community_name": "ApListView",
+      "community_name": "WifiChannelScanner",
       "norm_label": "u8g2"
     },
     {
@@ -6879,7 +6879,7 @@
       "_origin": "ast",
       "id": "src_pages_wifi_aplistview_cpp_buttonid",
       "community": 20,
-      "community_name": "ApListView",
+      "community_name": "WifiChannelScanner",
       "norm_label": "buttonid"
     },
     {
@@ -6901,7 +6901,7 @@
       "_origin": "ast",
       "id": "src_pages_wifi_aplistview_aplistview",
       "community": 20,
-      "community_name": "ApListView",
+      "community_name": "WifiChannelScanner",
       "norm_label": "aplistview"
     },
     {
@@ -6912,7 +6912,7 @@
       "_origin": "ast",
       "id": "src_pages_wifi_aplistview_aplistview_reset",
       "community": 20,
-      "community_name": "ApListView",
+      "community_name": "WifiChannelScanner",
       "norm_label": "reset"
     },
     {
@@ -6923,7 +6923,7 @@
       "_origin": "ast",
       "id": "src_pages_wifi_aplistview_aplistview_onbutton",
       "community": 20,
-      "community_name": "ApListView",
+      "community_name": "WifiChannelScanner",
       "norm_label": "onbutton"
     },
     {
@@ -6934,7 +6934,7 @@
       "_origin": "ast",
       "id": "src_pages_wifi_aplistview_aplistview_render",
       "community": 20,
-      "community_name": "ApListView",
+      "community_name": "WifiChannelScanner",
       "norm_label": "render"
     },
     {
@@ -6945,7 +6945,7 @@
       "_origin": "ast",
       "id": "src_pages_wifi_aplistview_aplistview_selectedindex",
       "community": 20,
-      "community_name": "ApListView",
+      "community_name": "WifiChannelScanner",
       "norm_label": "selectedindex"
     },
     {
@@ -6956,7 +6956,7 @@
       "_origin": "ast",
       "id": "src_pages_wifi_aplistview_aplistview_hasselection",
       "community": 20,
-      "community_name": "ApListView",
+      "community_name": "WifiChannelScanner",
       "norm_label": ".hasselection()"
     },
     {
@@ -6967,7 +6967,7 @@
       "_origin": "ast",
       "id": "src_pages_wifi_aplistview_aplistview_selectindex",
       "community": 20,
-      "community_name": "ApListView",
+      "community_name": "WifiChannelScanner",
       "norm_label": "selectindex"
     },
     {
@@ -6978,7 +6978,7 @@
       "_origin": "ast",
       "id": "src_pages_wifi_aplistview_aplistview_aps_per_page",
       "community": 20,
-      "community_name": "ApListView",
+      "community_name": "WifiChannelScanner",
       "norm_label": "aps_per_page"
     },
     {
@@ -6989,7 +6989,7 @@
       "_origin": "ast",
       "id": "src_pages_wifi_aplistview_aplistview_selectedbssid",
       "community": 20,
-      "community_name": "ApListView",
+      "community_name": "WifiChannelScanner",
       "norm_label": "selectedbssid_"
     },
     {
@@ -7000,7 +7000,7 @@
       "_origin": "ast",
       "id": "src_pages_wifi_aplistview_aplistview_lastscrollms",
       "community": 20,
-      "community_name": "ApListView",
+      "community_name": "WifiChannelScanner",
       "norm_label": "lastscrollms_"
     },
     {
@@ -7011,7 +7011,7 @@
       "_origin": "ast",
       "id": "src_pages_wifi_aplistview_aplistview_scrolloffset",
       "community": 20,
-      "community_name": "ApListView",
+      "community_name": "WifiChannelScanner",
       "norm_label": "scrolloffset_"
     },
     {
@@ -7022,7 +7022,7 @@
       "_origin": "ast",
       "id": "src_pages_wifi_aplistview_aplistview_scrollbssid",
       "community": 20,
-      "community_name": "ApListView",
+      "community_name": "WifiChannelScanner",
       "norm_label": "scrollbssid_"
     },
     {
@@ -7032,8 +7032,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_pages_wifi_channelcongestionpage_cpp_src_pages_wifi_channelcongestionpage",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 31,
+      "community_name": "ChannelCongestionPage",
       "norm_label": "channelcongestionpage.cpp"
     },
     {
@@ -7043,8 +7043,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "src_pages_wifi_channelcongestionpage_computechannelscores",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 31,
+      "community_name": "ChannelCongestionPage",
       "norm_label": "computechannelscores()"
     },
     {
@@ -7054,8 +7054,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_pages_wifi_channelcongestionpage_cpp_u8g2",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 31,
+      "community_name": "ChannelCongestionPage",
       "norm_label": "u8g2"
     },
     {
@@ -7065,8 +7065,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_pages_wifi_channelcongestionpage_h_src_pages_wifi_channelcongestionpage",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 31,
+      "community_name": "ChannelCongestionPage",
       "norm_label": "channelcongestionpage.h"
     },
     {
@@ -7076,8 +7076,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "src_pages_wifi_channelcongestionpage_channelcongestionpage",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 31,
+      "community_name": "ChannelCongestionPage",
       "norm_label": "channelcongestionpage"
     },
     {
@@ -7087,8 +7087,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "src_pages_wifi_channelcongestionpage_channelcongestionpage_name",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 31,
+      "community_name": "ChannelCongestionPage",
       "norm_label": ".name()"
     },
     {
@@ -7098,8 +7098,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_pages_wifi_channelcongestionpage_channelcongestionpage_onenter",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 31,
+      "community_name": "ChannelCongestionPage",
       "norm_label": "onenter"
     },
     {
@@ -7109,8 +7109,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "src_pages_wifi_channelcongestionpage_channelcongestionpage_onexit",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 31,
+      "community_name": "ChannelCongestionPage",
       "norm_label": "onexit"
     },
     {
@@ -7120,8 +7120,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "src_pages_wifi_channelcongestionpage_channelcongestionpage_render",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 31,
+      "community_name": "ChannelCongestionPage",
       "norm_label": "render"
     },
     {
@@ -7131,8 +7131,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "src_pages_wifi_channelcongestionpage_channelcongestionpage_scanner",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 31,
+      "community_name": "ChannelCongestionPage",
       "norm_label": "scanner_"
     },
     {
@@ -7186,8 +7186,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_pages_wifi_channelhistogrampage_h_src_pages_wifi_channelhistogrampage",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 13,
+      "community_name": "ChannelHistogramPage",
       "norm_label": "channelhistogrampage.h"
     },
     {
@@ -7428,8 +7428,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_pages_wifi_overlapchartpage_cpp_src_pages_wifi_overlapchartpage",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 32,
+      "community_name": "OverlapChartPage",
       "norm_label": "overlapchartpage.cpp"
     },
     {
@@ -7439,8 +7439,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_pages_wifi_overlapchartpage_cpp_u8g2",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 32,
+      "community_name": "OverlapChartPage",
       "norm_label": "u8g2"
     },
     {
@@ -7450,8 +7450,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_pages_wifi_overlapchartpage_h_src_pages_wifi_overlapchartpage",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 32,
+      "community_name": "OverlapChartPage",
       "norm_label": "overlapchartpage.h"
     },
     {
@@ -7461,8 +7461,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "src_pages_wifi_overlapchartpage_overlapchartpage",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 32,
+      "community_name": "OverlapChartPage",
       "norm_label": "overlapchartpage"
     },
     {
@@ -7472,8 +7472,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_pages_wifi_overlapchartpage_overlapchartpage_name",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 32,
+      "community_name": "OverlapChartPage",
       "norm_label": ".name()"
     },
     {
@@ -7483,8 +7483,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "src_pages_wifi_overlapchartpage_overlapchartpage_onenter",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 32,
+      "community_name": "OverlapChartPage",
       "norm_label": "onenter"
     },
     {
@@ -7494,8 +7494,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_pages_wifi_overlapchartpage_overlapchartpage_onexit",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 32,
+      "community_name": "OverlapChartPage",
       "norm_label": "onexit"
     },
     {
@@ -7505,8 +7505,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "src_pages_wifi_overlapchartpage_overlapchartpage_render",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 32,
+      "community_name": "OverlapChartPage",
       "norm_label": "render"
     },
     {
@@ -7516,8 +7516,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "src_pages_wifi_overlapchartpage_overlapchartpage_max_overlap_aps",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 32,
+      "community_name": "OverlapChartPage",
       "norm_label": "max_overlap_aps"
     },
     {
@@ -7527,8 +7527,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_pages_wifi_overlapchartpage_overlapchartpage_scanner",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 32,
+      "community_name": "OverlapChartPage",
       "norm_label": "scanner_"
     },
     {
@@ -7593,8 +7593,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_pages_wifi_packetpulsepage_h_src_pages_wifi_packetpulsepage",
-      "community": 12,
-      "community_name": "main.cpp",
+      "community": 18,
+      "community_name": "PacketPulsePage",
       "norm_label": "packetpulsepage.h"
     },
     {
@@ -8005,10 +8005,21 @@
       "norm_label": "stopcaptureandexfil"
     },
     {
-      "label": "teardownExfil",
+      "label": "startLootSoftAp",
       "file_type": "code",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
       "source_location": "L35",
+      "_origin": "ast",
+      "id": "src_pages_wifi_pwnagotchipage_pwnagotchipage_startlootsoftap",
+      "community": 3,
+      "community_name": "PwnagotchiPage",
+      "norm_label": "startlootsoftap"
+    },
+    {
+      "label": "teardownExfil",
+      "file_type": "code",
+      "source_file": "src/pages/wifi/PwnagotchiPage.h",
+      "source_location": "L36",
       "_origin": "ast",
       "id": "src_pages_wifi_pwnagotchipage_pwnagotchipage_teardownexfil",
       "community": 3,
@@ -8019,7 +8030,7 @@
       "label": "renderCapturing",
       "file_type": "code",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L37",
+      "source_location": "L38",
       "_origin": "ast",
       "id": "src_pages_wifi_pwnagotchipage_pwnagotchipage_rendercapturing",
       "community": 3,
@@ -8030,7 +8041,7 @@
       "label": "renderSdDone",
       "file_type": "code",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L38",
+      "source_location": "L39",
       "_origin": "ast",
       "id": "src_pages_wifi_pwnagotchipage_pwnagotchipage_rendersddone",
       "community": 3,
@@ -8041,7 +8052,7 @@
       "label": "renderExfilWait",
       "file_type": "code",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L39",
+      "source_location": "L40",
       "_origin": "ast",
       "id": "src_pages_wifi_pwnagotchipage_pwnagotchipage_renderexfilwait",
       "community": 3,
@@ -8052,7 +8063,7 @@
       "label": "renderExfilReady",
       "file_type": "code",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L40",
+      "source_location": "L41",
       "_origin": "ast",
       "id": "src_pages_wifi_pwnagotchipage_pwnagotchipage_renderexfilready",
       "community": 3,
@@ -8063,7 +8074,7 @@
       "label": "currentMood",
       "file_type": "code",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L41",
+      "source_location": "L42",
       "_origin": "ast",
       "id": "src_pages_wifi_pwnagotchipage_pwnagotchipage_currentmood",
       "community": 3,
@@ -8085,7 +8096,7 @@
       "label": "sniffer_",
       "file_type": "code",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L43",
+      "source_location": "L44",
       "_origin": "ast",
       "id": "src_pages_wifi_pwnagotchipage_pwnagotchipage_sniffer",
       "community": 3,
@@ -8107,7 +8118,7 @@
       "label": "backend_",
       "file_type": "code",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L44",
+      "source_location": "L45",
       "_origin": "ast",
       "id": "src_pages_wifi_pwnagotchipage_pwnagotchipage_backend",
       "community": 3,
@@ -8129,7 +8140,7 @@
       "label": "state_",
       "file_type": "code",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L45",
+      "source_location": "L46",
       "_origin": "ast",
       "id": "src_pages_wifi_pwnagotchipage_pwnagotchipage_state",
       "community": 3,
@@ -8151,7 +8162,7 @@
       "label": "prevPhase_",
       "file_type": "code",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L50",
+      "source_location": "L51",
       "_origin": "ast",
       "id": "src_pages_wifi_pwnagotchipage_pwnagotchipage_prevphase",
       "community": 3,
@@ -8162,7 +8173,7 @@
       "label": "prevHandshakeCount_",
       "file_type": "code",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L51",
+      "source_location": "L52",
       "_origin": "ast",
       "id": "src_pages_wifi_pwnagotchipage_pwnagotchipage_prevhandshakecount",
       "community": 3,
@@ -8173,7 +8184,7 @@
       "label": "resultFlashUntil_",
       "file_type": "code",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L52",
+      "source_location": "L53",
       "_origin": "ast",
       "id": "src_pages_wifi_pwnagotchipage_pwnagotchipage_resultflashuntil",
       "community": 3,
@@ -8184,7 +8195,7 @@
       "label": "resultGood_",
       "file_type": "code",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L53",
+      "source_location": "L54",
       "_origin": "ast",
       "id": "src_pages_wifi_pwnagotchipage_pwnagotchipage_resultgood",
       "community": 3,
@@ -8195,7 +8206,7 @@
       "label": "netAcquired_",
       "file_type": "code",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L55",
+      "source_location": "L56",
       "_origin": "ast",
       "id": "src_pages_wifi_pwnagotchipage_pwnagotchipage_netacquired",
       "community": 3,
@@ -8206,7 +8217,7 @@
       "label": "softApActive_",
       "file_type": "code",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L56",
+      "source_location": "L57",
       "_origin": "ast",
       "id": "src_pages_wifi_pwnagotchipage_pwnagotchipage_softapactive",
       "community": 3,
@@ -8217,7 +8228,7 @@
       "label": "exfilStartMs_",
       "file_type": "code",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L57",
+      "source_location": "L58",
       "_origin": "ast",
       "id": "src_pages_wifi_pwnagotchipage_pwnagotchipage_exfilstartms",
       "community": 3,
@@ -8239,7 +8250,7 @@
       "label": "ipStr_",
       "file_type": "code",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L58",
+      "source_location": "L59",
       "_origin": "ast",
       "id": "src_pages_wifi_pwnagotchipage_pwnagotchipage_ipstr",
       "community": 3,
@@ -8250,7 +8261,7 @@
       "label": "STA_WAIT_TIMEOUT_MS",
       "file_type": "code",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L60",
+      "source_location": "L61",
       "_origin": "ast",
       "id": "src_pages_wifi_pwnagotchipage_pwnagotchipage_sta_wait_timeout_ms",
       "community": 3,
@@ -8742,10 +8753,21 @@
       "norm_label": "stopbruceandmaybeexfil"
     },
     {
-      "label": "teardownBruceExfil",
+      "label": "startBruceLootSoftAp",
       "file_type": "code",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
       "source_location": "L55",
+      "_origin": "ast",
+      "id": "src_pages_wifi_wifiscannerpage_wifiscannerpage_startbrucelootsoftap",
+      "community": 22,
+      "community_name": "WifiScannerPage",
+      "norm_label": "startbrucelootsoftap"
+    },
+    {
+      "label": "teardownBruceExfil",
+      "file_type": "code",
+      "source_file": "src/pages/wifi/WifiScannerPage.h",
+      "source_location": "L56",
       "_origin": "ast",
       "id": "src_pages_wifi_wifiscannerpage_wifiscannerpage_teardownbruceexfil",
       "community": 22,
@@ -8756,7 +8778,7 @@
       "label": "leaveBruceExfil",
       "file_type": "code",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L56",
+      "source_location": "L57",
       "_origin": "ast",
       "id": "src_pages_wifi_wifiscannerpage_wifiscannerpage_leavebruceexfil",
       "community": 22,
@@ -8767,7 +8789,7 @@
       "label": "renderAttackMenu",
       "file_type": "code",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L58",
+      "source_location": "L59",
       "_origin": "ast",
       "id": "src_pages_wifi_wifiscannerpage_wifiscannerpage_renderattackmenu",
       "community": 22,
@@ -8778,7 +8800,7 @@
       "label": "renderDeauthFlood",
       "file_type": "code",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L59",
+      "source_location": "L60",
       "_origin": "ast",
       "id": "src_pages_wifi_wifiscannerpage_wifiscannerpage_renderdeauthflood",
       "community": 22,
@@ -8789,7 +8811,7 @@
       "label": "renderBrucegotchi",
       "file_type": "code",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L60",
+      "source_location": "L61",
       "_origin": "ast",
       "id": "src_pages_wifi_wifiscannerpage_wifiscannerpage_renderbrucegotchi",
       "community": 22,
@@ -8800,7 +8822,7 @@
       "label": "renderBruceSdDone",
       "file_type": "code",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L61",
+      "source_location": "L62",
       "_origin": "ast",
       "id": "src_pages_wifi_wifiscannerpage_wifiscannerpage_renderbrucesddone",
       "community": 22,
@@ -8811,7 +8833,7 @@
       "label": "renderBruceExfilWait",
       "file_type": "code",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L62",
+      "source_location": "L63",
       "_origin": "ast",
       "id": "src_pages_wifi_wifiscannerpage_wifiscannerpage_renderbruceexfilwait",
       "community": 22,
@@ -8822,7 +8844,7 @@
       "label": "renderBruceExfilReady",
       "file_type": "code",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L63",
+      "source_location": "L64",
       "_origin": "ast",
       "id": "src_pages_wifi_wifiscannerpage_wifiscannerpage_renderbruceexfilready",
       "community": 22,
@@ -8833,7 +8855,7 @@
       "label": "renderStationScan",
       "file_type": "code",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L64",
+      "source_location": "L65",
       "_origin": "ast",
       "id": "src_pages_wifi_wifiscannerpage_wifiscannerpage_renderstationscan",
       "community": 22,
@@ -8844,7 +8866,7 @@
       "label": "scanner_",
       "file_type": "code",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L66",
+      "source_location": "L67",
       "_origin": "ast",
       "id": "src_pages_wifi_wifiscannerpage_wifiscannerpage_scanner",
       "community": 22,
@@ -8855,7 +8877,7 @@
       "label": "list_",
       "file_type": "code",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L67",
+      "source_location": "L68",
       "_origin": "ast",
       "id": "src_pages_wifi_wifiscannerpage_wifiscannerpage_list",
       "community": 22,
@@ -8866,7 +8888,7 @@
       "label": "apDetail_",
       "file_type": "code",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L68",
+      "source_location": "L69",
       "_origin": "ast",
       "id": "src_pages_wifi_wifiscannerpage_wifiscannerpage_apdetail",
       "community": 22,
@@ -8888,7 +8910,7 @@
       "label": "view_",
       "file_type": "code",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L69",
+      "source_location": "L70",
       "_origin": "ast",
       "id": "src_pages_wifi_wifiscannerpage_wifiscannerpage_view",
       "community": 22,
@@ -8899,7 +8921,7 @@
       "label": "paused_",
       "file_type": "code",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L70",
+      "source_location": "L71",
       "_origin": "ast",
       "id": "src_pages_wifi_wifiscannerpage_wifiscannerpage_paused",
       "community": 22,
@@ -8910,7 +8932,7 @@
       "label": "attackCursor_",
       "file_type": "code",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L72",
+      "source_location": "L73",
       "_origin": "ast",
       "id": "src_pages_wifi_wifiscannerpage_wifiscannerpage_attackcursor",
       "community": 22,
@@ -8921,7 +8943,7 @@
       "label": "attackAp_",
       "file_type": "code",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L73",
+      "source_location": "L74",
       "_origin": "ast",
       "id": "src_pages_wifi_wifiscannerpage_wifiscannerpage_attackap",
       "community": 22,
@@ -8932,7 +8954,7 @@
       "label": "deauthFlood_",
       "file_type": "code",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L75",
+      "source_location": "L76",
       "_origin": "ast",
       "id": "src_pages_wifi_wifiscannerpage_wifiscannerpage_deauthflood",
       "community": 22,
@@ -8943,7 +8965,7 @@
       "label": "stationSniffer_",
       "file_type": "code",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L76",
+      "source_location": "L77",
       "_origin": "ast",
       "id": "src_pages_wifi_wifiscannerpage_wifiscannerpage_stationsniffer",
       "community": 22,
@@ -8965,7 +8987,7 @@
       "label": "sniffer_",
       "file_type": "code",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L77",
+      "source_location": "L78",
       "_origin": "ast",
       "id": "src_pages_wifi_wifiscannerpage_wifiscannerpage_sniffer",
       "community": 22,
@@ -8987,7 +9009,7 @@
       "label": "bruceBackend_",
       "file_type": "code",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L78",
+      "source_location": "L79",
       "_origin": "ast",
       "id": "src_pages_wifi_wifiscannerpage_wifiscannerpage_brucebackend",
       "community": 22,
@@ -8998,7 +9020,7 @@
       "label": "netAcquired_",
       "file_type": "code",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L80",
+      "source_location": "L81",
       "_origin": "ast",
       "id": "src_pages_wifi_wifiscannerpage_wifiscannerpage_netacquired",
       "community": 22,
@@ -9009,7 +9031,7 @@
       "label": "softApActive_",
       "file_type": "code",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L81",
+      "source_location": "L82",
       "_origin": "ast",
       "id": "src_pages_wifi_wifiscannerpage_wifiscannerpage_softapactive",
       "community": 22,
@@ -9020,7 +9042,7 @@
       "label": "exfilStartMs_",
       "file_type": "code",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L82",
+      "source_location": "L83",
       "_origin": "ast",
       "id": "src_pages_wifi_wifiscannerpage_wifiscannerpage_exfilstartms",
       "community": 22,
@@ -9042,7 +9064,7 @@
       "label": "ipStr_",
       "file_type": "code",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L83",
+      "source_location": "L84",
       "_origin": "ast",
       "id": "src_pages_wifi_wifiscannerpage_wifiscannerpage_ipstr",
       "community": 22,
@@ -12319,6 +12341,30 @@
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_pages_wifi_pwnagotchipage_cpp_src_pages_wifi_pwnagotchipage",
+      "target": "src_config_h_src_config",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/wifi/WifiScannerPage.cpp",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_pages_wifi_wifiscannerpage_cpp_src_pages_wifi_wifiscannerpage",
+      "target": "src_config_h_src_config",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "src/SerialConsole.cpp",
       "source_location": "L4",
       "weight": 1.0,
@@ -13019,7 +13065,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L7",
+      "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_pwnagotchipage_cpp_src_pages_wifi_pwnagotchipage",
@@ -13043,7 +13089,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L4",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_cpp_src_pages_wifi_wifiscannerpage",
@@ -14671,7 +14717,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L3",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_pwnagotchipage_cpp_src_pages_wifi_pwnagotchipage",
@@ -14683,7 +14729,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_cpp_src_pages_wifi_wifiscannerpage",
@@ -16702,7 +16748,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L73",
+      "source_location": "L74",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -16714,7 +16760,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L93",
+      "source_location": "L114",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -16726,7 +16772,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L216",
+      "source_location": "L237",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -17074,7 +17120,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L66",
+      "source_location": "L67",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -19022,7 +19068,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L4",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_pwnagotchipage_cpp_src_pages_wifi_pwnagotchipage",
@@ -19034,7 +19080,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L6",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_cpp_src_pages_wifi_wifiscannerpage",
@@ -19952,7 +19998,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L5",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_pwnagotchipage_cpp_src_pages_wifi_pwnagotchipage",
@@ -19964,7 +20010,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_cpp_src_pages_wifi_wifiscannerpage",
@@ -20044,7 +20090,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L6",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_pwnagotchipage_cpp_src_pages_wifi_pwnagotchipage",
@@ -20056,7 +20102,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_cpp_src_pages_wifi_wifiscannerpage",
@@ -20358,7 +20404,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L75",
+      "source_location": "L76",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -20768,7 +20814,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L76",
+      "source_location": "L77",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -22506,7 +22552,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L68",
+      "source_location": "L69",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -22823,7 +22869,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L67",
+      "source_location": "L68",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -24134,7 +24180,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L74",
+      "source_location": "L97",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_pwnagotchipage_cpp_src_pages_wifi_pwnagotchipage",
@@ -24145,7 +24191,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L61",
+      "source_location": "L84",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_pwnagotchipage_cpp_src_pages_wifi_pwnagotchipage",
@@ -24156,7 +24202,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L49",
+      "source_location": "L72",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_pwnagotchipage_cpp_src_pages_wifi_pwnagotchipage",
@@ -24167,7 +24213,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L51",
+      "source_location": "L74",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_pwnagotchipage_cpp_src_pages_wifi_pwnagotchipage",
@@ -24178,7 +24224,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L200",
+      "source_location": "L219",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_pwnagotchipage_cpp_src_pages_wifi_pwnagotchipage",
@@ -24189,7 +24235,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L93",
+      "source_location": "L116",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_pwnagotchipage_cpp_src_pages_wifi_pwnagotchipage",
@@ -24200,7 +24246,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L182",
+      "source_location": "L198",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_pwnagotchipage_cpp_src_pages_wifi_pwnagotchipage",
@@ -24211,7 +24257,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L152",
+      "source_location": "L175",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_pwnagotchipage_cpp_src_pages_wifi_pwnagotchipage",
@@ -24222,7 +24268,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L139",
+      "source_location": "L162",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_pwnagotchipage_cpp_src_pages_wifi_pwnagotchipage",
@@ -24233,7 +24279,18 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L9",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_pages_wifi_pwnagotchipage_cpp_src_pages_wifi_pwnagotchipage",
+      "target": "src_pages_wifi_pwnagotchipage_pwnagotchipage_startlootsoftap",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_pwnagotchipage_cpp_src_pages_wifi_pwnagotchipage",
@@ -24244,7 +24301,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L37",
+      "source_location": "L36",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_pwnagotchipage_cpp_src_pages_wifi_pwnagotchipage",
@@ -24255,7 +24312,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L20",
+      "source_location": "L54",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_pwnagotchipage_cpp_src_pages_wifi_pwnagotchipage",
@@ -24266,7 +24323,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L61",
+      "source_location": "L84",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -24278,7 +24335,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L74",
+      "source_location": "L97",
       "weight": 1.0,
       "context": "return_type",
       "_origin": "ast",
@@ -24290,7 +24347,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L200",
+      "source_location": "L219",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -24302,7 +24359,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L93",
+      "source_location": "L116",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -24314,7 +24371,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L182",
+      "source_location": "L198",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -24326,7 +24383,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L152",
+      "source_location": "L175",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -24338,7 +24395,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L139",
+      "source_location": "L162",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -24361,7 +24418,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L44",
+      "source_location": "L45",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -24373,7 +24430,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L43",
+      "source_location": "L44",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -24385,7 +24442,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L50",
+      "source_location": "L51",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -24397,7 +24454,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L58",
+      "source_location": "L59",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -24409,7 +24466,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L44",
+      "source_location": "L45",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -24421,7 +24478,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L41",
+      "source_location": "L42",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -24433,7 +24490,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L57",
+      "source_location": "L58",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -24445,7 +24502,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L58",
+      "source_location": "L59",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -24468,7 +24525,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L55",
+      "source_location": "L56",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -24516,7 +24573,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L51",
+      "source_location": "L52",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -24528,7 +24585,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L50",
+      "source_location": "L51",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -24552,7 +24609,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L37",
+      "source_location": "L38",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -24564,7 +24621,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L40",
+      "source_location": "L41",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -24576,7 +24633,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L39",
+      "source_location": "L40",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -24588,7 +24645,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L38",
+      "source_location": "L39",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -24600,7 +24657,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L52",
+      "source_location": "L53",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -24612,7 +24669,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L53",
+      "source_location": "L54",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -24624,7 +24681,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L43",
+      "source_location": "L44",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -24636,7 +24693,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L56",
+      "source_location": "L57",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -24648,12 +24705,24 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L60",
+      "source_location": "L61",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
       "source": "src_pages_wifi_pwnagotchipage_pwnagotchipage",
       "target": "src_pages_wifi_pwnagotchipage_pwnagotchipage_sta_wait_timeout_ms",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/wifi/PwnagotchiPage.h",
+      "source_location": "L35",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "source": "src_pages_wifi_pwnagotchipage_pwnagotchipage",
+      "target": "src_pages_wifi_pwnagotchipage_pwnagotchipage_startlootsoftap",
       "confidence_score": 1.0
     },
     {
@@ -24672,7 +24741,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L45",
+      "source_location": "L46",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -24696,7 +24765,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L35",
+      "source_location": "L36",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -24708,7 +24777,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/PwnagotchiPage.h",
-      "source_location": "L45",
+      "source_location": "L46",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -24722,7 +24791,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L49",
+      "source_location": "L72",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_pwnagotchipage_pwnagotchipage_onenter",
@@ -24734,7 +24803,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L53",
+      "source_location": "L76",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_pwnagotchipage_pwnagotchipage_onexit",
@@ -24746,7 +24815,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L66",
+      "source_location": "L89",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_pwnagotchipage_pwnagotchipage_onbutton",
@@ -24758,7 +24827,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L63",
+      "source_location": "L86",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_pwnagotchipage_pwnagotchipage_onbutton",
@@ -24770,7 +24839,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L204",
+      "source_location": "L223",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_pwnagotchipage_pwnagotchipage_render",
@@ -24782,7 +24851,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L213",
+      "source_location": "L232",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_pwnagotchipage_pwnagotchipage_render",
@@ -24794,7 +24863,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L210",
+      "source_location": "L229",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_pwnagotchipage_pwnagotchipage_render",
@@ -24806,7 +24875,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L207",
+      "source_location": "L226",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_pwnagotchipage_pwnagotchipage_render",
@@ -24818,7 +24887,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_pwnagotchipage_pwnagotchipage_startsession",
@@ -24830,7 +24899,31 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
-      "source_location": "L116",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_pages_wifi_pwnagotchipage_pwnagotchipage_stopcaptureandexfil",
+      "target": "src_pages_wifi_pwnagotchipage_pwnagotchipage_startlootsoftap"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
+      "source_location": "L186",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_pages_wifi_pwnagotchipage_pwnagotchipage_renderexfilwait",
+      "target": "src_pages_wifi_pwnagotchipage_pwnagotchipage_startlootsoftap"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/pages/wifi/PwnagotchiPage.cpp",
+      "source_location": "L139",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_pwnagotchipage_pwnagotchipage_rendercapturing",
@@ -25297,7 +25390,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L36",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_cpp_src_pages_wifi_wifiscannerpage",
@@ -25308,7 +25401,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L93",
+      "source_location": "L114",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_cpp_src_pages_wifi_wifiscannerpage",
@@ -25319,7 +25412,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L64",
+      "source_location": "L106",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_cpp_src_pages_wifi_wifiscannerpage",
@@ -25330,7 +25423,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L130",
+      "source_location": "L151",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_cpp_src_pages_wifi_wifiscannerpage",
@@ -25341,7 +25434,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_cpp_src_pages_wifi_wifiscannerpage",
@@ -25352,7 +25445,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L28",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_cpp_src_pages_wifi_wifiscannerpage",
@@ -25363,7 +25456,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L403",
+      "source_location": "L421",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_cpp_src_pages_wifi_wifiscannerpage",
@@ -25374,7 +25467,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L216",
+      "source_location": "L237",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_cpp_src_pages_wifi_wifiscannerpage",
@@ -25385,7 +25478,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L349",
+      "source_location": "L364",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_cpp_src_pages_wifi_wifiscannerpage",
@@ -25396,7 +25489,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L320",
+      "source_location": "L341",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_cpp_src_pages_wifi_wifiscannerpage",
@@ -25407,7 +25500,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L266",
+      "source_location": "L287",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_cpp_src_pages_wifi_wifiscannerpage",
@@ -25418,7 +25511,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L305",
+      "source_location": "L326",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_cpp_src_pages_wifi_wifiscannerpage",
@@ -25429,7 +25522,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L247",
+      "source_location": "L268",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_cpp_src_pages_wifi_wifiscannerpage",
@@ -25440,7 +25533,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L369",
+      "source_location": "L387",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_cpp_src_pages_wifi_wifiscannerpage",
@@ -25451,7 +25544,18 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L100",
+      "source_location": "L52",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_pages_wifi_wifiscannerpage_cpp_src_pages_wifi_wifiscannerpage",
+      "target": "src_pages_wifi_wifiscannerpage_wifiscannerpage_startbrucelootsoftap",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/wifi/WifiScannerPage.cpp",
+      "source_location": "L121",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_cpp_src_pages_wifi_wifiscannerpage",
@@ -25462,7 +25566,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L43",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_cpp_src_pages_wifi_wifiscannerpage",
@@ -25473,7 +25577,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L72",
+      "source_location": "L66",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_cpp_src_pages_wifi_wifiscannerpage",
@@ -25484,7 +25588,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L51",
+      "source_location": "L92",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_cpp_src_pages_wifi_wifiscannerpage",
@@ -25495,7 +25599,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L130",
+      "source_location": "L151",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -25507,7 +25611,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L403",
+      "source_location": "L421",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -25519,7 +25623,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L216",
+      "source_location": "L237",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -25531,7 +25635,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L349",
+      "source_location": "L364",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -25543,7 +25647,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L320",
+      "source_location": "L341",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -25555,7 +25659,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L266",
+      "source_location": "L287",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -25567,7 +25671,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L305",
+      "source_location": "L326",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -25579,7 +25683,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L247",
+      "source_location": "L268",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -25591,7 +25695,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L369",
+      "source_location": "L387",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -25614,7 +25718,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L78",
+      "source_location": "L79",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -25626,7 +25730,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L77",
+      "source_location": "L78",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -25638,7 +25742,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L83",
+      "source_location": "L84",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -25650,7 +25754,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L68",
+      "source_location": "L69",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -25662,7 +25766,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L73",
+      "source_location": "L74",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -25674,7 +25778,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L72",
+      "source_location": "L73",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -25686,7 +25790,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L78",
+      "source_location": "L79",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -25722,7 +25826,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L75",
+      "source_location": "L76",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -25734,7 +25838,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L82",
+      "source_location": "L83",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -25746,7 +25850,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L83",
+      "source_location": "L84",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -25758,7 +25862,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L56",
+      "source_location": "L57",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -25770,7 +25874,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L67",
+      "source_location": "L68",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -25793,7 +25897,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L80",
+      "source_location": "L81",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -25889,7 +25993,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L70",
+      "source_location": "L71",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -25913,7 +26017,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L58",
+      "source_location": "L59",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -25925,7 +26029,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L63",
+      "source_location": "L64",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -25937,7 +26041,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L62",
+      "source_location": "L63",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -25949,7 +26053,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L60",
+      "source_location": "L61",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -25961,7 +26065,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L61",
+      "source_location": "L62",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -25973,7 +26077,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L59",
+      "source_location": "L60",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -25985,7 +26089,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L64",
+      "source_location": "L65",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -25997,7 +26101,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L66",
+      "source_location": "L67",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -26009,7 +26113,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L77",
+      "source_location": "L78",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -26021,7 +26125,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L81",
+      "source_location": "L82",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -26045,6 +26149,18 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
+      "source_location": "L55",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "source": "src_pages_wifi_wifiscannerpage_wifiscannerpage",
+      "target": "src_pages_wifi_wifiscannerpage_wifiscannerpage_startbrucelootsoftap",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/wifi/WifiScannerPage.h",
       "source_location": "L49",
       "weight": 1.0,
       "context": "field",
@@ -26057,7 +26173,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L76",
+      "source_location": "L77",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -26093,7 +26209,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L55",
+      "source_location": "L56",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -26105,7 +26221,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L69",
+      "source_location": "L70",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -26117,7 +26233,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/pages/wifi/WifiScannerPage.h",
-      "source_location": "L69",
+      "source_location": "L70",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -26131,23 +26247,11 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L19",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "src_pages_wifi_wifiscannerpage_wifiscannerpage_onenter",
-      "target": "src_pages_wifi_wifiscannerpage_wifiscannerpage_stopattacks"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "src/pages/wifi/WifiScannerPage.cpp",
       "source_location": "L20",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_wifiscannerpage_onenter",
-      "target": "src_pages_wifi_wifiscannerpage_wifiscannerpage_teardownbruceexfil"
+      "target": "src_pages_wifi_wifiscannerpage_wifiscannerpage_stopattacks"
     },
     {
       "relation": "calls",
@@ -26155,11 +26259,11 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L29",
+      "source_location": "L21",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "src_pages_wifi_wifiscannerpage_wifiscannerpage_onexit",
-      "target": "src_pages_wifi_wifiscannerpage_wifiscannerpage_stopattacks"
+      "source": "src_pages_wifi_wifiscannerpage_wifiscannerpage_onenter",
+      "target": "src_pages_wifi_wifiscannerpage_wifiscannerpage_teardownbruceexfil"
     },
     {
       "relation": "calls",
@@ -26171,6 +26275,18 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_wifiscannerpage_onexit",
+      "target": "src_pages_wifi_wifiscannerpage_wifiscannerpage_stopattacks"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/pages/wifi/WifiScannerPage.cpp",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_pages_wifi_wifiscannerpage_wifiscannerpage_onexit",
       "target": "src_pages_wifi_wifiscannerpage_wifiscannerpage_teardownbruceexfil"
     },
     {
@@ -26179,7 +26295,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L210",
+      "source_location": "L231",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_wifiscannerpage_onbutton",
@@ -26191,7 +26307,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L182",
+      "source_location": "L203",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_wifiscannerpage_onbutton",
@@ -26203,7 +26319,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L191",
+      "source_location": "L212",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_wifiscannerpage_onbutton",
@@ -26215,7 +26331,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L202",
+      "source_location": "L223",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_wifiscannerpage_onbutton",
@@ -26227,23 +26343,11 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L424",
+      "source_location": "L442",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_wifiscannerpage_render",
       "target": "src_pages_wifi_wifiscannerpage_wifiscannerpage_copyselectedap"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L428",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "src_pages_wifi_wifiscannerpage_wifiscannerpage_render",
-      "target": "src_pages_wifi_wifiscannerpage_wifiscannerpage_renderattackmenu"
     },
     {
       "relation": "calls",
@@ -26255,6 +26359,18 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_wifiscannerpage_render",
+      "target": "src_pages_wifi_wifiscannerpage_wifiscannerpage_renderattackmenu"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/pages/wifi/WifiScannerPage.cpp",
+      "source_location": "L464",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_pages_wifi_wifiscannerpage_wifiscannerpage_render",
       "target": "src_pages_wifi_wifiscannerpage_wifiscannerpage_renderbruceexfilready"
     },
     {
@@ -26263,7 +26379,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L443",
+      "source_location": "L461",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_wifiscannerpage_render",
@@ -26275,7 +26391,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L437",
+      "source_location": "L455",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_wifiscannerpage_render",
@@ -26287,7 +26403,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L440",
+      "source_location": "L458",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_wifiscannerpage_render",
@@ -26299,7 +26415,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L434",
+      "source_location": "L452",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_wifiscannerpage_render",
@@ -26311,7 +26427,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L449",
+      "source_location": "L467",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_wifiscannerpage_render",
@@ -26323,7 +26439,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L102",
+      "source_location": "L123",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_wifiscannerpage_startselectedattack",
@@ -26335,7 +26451,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L101",
+      "source_location": "L122",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_wifiscannerpage_startselectedattack",
@@ -26347,7 +26463,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L103",
+      "source_location": "L124",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_wifiscannerpage_startselectedattack",
@@ -26359,7 +26475,31 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/pages/wifi/WifiScannerPage.cpp",
-      "source_location": "L65",
+      "source_location": "L83",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_pages_wifi_wifiscannerpage_wifiscannerpage_stopbruceandmaybeexfil",
+      "target": "src_pages_wifi_wifiscannerpage_wifiscannerpage_startbrucelootsoftap"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/pages/wifi/WifiScannerPage.cpp",
+      "source_location": "L351",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_pages_wifi_wifiscannerpage_wifiscannerpage_renderbruceexfilwait",
+      "target": "src_pages_wifi_wifiscannerpage_wifiscannerpage_startbrucelootsoftap"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/pages/wifi/WifiScannerPage.cpp",
+      "source_location": "L107",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_wifiscannerpage_leavebruceexfil",
@@ -27103,5 +27243,5 @@
       "source_file": "PLAN.md"
     }
   ],
-  "built_at_commit": "db6e8e6b171b128403fbe83ae3217b0a93462fae"
+  "built_at_commit": "c9967492282cecafa9cb4817c3279de9ab47cc6a"
 }

@@ -5,10 +5,9 @@ namespace QrRender {
 
 void draw(U8G2 &gfx, const String &text, int originX, int originY,
           int scale) {
-  // Version 3 (29x29 modules) comfortably encodes a
-  // "http://192.168.xxx.xxx/"-length URL at ECC LOW (~53 byte capacity) and,
-  // at scale=2, fits within the 128x64 panel alongside a couple of text
-  // lines.
+  // Version 3 (29x29 modules) encodes a "http://192.168.xxx.xxx/"-length URL
+  // at ECC LOW (~53 byte capacity). At scale=2 that is 58x58 — fits a 128x64
+  // panel when drawn near y=0 (no header) with labels in the right column.
   constexpr uint8_t VERSION = 3;
   QRCode qrcode;
   uint8_t data[qrcode_getBufferSize(VERSION)];

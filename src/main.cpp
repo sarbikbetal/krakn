@@ -19,6 +19,7 @@
 #include "pages/ClockPage.h"
 #include "pages/assistant/AssistantPage.h"
 #include "pages/audio/SpectrumPage.h"
+#include "pages/system/HotspotPage.h"
 #include "pages/system/OtaPage.h"
 #include "pages/weather/WeatherPage.h"
 #include "pages/wifi/ChannelCongestionPage.h"
@@ -52,6 +53,7 @@ PacketPulsePage packetPulsePage;
 PwnagotchiPage pwnagotchiPage;
 
 OtaPage otaPage;
+HotspotPage hotspotPage;
 
 // Not part of the Nav Menu catalog by request -- pinned permanently into the
 // Clock page's LEFT/RIGHT ring instead (see g_pages.begin() below), so it's
@@ -77,7 +79,11 @@ const Tool kWifiTools[] = {
     {"Pulse Monitor", &packetPulsePage},
     {"Brucegotchi", &pwnagotchiPage},
 };
-const Tool kSystemTools[] = {{"OTA Update", &otaPage}};
+const Tool kSystemTools[] = {
+    {"OTA Update", &otaPage},
+    // Appended so OTA keeps flat favorites index 0 within System.
+    {"WiFi Hotspot", &hotspotPage},
+};
 const Category kCategories[] = {
     {"Weather", kWeatherTools, 1},
     {"Audio", kAudioTools, 3},
@@ -86,7 +92,7 @@ const Category kCategories[] = {
     {"Bluetooth", nullptr, 0},
     // Appended last (not inserted above) so it doesn't shift the flat
     // favorites index of any existing category -- see ToolCatalog.h.
-    {"System", kSystemTools, 1},
+    {"System", kSystemTools, 2},
 };
 
 // UI task: owns the display. Drains button events, then renders the active

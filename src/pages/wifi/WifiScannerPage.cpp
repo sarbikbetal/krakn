@@ -1,11 +1,10 @@
 #include "WifiScannerPage.h"
-#include <WiFi.h>
 #include <string.h>
 #include "../../Config.h"
 #include "../../Display.h"
 #include "../../NetManager.h"
 #include "../../modules/pwnagotchi/LootServer.h"
-#include "../../modules/pwnagotchi/QrRender.h"
+#include "../../modules/pwnagotchi/SoftApHost.h"
 #include "../../modules/pwnagotchi/SdStore.h"
 
 namespace {
@@ -29,7 +28,8 @@ void WifiScannerPage::onEnter() {
 void WifiScannerPage::onExit() {
   stopAttacks();
   teardownBruceExfil();
-  sniffer_.releaseLoot();
+  // Keep PSRAM loot for System > WiFi Hotspot; beginTargeted() clears on
+  // the next capture.
   scanner_.end();
   SdStore::end();
 }
@@ -54,10 +54,8 @@ void WifiScannerPage::startBruceLootSoftAp() {
     Net::release();
     netAcquired_ = false;
   }
-  Net::parkRadio();
-  WiFi.mode(WIFI_AP);
-  WiFi.softAP("DeskMate-Loot", "loot1234");
-  ipStr_ = WiFi.softAPIP().toString();
+  SoftApHost::start();
+  ipStr_ = SoftApHost::ip();
   softApActive_ = true;
   LootServer::begin(PcapStore::BACKEND_PSRAM, &sniffer_);
   view_ = VIEW_BRUCE_EXFIL_READY;
@@ -96,16 +94,14 @@ void WifiScannerPage::teardownBruceExfil() {
     netAcquired_ = false;
   }
   if (softApActive_) {
-    WiFi.softAPdisconnect(true);
-    WiFi.mode(WIFI_STA);
+    SoftApHost::stop();
     softApActive_ = false;
-    Net::unparkRadio();
   }
 }
 
 void WifiScannerPage::leaveBruceExfil() {
   teardownBruceExfil();
-  sniffer_.releaseLoot();
+  // Keep PSRAM loot resident for System > WiFi Hotspot.
   SdStore::end();
   bruceBackend_ = PcapStore::BACKEND_NONE;
   view_ = VIEW_DETAIL;
@@ -365,21 +361,8 @@ void WifiScannerPage::renderBruceExfilReady(U8G2 &gfx) {
   LootServer::loop();
 
   gfx.clearBuffer();
-  gfx.setFont(u8g2_font_5x7_tf);
-  gfx.drawStr(0, 7, softApActive_ ? "AP: DeskMate-Loot" : "STA loot server");
-  gfx.drawHLine(0, 9, 128);
-
-  QrRender::draw(gfx, "http://" + ipStr_ + "/", 0, 11, 2);
-
-  constexpr int TX = 64;
-  gfx.setFont(u8g2_font_4x6_tr);
-  gfx.drawStr(TX, 18, "Scan / visit:");
-  gfx.drawStr(TX, 28, ipStr_.c_str());
-  char hs[24];
-  snprintf(hs, sizeof(hs), "%d HS", sniffer_.handshakeCount());
-  gfx.drawStr(TX, 38, hs);
-  if (softApActive_) gfx.drawStr(TX, 50, "pass: loot1234");
-  gfx.drawStr(TX, 63, "SET done");
+  SoftApHost::renderReady(gfx, ipStr_, sniffer_.handshakeCount(), softApActive_,
+                          "SET done");
   Display::flush();
 }
 

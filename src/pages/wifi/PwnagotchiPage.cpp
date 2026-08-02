@@ -1,10 +1,9 @@
 #include "PwnagotchiPage.h"
-#include <WiFi.h>
 #include "../../Config.h"
 #include "../../Display.h"
 #include "../../NetManager.h"
 #include "../../modules/pwnagotchi/LootServer.h"
-#include "../../modules/pwnagotchi/QrRender.h"
+#include "../../modules/pwnagotchi/SoftApHost.h"
 #include "../../modules/pwnagotchi/SdStore.h"
 
 void PwnagotchiPage::startSession() {
@@ -23,11 +22,8 @@ void PwnagotchiPage::startLootSoftAp() {
     Net::release();
     netAcquired_ = false;
   }
-  // Park so WeatherTask wake()/STA retries cannot tear SoftAP down.
-  Net::parkRadio();
-  WiFi.mode(WIFI_AP);
-  WiFi.softAP("DeskMate-Loot", "loot1234");
-  ipStr_ = WiFi.softAPIP().toString();
+  SoftApHost::start();
+  ipStr_ = SoftApHost::ip();
   softApActive_ = true;
   LootServer::begin(PcapStore::BACKEND_PSRAM, &sniffer_);
   state_ = VIEW_EXFIL_READY;
@@ -58,14 +54,8 @@ void PwnagotchiPage::teardownExfil() {
     netAcquired_ = false;
   }
   if (softApActive_) {
-    // softAPdisconnect alone leaves the radio in WIFI_AP mode, which then
-    // makes every subsequent Wifi tool's esp_wifi_set_channel()/promiscuous
-    // calls fail or stall -- restore STA so NetManager and the scanners
-    // see the same mode they started the session in.
-    WiFi.softAPdisconnect(true);
-    WiFi.mode(WIFI_STA);
+    SoftApHost::stop();
     softApActive_ = false;
-    Net::unparkRadio();
   }
 }
 
@@ -75,10 +65,7 @@ void PwnagotchiPage::onExit() {
   if (state_ == VIEW_CAPTURING) sniffer_.end();
   teardownExfil();
   SdStore::end();
-  // Free any PSRAM loot left behind once the page is gone -- nothing can
-  // serve it anymore. begin() also resets on the next session, but skipping
-  // this would leave up to PSRAM_BUDGET spoken for until then.
-  sniffer_.releaseLoot();
+  // Keep PSRAM loot for System > WiFi Hotspot; begin() clears on next session.
 }
 
 void PwnagotchiPage::onButton(ButtonId btn) {
@@ -197,23 +184,8 @@ void PwnagotchiPage::renderExfilWait(U8G2 &gfx) {
 
 void PwnagotchiPage::renderExfilReady(U8G2 &gfx) {
   LootServer::loop();
-
-  gfx.setFont(u8g2_font_5x7_tf);
-  gfx.drawStr(0, 7, softApActive_ ? "AP: DeskMate-Loot" : "STA loot server");
-  gfx.drawHLine(0, 9, 128);
-
-  // QR on the left; all labels in the right column (x>=64).
-  QrRender::draw(gfx, "http://" + ipStr_ + "/", 0, 11, 2);
-
-  constexpr int TX = 64;
-  gfx.setFont(u8g2_font_4x6_tr);
-  gfx.drawStr(TX, 18, "Scan / visit:");
-  gfx.drawStr(TX, 28, ipStr_.c_str());
-  char hs[24];
-  snprintf(hs, sizeof(hs), "%d HS", sniffer_.handshakeCount());
-  gfx.drawStr(TX, 38, hs);
-  if (softApActive_) gfx.drawStr(TX, 50, "pass: loot1234");
-  gfx.drawStr(TX, 63, "RESET done");
+  SoftApHost::renderReady(gfx, ipStr_, sniffer_.handshakeCount(), softApActive_,
+                          "RESET done");
 }
 
 void PwnagotchiPage::render(U8G2 &gfx) {

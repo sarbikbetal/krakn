@@ -1,6 +1,7 @@
 #pragma once
 #include "../../Page.h"
 #include "../../modules/pwnagotchi/HandshakeSniffer.h"
+#include "../../modules/pwnagotchi/LootSniffer.h"
 #include "../../modules/pwnagotchi/PcapStore.h"
 #include "../../modules/pwnagotchi/PwnFace.h"
 
@@ -41,7 +42,7 @@ class PwnagotchiPage : public Page {
   void renderExfilReady(U8G2 &gfx);
   PwnFace::Mood currentMood();
 
-  HandshakeSniffer sniffer_;
+  HandshakeSniffer &sniffer_ = LootSniffer::get();
   PcapStore::Backend backend_ = PcapStore::BACKEND_NONE;
   ViewState state_ = VIEW_CAPTURING;
 

@@ -2,6 +2,7 @@
 #include "../../Page.h"
 #include "../../WifiChannelScanner.h"
 #include "../../modules/pwnagotchi/HandshakeSniffer.h"
+#include "../../modules/pwnagotchi/LootSniffer.h"
 #include "../../modules/pwnagotchi/PcapStore.h"
 #include "../../modules/wifi_atk/DeauthFlood.h"
 #include "../../modules/wifi_atk/StationSniffer.h"
@@ -54,7 +55,7 @@ class WifiScannerPage : public Page {
   void stopBruceAndMaybeExfil();
   void startBruceLootSoftAp();
   void teardownBruceExfil();
-  void leaveBruceExfil();  // teardown + release loot + back to detail
+  void leaveBruceExfil();  // teardown + back to detail (PSRAM kept for Hotspot)
 
   void renderAttackMenu(U8G2 &gfx, const ApInfo &ap);
   void renderDeauthFlood(U8G2 &gfx);
@@ -75,7 +76,8 @@ class WifiScannerPage : public Page {
 
   DeauthFlood deauthFlood_;
   StationSniffer stationSniffer_;
-  HandshakeSniffer sniffer_;
+  // Shared with Brucegotchi + System Hotspot so PSRAM loot stays downloadable.
+  HandshakeSniffer &sniffer_ = LootSniffer::get();
   PcapStore::Backend bruceBackend_ = PcapStore::BACKEND_NONE;
 
   bool netAcquired_ = false;
