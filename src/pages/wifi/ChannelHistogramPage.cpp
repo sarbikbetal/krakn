@@ -2,6 +2,7 @@
 #include <math.h>
 #include <string.h>
 #include "../../NavMenu.h"
+#include "../../Display.h"
 
 namespace {
 // Raw on-channel AP counts (exact channel match, no adjacent-channel
@@ -128,7 +129,7 @@ void ChannelHistogramPage::render(U8G2 &gfx) {
     computeChannelCounts(scanner_, counts);
     renderHistogram(gfx, counts);
   }
-  gfx.sendBuffer();
+  Display::flush();
 }
 
 void ChannelHistogramPage::renderHistogram(U8G2 &gfx, const int counts[14]) {

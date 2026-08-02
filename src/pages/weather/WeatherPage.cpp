@@ -188,7 +188,7 @@ void WeatherPage::render(U8G2 &gfx) {
     const char *msg =
         Net::isConnected() ? "Fetching..." : "No WiFi";
     gfx.drawStr((gfx.getDisplayWidth() - gfx.getStrWidth(msg)) / 2, 40, msg);
-    gfx.sendBuffer();
+    Display::flush();
     return;
   }
 
@@ -260,5 +260,5 @@ void WeatherPage::render(U8G2 &gfx) {
   drawAdafruitText(gfx, 1, 53, wind);
   if (precip[0]) drawAdafruitText(gfx, 98, 53, precip);
 
-  gfx.sendBuffer();
+  Display::flush();
 }

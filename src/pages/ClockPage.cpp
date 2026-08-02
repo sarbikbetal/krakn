@@ -2,6 +2,7 @@
 #include <pgmspace.h>
 #include <time.h>
 #include "../AppState.h"
+#include "../Display.h"
 #include "../GfxText.h"
 #include "../NetManager.h"
 #include "gfxfont.h"
@@ -82,7 +83,7 @@ void drawCalendar(U8G2 &gfx) {
   gfx.setFont(u8g2_font_6x10_tf);
   if (!Net::timeValid()) {
     gfx.drawStr(12, 32, "Calendar syncing...");
-    gfx.sendBuffer();
+    Display::flush();
     return;
   }
 
@@ -123,7 +124,7 @@ void drawCalendar(U8G2 &gfx) {
     gfx.drawStr(x + (COLUMN_WIDTH - gfx.getStrWidth(number)) / 2,
                 y + ROW_HEIGHT - 1, number);
   }
-  gfx.sendBuffer();
+  Display::flush();
 }
 }  // namespace
 
@@ -210,5 +211,5 @@ void ClockPage::render(U8G2 &gfx) {
   gfx.drawStr(93, 63, humStr);
 #endif
 
-  gfx.sendBuffer();
+  Display::flush();
 }

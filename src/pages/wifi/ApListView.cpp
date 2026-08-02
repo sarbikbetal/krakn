@@ -1,17 +1,18 @@
 #include "ApListView.h"
 #include <string.h>
+#include "../../Display.h"
 
 namespace {
 void drawStatusBar(U8G2 &gfx, int apCount, int selIdx, uint8_t hopChannel,
-                   bool scanning) {
+                   bool scanning, bool paused) {
   gfx.setFont(u8g2_font_5x7_tf);
   char left[14];
-  snprintf(left, sizeof(left), "%s CH%02u", scanning ? "SCAN" : "HOLD",
-           hopChannel);
+  const char *mode = paused ? "PAUS" : (scanning ? "SCAN" : "HOLD");
+  snprintf(left, sizeof(left), "%s CH%02u", mode, hopChannel);
   gfx.drawStr(0, 7, left);
 
-  // Index of the currently highlighted AP within the full (RSSI-sorted)
-  // list, e.g. "4/23"; 0/0 when nothing has been found yet.
+  // Index of the currently highlighted AP within the full (RSSI-sorted,
+  // strongest first) list, e.g. "4/23"; 0/0 when nothing has been found yet.
   char right[12];
   snprintf(right, sizeof(right), "%d/%d", apCount > 0 ? selIdx + 1 : 0,
            apCount);
@@ -55,7 +56,8 @@ void ApListView::onButton(ButtonId btn, const WifiChannelScanner &scanner) {
   selectIndex(scanner, idx);
 }
 
-void ApListView::render(U8G2 &gfx, const WifiChannelScanner &scanner) {
+void ApListView::render(U8G2 &gfx, const WifiChannelScanner &scanner,
+                        bool paused) {
   gfx.clearBuffer();
 
   int apCount = scanner.count();
@@ -66,7 +68,7 @@ void ApListView::render(U8G2 &gfx, const WifiChannelScanner &scanner) {
   }
 
   drawStatusBar(gfx, apCount, selIdx, scanner.currentChannel(),
-               scanner.isScanning());
+                scanner.isScanning(), paused);
 
   constexpr int VIEWPORT_TOP = 10;
   constexpr int ROW_HEIGHT = 13;  // 4 rows x 13px fill the 54px below the status bar
@@ -77,7 +79,7 @@ void ApListView::render(U8G2 &gfx, const WifiChannelScanner &scanner) {
 
   if (apCount == 0) {
     gfx.drawStr(18, 34, "Scanning for APs...");
-    gfx.sendBuffer();
+    Display::flush();
     return;
   }
 
@@ -124,5 +126,5 @@ void ApListView::render(U8G2 &gfx, const WifiChannelScanner &scanner) {
     gfx.setMaxClipWindow();
   }
 
-  gfx.sendBuffer();
+  Display::flush();
 }

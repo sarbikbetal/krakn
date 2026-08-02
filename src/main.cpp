@@ -25,6 +25,7 @@
 #include "pages/wifi/ChannelHistogramPage.h"
 #include "pages/wifi/OverlapChartPage.h"
 #include "pages/wifi/PacketPulsePage.h"
+#include "pages/wifi/PwnagotchiPage.h"
 #include "pages/wifi/SignalWaterfallPage.h"
 #include "pages/wifi/WifiScannerPage.h"
 
@@ -48,6 +49,7 @@ ChannelCongestionPage channelCongestionPage;
 ChannelHistogramPage channelHistogramPage;
 SignalWaterfallPage signalWaterfallPage;
 PacketPulsePage packetPulsePage;
+PwnagotchiPage pwnagotchiPage;
 
 OtaPage otaPage;
 
@@ -73,12 +75,13 @@ const Tool kWifiTools[] = {
     // ToolCatalog.h.
     {"Channel Congestion", &channelCongestionPage},
     {"Pulse Monitor", &packetPulsePage},
+    {"Brucegotchi", &pwnagotchiPage},
 };
 const Tool kSystemTools[] = {{"OTA Update", &otaPage}};
 const Category kCategories[] = {
     {"Weather", kWeatherTools, 1},
     {"Audio", kAudioTools, 3},
-    {"Wifi", kWifiTools, 6},
+    {"Wifi", kWifiTools, 7},
     // Bluetooth has no tools yet; the menu renders "No tools yet" for it.
     {"Bluetooth", nullptr, 0},
     // Appended last (not inserted above) so it doesn't shift the flat
@@ -87,7 +90,9 @@ const Category kCategories[] = {
 };
 
 // UI task: owns the display. Drains button events, then renders the active
-// page every tick. All display I2C traffic is serialized via i2cLock().
+// page every tick. I2C is locked only inside Display::flush() (the OLED
+// byte transfer) -- not around the whole render() -- so a heavy page's
+// tick()/scan/sniff work can't starve the button-poll task of the bus.
 void uiTask(void *) {
   U8G2 &gfx = Display::gfx();
   for (;;) {
@@ -95,9 +100,7 @@ void uiTask(void *) {
     while (xQueueReceive(g_buttonQueue, &btn, 0) == pdTRUE) {
       g_pages.handleButton(btn);
     }
-    i2cLock();
     g_pages.render(gfx);
-    i2cUnlock();
     vTaskDelay(pdMS_TO_TICKS(50));
   }
 }

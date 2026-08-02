@@ -14,11 +14,14 @@ class ApDetailView {
  public:
   void reset();                // call when opening the popup
   void onButton(ButtonId btn);  // UP/DOWN scroll the body
-  void render(U8G2 &gfx, const ApInfo &ap);  // owns clearBuffer()/sendBuffer()
+  void render(U8G2 &gfx, const ApInfo &ap);  // owns clearBuffer()/Display::flush()
 
  private:
-  // Body: fixed set of fields, more than fit on screen at once.
-  static constexpr int LINE_COUNT = 7;
+  // Body: fixed set of fields, more than fit on screen at once. Cipher and
+  // Auth are each conditional (skipped for open networks), so the max is 8
+  // lines (BSSID, Vendor, Sec, Cipher, Auth, RSSI, PHY, Seen) even though
+  // fewer are pushed for an open AP.
+  static constexpr int LINE_COUNT = 8;
   static constexpr int MAX_LINES = 5;
 
   int scrollLine_ = 0;

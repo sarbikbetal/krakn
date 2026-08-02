@@ -41,10 +41,14 @@ uint32_t lastServerResolve = 0;
 // g_scanDone). Not worth a mutex for that.
 volatile int holds = 0;
 volatile uint32_t wakeUntilMs = 0;
+// Attack/sniff tools hold this >0 so WeatherTask wake() cannot reconnect
+// and lock the channel mid-capture (see parkRadio()).
+volatile int radioParkHolds = 0;
 
 IPAddress cachedServerIp((uint32_t)0);
 
 bool wantConnected() {
+  if (radioParkHolds > 0) return false;
   if (holds > 0) return true;
   return (int32_t)(wakeUntilMs - millis()) > 0;
 }
@@ -203,6 +207,22 @@ void release() {
 void wake(uint32_t forMs) {
   uint32_t until = millis() + forMs;
   if ((int32_t)(until - wakeUntilMs) > 0) wakeUntilMs = until;
+}
+
+void parkRadio() {
+  radioParkHolds = radioParkHolds + 1;
+  if (radioParkHolds == 1) {
+    // Drop any STA association immediately so set_channel / 80211_tx work.
+    disconnectNow();
+    Log::info("Net: radio parked (Wifi tool)");
+  }
+}
+
+void unparkRadio() {
+  if (radioParkHolds > 0) radioParkHolds = radioParkHolds - 1;
+  if (radioParkHolds == 0) {
+    Log::info("Net: radio unparked");
+  }
 }
 
 bool isConnected() { return WiFi.status() == WL_CONNECTED; }

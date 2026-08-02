@@ -105,5 +105,5 @@ void AssistantPage::render(U8G2 &gfx) {
     }
   }
 
-  gfx.sendBuffer();
+  Display::flush();
 }

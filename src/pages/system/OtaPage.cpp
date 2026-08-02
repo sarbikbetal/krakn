@@ -1,6 +1,7 @@
 #include "OtaPage.h"
 #include "../../Config.h"
 #include "../../NetManager.h"
+#include "../../Display.h"
 
 namespace {
 // A little longer than most WiFi-idle grace windows so briefly glancing
@@ -25,7 +26,7 @@ void OtaPage::render(U8G2 &gfx) {
     gfx.drawStr(4, 30, "No WiFi configured");
     gfx.drawStr(4, 40, "Use serial: WIFI");
     gfx.drawStr(4, 50, "<ssid> <password>");
-    gfx.sendBuffer();
+    Display::flush();
     return;
   }
 
@@ -33,7 +34,7 @@ void OtaPage::render(U8G2 &gfx) {
     gfx.drawStr(4, 28, "Connecting to");
     gfx.drawStr(4, 38, g_config.wifiSsid().c_str());
     gfx.drawStr(4, 55, "...");
-    gfx.sendBuffer();
+    Display::flush();
     return;
   }
 
@@ -43,5 +44,5 @@ void OtaPage::render(U8G2 &gfx) {
   gfx.drawStr(4, 34, line);
   gfx.drawStr(4, 46, Net::localIp().toString().c_str());
   gfx.drawStr(4, 58, "Ready: deskmate.local");
-  gfx.sendBuffer();
+  Display::flush();
 }

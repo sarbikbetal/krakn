@@ -1,5 +1,6 @@
 #include "OverlapChartPage.h"
 #include <math.h>
+#include "../../Display.h"
 
 void OverlapChartPage::onEnter() { scanner_.begin(); }
 
@@ -19,7 +20,7 @@ void OverlapChartPage::render(U8G2 &gfx) {
   int n = scanner_.count();
   if (n == 0) {
     gfx.drawStr(18, 34, "Scanning for APs...");
-    gfx.sendBuffer();
+    Display::flush();
     return;
   }
 
@@ -69,5 +70,5 @@ void OverlapChartPage::render(U8G2 &gfx) {
     }
   }
 
-  gfx.sendBuffer();
+  Display::flush();
 }

@@ -14,6 +14,15 @@
 namespace {
 constexpr TickType_t POLL_INTERVAL = pdMS_TO_TICKS(20);
 constexpr TickType_t DEBOUNCE_SETTLE = pdMS_TO_TICKS(15);
+// A lone failed readPort() is almost always a one-off I2C hiccup (bus
+// contention with the OLED/SHT31 sharing this bus -- there's no interrupt
+// line, so this task is polling constantly and will occasionally race
+// them) rather than the expander actually being gone. Falling straight
+// into "not present" mode on a single miss cost a full rescan (7 addresses)
+// plus a flat 500ms wait before polling resumed -- exactly the "click
+// registers after ~1 second" lag this was causing. Require a few misses in
+// a row before believing it's really gone.
+constexpr int MAX_CONSECUTIVE_FAILURES = 3;
 
 // Index = PCF8574 port bit; -1 = not wired to a button.
 constexpr int8_t PIN_TO_BUTTON[8] = {
@@ -22,6 +31,7 @@ constexpr int8_t PIN_TO_BUTTON[8] = {
 
 uint8_t addr = 0x00;       // resolved PCF8574 address, 0 = not found yet
 uint8_t lastState = 0xFF;  // all released
+int consecutiveFailures = 0;
 
 // PCF8574 family spans 0x20-0x27 depending on the A0/A1/A2 address pins.
 uint8_t scanForExpander() {
@@ -89,11 +99,17 @@ void task(void *) {
     bool ok = readPort(raw);
     i2cUnlock();
     if (!ok) {
-      Log::warn("PCF8574 read failed; will rescan");
-      present = false;
+      consecutiveFailures++;
+      if (consecutiveFailures >= MAX_CONSECUTIVE_FAILURES) {
+        Log::warn("PCF8574 read failed %d times in a row; will rescan",
+                  consecutiveFailures);
+        present = false;
+        consecutiveFailures = 0;
+      }
       vTaskDelay(POLL_INTERVAL);
       continue;
     }
+    consecutiveFailures = 0;
 
     if (raw != lastState) {
       // Debounce: re-sample after a short settle delay and only act if the

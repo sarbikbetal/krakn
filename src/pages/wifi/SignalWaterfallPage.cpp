@@ -1,6 +1,7 @@
 #include "SignalWaterfallPage.h"
 #include <math.h>
 #include <string.h>
+#include "../../Display.h"
 
 void SignalWaterfallPage::onEnter() {
   watching_ = false;
@@ -151,5 +152,5 @@ void SignalWaterfallPage::render(U8G2 &gfx) {
 
   gfx.clearBuffer();
   renderChart(gfx);
-  gfx.sendBuffer();
+  Display::flush();
 }

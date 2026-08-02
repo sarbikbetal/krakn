@@ -22,6 +22,10 @@
 //     initial boot-time location/time/weather fetch, a manual reconnect).
 // WiFi drops once every acquire() has a matching release() and every
 // wake() deadline has passed.
+//
+// Attack / promiscuous tools also call parkRadio()/unparkRadio() so a
+// background wake() (WeatherTask) cannot reconnect mid-capture and steal
+// the channel or make esp_wifi_80211_tx reject frames (en_sys_seq rules).
 namespace Net {
 void begin();  // one-time init; does NOT connect (see class comment)
 void loop();   // drives the connect/idle-disconnect state machine; call periodically
@@ -34,6 +38,11 @@ void release();
 // Extends any existing deadline forward; never shortens it. Safe to call
 // repeatedly to keep renewing.
 void wake(uint32_t forMs);
+
+// Exclusive radio claim for sniff/deauth tools. Forces STA disconnect and
+// blocks reconnect until matching unparkRadio() calls (refcount).
+void parkRadio();
+void unparkRadio();
 
 bool isConnected();
 IPAddress localIp();

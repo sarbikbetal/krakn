@@ -1,5 +1,6 @@
 #include "Display.h"
 #include <Wire.h>
+#include "AppState.h"
 #include "Log.h"
 
 // 1.3" 128x64 modules are almost always SH1106; some are SH1107. Swap the
@@ -26,6 +27,12 @@ void begin() {
 }
 
 U8G2 &gfx() { return u8g2; }
+
+void flush() {
+  i2cLock();
+  u8g2.sendBuffer();
+  i2cUnlock();
+}
 
 int width() { return u8g2.getDisplayWidth(); }
 int height() { return u8g2.getDisplayHeight(); }

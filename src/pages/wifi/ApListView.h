@@ -19,7 +19,10 @@ class ApListView {
  public:
   void reset(const WifiChannelScanner &scanner);  // call from onEnter()
   void onButton(ButtonId btn, const WifiChannelScanner &scanner);
-  void render(U8G2 &gfx, const WifiChannelScanner &scanner);
+  // `paused` swaps the status-bar SCAN/HOLD label for PAUS so the user can
+  // tell a frozen list apart from a brief inter-channel HOLD.
+  void render(U8G2 &gfx, const WifiChannelScanner &scanner,
+              bool paused = false);
 
   int selectedIndex(const WifiChannelScanner &scanner) const;
   bool hasSelection() const { return hasSelection_; }

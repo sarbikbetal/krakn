@@ -34,6 +34,16 @@ String vendorForBssid(const uint8_t *bssid) {
   snprintf(oui, sizeof(oui), "%02X:%02X:%02X", bssid[0], bssid[1], bssid[2]);
   return "Unknown " + String(oui);
 }
+
+// Human-readable 5-bucket signal quality, following the common RSSI
+// conventions used by most OS WiFi UIs (dBm, 2.4GHz).
+const char *signalQuality(int8_t rssi) {
+  if (rssi >= -50) return "Excellent";
+  if (rssi >= -60) return "Good";
+  if (rssi >= -70) return "Fair";
+  if (rssi >= -80) return "Weak";
+  return "Poor";
+}
 }  // namespace
 
 void ApDetailView::reset() {
@@ -77,7 +87,7 @@ void ApDetailView::render(U8G2 &gfx, const ApInfo &ap) {
   gfx.setMaxClipWindow();
   gfx.drawHLine(0, 9, 128);
 
-  char line[28];
+  char line[32];
   std::vector<String> lines;
   lines.reserve(LINE_COUNT);
 
@@ -88,24 +98,26 @@ void ApDetailView::render(U8G2 &gfx, const ApInfo &ap) {
 
   lines.push_back("Vendor: " + vendorForBssid(ap.bssid));
 
-  // Security breakdown: explicit encryption type, then cipher + auth
-  // mechanism on their own line (PSK vs 802.1X is derivable from the auth
-  // mode; ciphers come straight off the scan record's RSN/WPA IE parse).
+  // Security breakdown: explicit encryption type, then cipher and auth
+  // mechanism each on their own line so neither gets cropped (PSK vs 802.1X
+  // is derivable from the auth mode; ciphers come straight off the scan
+  // record's RSN/WPA IE parse). Open networks report "None" for both, so
+  // skip a line entirely rather than show a useless "Cipher: None".
   snprintf(line, sizeof(line), "Sec: %s", ApAuthModeName(ap.authMode));
   lines.push_back(line);
 
-  if (ap.pairwiseCipher == ap.groupCipher) {
-    snprintf(line, sizeof(line), "Cipher:%s Auth:%s",
-             ApCipherName(ap.pairwiseCipher), ApAuthMechanismName(ap.authMode));
-  } else {
-    snprintf(line, sizeof(line), "Ciph:%s/%s Auth:%s",
-             ApCipherName(ap.pairwiseCipher), ApCipherName(ap.groupCipher),
-             ApAuthMechanismName(ap.authMode));
-  }
+  snprintf(line, sizeof(line), "RSSI: %ddBm %s CH:%u", ap.rssi,
+           signalQuality(ap.rssi), ap.channel);
   lines.push_back(line);
 
-  snprintf(line, sizeof(line), "RSSI: %ddBm  CH: %u", ap.rssi, ap.channel);
-  lines.push_back(line);
+  String cipher = ap.pairwiseCipher == ap.groupCipher
+                      ? String(ApCipherName(ap.pairwiseCipher))
+                      : String(ApCipherName(ap.pairwiseCipher)) + "/" +
+                            ApCipherName(ap.groupCipher);
+  if (cipher != "None") lines.push_back("Cipher: " + cipher);
+
+  String authMechanism = ApAuthMechanismName(ap.authMode);
+  if (authMechanism != "None") lines.push_back("Auth: " + authMechanism);
 
   // WPS + capability flags: only on/off is available from a passive scan
   // (no version/lock bit, see WifiChannelScanner.h).
@@ -127,5 +139,5 @@ void ApDetailView::render(U8G2 &gfx, const ApInfo &ap) {
     gfx.drawStr(122, 63, "v");
   }
 
-  gfx.sendBuffer();
+  Display::flush();
 }

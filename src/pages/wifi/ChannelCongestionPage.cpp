@@ -1,5 +1,6 @@
 #include "ChannelCongestionPage.h"
 #include <math.h>
+#include "../../Display.h"
 
 namespace {
 // Co-channel/adjacent-channel interference model: each AP contributes to
@@ -82,5 +83,5 @@ void ChannelCongestionPage::render(U8G2 &gfx) {
     gfx.drawStr(x - gfx.getStrWidth(lbl) / 2, 63, lbl);
   }
 
-  gfx.sendBuffer();
+  Display::flush();
 }

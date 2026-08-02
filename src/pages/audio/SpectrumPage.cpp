@@ -3,6 +3,7 @@
 #include <string.h>
 #include "../../AppState.h"
 #include "../../SpectrumTask.h"
+#include "../../Display.h"
 
 namespace {
 constexpr int HEADER_BASELINE = 7;
@@ -148,7 +149,7 @@ void SpectrumPage::render(U8G2 &gfx) {
   if (!spectrum.valid) {
     gfx.setFont(u8g2_font_6x10_tf);
     gfx.drawStr(20, 36, "Starting...");
-    gfx.sendBuffer();
+    Display::flush();
     return;
   }
 
@@ -213,7 +214,7 @@ void SpectrumPage::render(U8G2 &gfx) {
         prevY = y;
       }
     }
-    gfx.sendBuffer();
+    Display::flush();
     return;
   }
 
@@ -247,5 +248,5 @@ void SpectrumPage::render(U8G2 &gfx) {
     previousY = y;
   }
 
-  gfx.sendBuffer();
+  Display::flush();
 }

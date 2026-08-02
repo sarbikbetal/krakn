@@ -169,7 +169,7 @@ void NavMenu::render(U8G2 &gfx) {
                  gfx.drawStr(0, baseline, idx == categoryCursor_ ? ">" : " ");
                  gfx.drawStr(8, baseline, categories_[idx].name);
                });
-    gfx.sendBuffer();
+    Display::flush();
     return;
   }
 
@@ -188,5 +188,5 @@ void NavMenu::render(U8G2 &gfx) {
       gfx.drawStr(122, baseline, "#");
     }
   });
-  gfx.sendBuffer();
+  Display::flush();
 }

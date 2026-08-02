@@ -3,6 +3,7 @@
 #include <esp_wifi.h>
 #include <math.h>
 #include <string.h>
+#include "../../Display.h"
 
 namespace {
 volatile uint32_t g_pktTotal = 0;
@@ -116,7 +117,7 @@ void PacketPulsePage::render(U8G2 &gfx) {
 
   if (historyCount_ < 2) {
     gfx.drawStr(20, 34, "Listening...");
-    gfx.sendBuffer();
+    Display::flush();
     return;
   }
 
@@ -149,5 +150,5 @@ void PacketPulsePage::render(U8G2 &gfx) {
     if (deauthAt_[i]) gfx.drawVLine(px, TOP_Y - 3, 3);
   }
 
-  gfx.sendBuffer();
+  Display::flush();
 }
