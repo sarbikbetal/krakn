@@ -487,7 +487,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_appstate_h_src_appstate",
-      "community": 45,
+      "community": 49,
       "community_name": "AppState.h",
       "norm_label": "appstate.h"
     },
@@ -498,7 +498,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "src_appstate_buttonname",
-      "community": 45,
+      "community": 49,
       "community_name": "AppState.h",
       "norm_label": "buttonname()"
     },
@@ -509,7 +509,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_appstate_h_buttonid",
-      "community": 45,
+      "community": 49,
       "community_name": "AppState.h",
       "norm_label": "buttonid"
     },
@@ -521,7 +521,7 @@
       "_origin": "ast",
       "id": "src_appstate_sensorreading",
       "community": 49,
-      "community_name": "SensorReading",
+      "community_name": "AppState.h",
       "norm_label": "sensorreading"
     },
     {
@@ -532,7 +532,7 @@
       "_origin": "ast",
       "id": "src_appstate_sensorreading_tempc",
       "community": 49,
-      "community_name": "SensorReading",
+      "community_name": "AppState.h",
       "norm_label": "tempc"
     },
     {
@@ -543,7 +543,7 @@
       "_origin": "ast",
       "id": "src_appstate_sensorreading_humidity",
       "community": 49,
-      "community_name": "SensorReading",
+      "community_name": "AppState.h",
       "norm_label": "humidity"
     },
     {
@@ -554,7 +554,7 @@
       "_origin": "ast",
       "id": "src_appstate_sensorreading_valid",
       "community": 49,
-      "community_name": "SensorReading",
+      "community_name": "AppState.h",
       "norm_label": "valid"
     },
     {
@@ -565,7 +565,7 @@
       "_origin": "ast",
       "id": "src_appstate_sensorreading_ts",
       "community": 49,
-      "community_name": "SensorReading",
+      "community_name": "AppState.h",
       "norm_label": "ts"
     },
     {
@@ -719,7 +719,7 @@
       "_origin": "ast",
       "id": "src_appstate_spectrumreading",
       "community": 45,
-      "community_name": "AppState.h",
+      "community_name": "SpectrumReading",
       "norm_label": "spectrumreading"
     },
     {
@@ -730,7 +730,7 @@
       "_origin": "ast",
       "id": "src_appstate_spectrumreading_bins",
       "community": 45,
-      "community_name": "AppState.h",
+      "community_name": "SpectrumReading",
       "norm_label": "bins"
     },
     {
@@ -741,7 +741,7 @@
       "_origin": "ast",
       "id": "src_appstate_spectrumreading_volumedb",
       "community": 45,
-      "community_name": "AppState.h",
+      "community_name": "SpectrumReading",
       "norm_label": "volumedb"
     },
     {
@@ -752,7 +752,7 @@
       "_origin": "ast",
       "id": "src_appstate_spectrumreading_ts",
       "community": 45,
-      "community_name": "AppState.h",
+      "community_name": "SpectrumReading",
       "norm_label": "ts"
     },
     {
@@ -763,7 +763,7 @@
       "_origin": "ast",
       "id": "src_appstate_spectrumreading_valid",
       "community": 45,
-      "community_name": "AppState.h",
+      "community_name": "SpectrumReading",
       "norm_label": "valid"
     },
     {
@@ -806,7 +806,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_appstate_h_string",
-      "community": 31,
+      "community": 12,
       "community_name": "String",
       "norm_label": "string"
     },
@@ -1104,7 +1104,7 @@
       "_origin": "ast",
       "id": "src_audiocapture_cpp_src_audiocapture",
       "community": 32,
-      "community_name": "AudioCapture.cpp",
+      "community_name": "Log.h",
       "norm_label": "audiocapture.cpp"
     },
     {
@@ -1115,7 +1115,7 @@
       "_origin": "ast",
       "id": "src_audiocapture_convertsample",
       "community": 32,
-      "community_name": "AudioCapture.cpp",
+      "community_name": "Log.h",
       "norm_label": "convertsample()"
     },
     {
@@ -1126,7 +1126,7 @@
       "_origin": "ast",
       "id": "src_audiocapture_framerms",
       "community": 32,
-      "community_name": "AudioCapture.cpp",
+      "community_name": "Log.h",
       "norm_label": "framerms()"
     },
     {
@@ -1137,7 +1137,7 @@
       "_origin": "ast",
       "id": "src_audiocapture_writewavheader",
       "community": 32,
-      "community_name": "AudioCapture.cpp",
+      "community_name": "Log.h",
       "norm_label": "writewavheader()"
     },
     {
@@ -1148,7 +1148,7 @@
       "_origin": "ast",
       "id": "src_audiocapture_readframe",
       "community": 32,
-      "community_name": "AudioCapture.cpp",
+      "community_name": "Log.h",
       "norm_label": "readframe()"
     },
     {
@@ -1159,7 +1159,7 @@
       "_origin": "ast",
       "id": "src_audiocapture_begin",
       "community": 32,
-      "community_name": "AudioCapture.cpp",
+      "community_name": "Log.h",
       "norm_label": "begin()"
     },
     {
@@ -1170,7 +1170,7 @@
       "_origin": "ast",
       "id": "src_audiocapture_cancel",
       "community": 32,
-      "community_name": "AudioCapture.cpp",
+      "community_name": "Log.h",
       "norm_label": "cancel()"
     },
     {
@@ -1181,7 +1181,7 @@
       "_origin": "ast",
       "id": "src_audiocapture_record",
       "community": 32,
-      "community_name": "AudioCapture.cpp",
+      "community_name": "Log.h",
       "norm_label": "record()"
     },
     {
@@ -1192,7 +1192,7 @@
       "_origin": "ast",
       "id": "src_audiocapture_streambegin",
       "community": 32,
-      "community_name": "AudioCapture.cpp",
+      "community_name": "Log.h",
       "norm_label": "streambegin()"
     },
     {
@@ -1203,7 +1203,7 @@
       "_origin": "ast",
       "id": "src_audiocapture_streamread",
       "community": 32,
-      "community_name": "AudioCapture.cpp",
+      "community_name": "Log.h",
       "norm_label": "streamread()"
     },
     {
@@ -1214,7 +1214,7 @@
       "_origin": "ast",
       "id": "src_audiocapture_streamend",
       "community": 32,
-      "community_name": "AudioCapture.cpp",
+      "community_name": "Log.h",
       "norm_label": "streamend()"
     },
     {
@@ -1225,7 +1225,7 @@
       "_origin": "ast",
       "id": "src_audiocapture_h_src_audiocapture",
       "community": 32,
-      "community_name": "AudioCapture.cpp",
+      "community_name": "Log.h",
       "norm_label": "audiocapture.h"
     },
     {
@@ -1257,8 +1257,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_config_h_src_config",
-      "community": 27,
-      "community_name": "Config.h",
+      "community": 32,
+      "community_name": "Log.h",
       "norm_label": "config.h"
     },
     {
@@ -1686,8 +1686,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_log_cpp_src_log",
-      "community": 12,
-      "community_name": "Log.cpp",
+      "community": 32,
+      "community_name": "Log.h",
       "norm_label": "log.cpp"
     },
     {
@@ -1697,8 +1697,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "src_log_vlog",
-      "community": 12,
-      "community_name": "Log.cpp",
+      "community": 32,
+      "community_name": "Log.h",
       "norm_label": "vlog()"
     },
     {
@@ -1708,8 +1708,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "va_list",
-      "community": 12,
-      "community_name": "Log.cpp",
+      "community": 32,
+      "community_name": "Log.h",
       "norm_label": "va_list"
     },
     {
@@ -1719,8 +1719,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "src_log_begin",
-      "community": 12,
-      "community_name": "Log.cpp",
+      "community": 32,
+      "community_name": "Log.h",
       "norm_label": "begin()"
     },
     {
@@ -1730,8 +1730,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "src_log_info",
-      "community": 12,
-      "community_name": "Log.cpp",
+      "community": 32,
+      "community_name": "Log.h",
       "norm_label": "info()"
     },
     {
@@ -1741,8 +1741,8 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "src_log_warn",
-      "community": 12,
-      "community_name": "Log.cpp",
+      "community": 32,
+      "community_name": "Log.h",
       "norm_label": "warn()"
     },
     {
@@ -1752,8 +1752,8 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "src_log_err",
-      "community": 12,
-      "community_name": "Log.cpp",
+      "community": 32,
+      "community_name": "Log.h",
       "norm_label": "err()"
     },
     {
@@ -1763,7 +1763,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_log_h_src_log",
-      "community": 50,
+      "community": 32,
       "community_name": "Log.h",
       "norm_label": "log.h"
     },
@@ -1774,7 +1774,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_macvendor_cpp_src_macvendor",
-      "community": 31,
+      "community": 12,
       "community_name": "String",
       "norm_label": "macvendor.cpp"
     },
@@ -1785,7 +1785,7 @@
       "source_location": "L90",
       "_origin": "ast",
       "id": "src_macvendor_ouientry",
-      "community": 31,
+      "community": 12,
       "community_name": "String",
       "norm_label": "ouientry"
     },
@@ -1796,7 +1796,7 @@
       "source_location": "L91",
       "_origin": "ast",
       "id": "src_macvendor_ouientry_oui",
-      "community": 31,
+      "community": 12,
       "community_name": "String",
       "norm_label": "oui"
     },
@@ -1807,7 +1807,7 @@
       "source_location": "L92",
       "_origin": "ast",
       "id": "src_macvendor_ouientry_vendorid",
-      "community": 31,
+      "community": 12,
       "community_name": "String",
       "norm_label": "vendorid"
     },
@@ -1818,7 +1818,7 @@
       "source_location": "L2482",
       "_origin": "ast",
       "id": "src_macvendor_lookup",
-      "community": 31,
+      "community": 12,
       "community_name": "String",
       "norm_label": "lookup()"
     },
@@ -1829,7 +1829,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_macvendor_h_src_macvendor",
-      "community": 31,
+      "community": 12,
       "community_name": "String",
       "norm_label": "macvendor.h"
     },
@@ -2379,8 +2379,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_netmanager_h_src_netmanager",
-      "community": 43,
-      "community_name": "NetManager.h",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "netmanager.h"
     },
     {
@@ -2390,7 +2390,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_otamanager_cpp_src_otamanager",
-      "community": 50,
+      "community": 32,
       "community_name": "Log.h",
       "norm_label": "otamanager.cpp"
     },
@@ -2401,7 +2401,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "src_otamanager_begin",
-      "community": 50,
+      "community": 32,
       "community_name": "Log.h",
       "norm_label": "begin()"
     },
@@ -2412,7 +2412,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "src_otamanager_loop",
-      "community": 50,
+      "community": 32,
       "community_name": "Log.h",
       "norm_label": "loop()"
     },
@@ -2423,7 +2423,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_otamanager_h_src_otamanager",
-      "community": 50,
+      "community": 32,
       "community_name": "Log.h",
       "norm_label": "otamanager.h"
     },
@@ -2467,8 +2467,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_page_page_name",
-      "community": 27,
-      "community_name": "Config.h",
+      "community": 32,
+      "community_name": "Log.h",
       "norm_label": "name"
     },
     {
@@ -2599,8 +2599,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_pagemanager_h_src_pagemanager",
-      "community": 2,
-      "community_name": "Page",
+      "community": 28,
+      "community_name": "Page.h",
       "norm_label": "pagemanager.h"
     },
     {
@@ -2747,10 +2747,32 @@
       "norm_label": "rockerbuttontask.cpp"
     },
     {
+      "label": "isDirectional()",
+      "file_type": "code",
+      "source_file": "src/RockerButtonTask.cpp",
+      "source_location": "L44",
+      "_origin": "ast",
+      "id": "src_rockerbuttontask_isdirectional",
+      "community": 14,
+      "community_name": "RockerButtonTask.cpp",
+      "norm_label": "isdirectional()"
+    },
+    {
+      "label": "clearDirRepeat()",
+      "file_type": "code",
+      "source_file": "src/RockerButtonTask.cpp",
+      "source_location": "L48",
+      "_origin": "ast",
+      "id": "src_rockerbuttontask_cleardirrepeat",
+      "community": 14,
+      "community_name": "RockerButtonTask.cpp",
+      "norm_label": "cleardirrepeat()"
+    },
+    {
       "label": "recoverBus()",
       "file_type": "code",
       "source_file": "src/RockerButtonTask.cpp",
-      "source_location": "L37",
+      "source_location": "L53",
       "_origin": "ast",
       "id": "src_rockerbuttontask_recoverbus",
       "community": 14,
@@ -2761,7 +2783,7 @@
       "label": "scanForExpander()",
       "file_type": "code",
       "source_file": "src/RockerButtonTask.cpp",
-      "source_location": "L46",
+      "source_location": "L62",
       "_origin": "ast",
       "id": "src_rockerbuttontask_scanforexpander",
       "community": 14,
@@ -2772,7 +2794,7 @@
       "label": "readPort()",
       "file_type": "code",
       "source_file": "src/RockerButtonTask.cpp",
-      "source_location": "L54",
+      "source_location": "L70",
       "_origin": "ast",
       "id": "src_rockerbuttontask_readport",
       "community": 14,
@@ -2783,7 +2805,7 @@
       "label": "configureInputs()",
       "file_type": "code",
       "source_file": "src/RockerButtonTask.cpp",
-      "source_location": "L62",
+      "source_location": "L78",
       "_origin": "ast",
       "id": "src_rockerbuttontask_configureinputs",
       "community": 14,
@@ -2794,7 +2816,7 @@
       "label": "pushButton()",
       "file_type": "code",
       "source_file": "src/RockerButtonTask.cpp",
-      "source_location": "L68",
+      "source_location": "L84",
       "_origin": "ast",
       "id": "src_rockerbuttontask_pushbutton",
       "community": 14,
@@ -2813,10 +2835,21 @@
       "norm_label": "buttonid"
     },
     {
+      "label": "tickDirRepeat()",
+      "file_type": "code",
+      "source_file": "src/RockerButtonTask.cpp",
+      "source_location": "L89",
+      "_origin": "ast",
+      "id": "src_rockerbuttontask_tickdirrepeat",
+      "community": 14,
+      "community_name": "RockerButtonTask.cpp",
+      "norm_label": "tickdirrepeat()"
+    },
+    {
       "label": "task()",
       "file_type": "code",
       "source_file": "src/RockerButtonTask.cpp",
-      "source_location": "L73",
+      "source_location": "L107",
       "_origin": "ast",
       "id": "src_rockerbuttontask_task",
       "community": 14,
@@ -2827,7 +2860,7 @@
       "label": "start()",
       "file_type": "code",
       "source_file": "src/RockerButtonTask.cpp",
-      "source_location": "L157",
+      "source_location": "L200",
       "_origin": "ast",
       "id": "src_rockerbuttontask_start",
       "community": 14,
@@ -2841,8 +2874,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_rockerbuttontask_h_src_rockerbuttontask",
-      "community": 14,
-      "community_name": "RockerButtonTask.cpp",
+      "community": 35,
+      "community_name": "main.cpp",
       "norm_label": "rockerbuttontask.h"
     },
     {
@@ -2896,8 +2929,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_serialconsole_cpp_src_serialconsole",
-      "community": 27,
-      "community_name": "Config.h",
+      "community": 32,
+      "community_name": "Log.h",
       "norm_label": "serialconsole.cpp"
     },
     {
@@ -2907,8 +2940,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "src_serialconsole_printhelp",
-      "community": 27,
-      "community_name": "Config.h",
+      "community": 32,
+      "community_name": "Log.h",
       "norm_label": "printhelp()"
     },
     {
@@ -2918,8 +2951,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "src_serialconsole_printstatus",
-      "community": 27,
-      "community_name": "Config.h",
+      "community": 32,
+      "community_name": "Log.h",
       "norm_label": "printstatus()"
     },
     {
@@ -2929,8 +2962,8 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "src_serialconsole_handleline",
-      "community": 27,
-      "community_name": "Config.h",
+      "community": 32,
+      "community_name": "Log.h",
       "norm_label": "handleline()"
     },
     {
@@ -2940,8 +2973,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_serialconsole_cpp_string",
-      "community": 27,
-      "community_name": "Config.h",
+      "community": 32,
+      "community_name": "Log.h",
       "norm_label": "string"
     },
     {
@@ -2951,8 +2984,8 @@
       "source_location": "L115",
       "_origin": "ast",
       "id": "src_serialconsole_task",
-      "community": 27,
-      "community_name": "Config.h",
+      "community": 32,
+      "community_name": "Log.h",
       "norm_label": "task()"
     },
     {
@@ -2962,8 +2995,8 @@
       "source_location": "L137",
       "_origin": "ast",
       "id": "src_serialconsole_start",
-      "community": 27,
-      "community_name": "Config.h",
+      "community": 32,
+      "community_name": "Log.h",
       "norm_label": "start()"
     },
     {
@@ -2973,8 +3006,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_serialconsole_h_src_serialconsole",
-      "community": 27,
-      "community_name": "Config.h",
+      "community": 32,
+      "community_name": "Log.h",
       "norm_label": "serialconsole.h"
     },
     {
@@ -2985,7 +3018,7 @@
       "_origin": "ast",
       "id": "src_spectrumtask_cpp_src_spectrumtask",
       "community": 32,
-      "community_name": "AudioCapture.cpp",
+      "community_name": "Log.h",
       "norm_label": "spectrumtask.cpp"
     },
     {
@@ -2996,7 +3029,7 @@
       "_origin": "ast",
       "id": "src_spectrumtask_samplerms",
       "community": 32,
-      "community_name": "AudioCapture.cpp",
+      "community_name": "Log.h",
       "norm_label": "samplerms()"
     },
     {
@@ -3007,7 +3040,7 @@
       "_origin": "ast",
       "id": "src_spectrumtask_publishspectrum",
       "community": 32,
-      "community_name": "AudioCapture.cpp",
+      "community_name": "Log.h",
       "norm_label": "publishspectrum()"
     },
     {
@@ -3018,7 +3051,7 @@
       "_origin": "ast",
       "id": "src_spectrumtask_task",
       "community": 32,
-      "community_name": "AudioCapture.cpp",
+      "community_name": "Log.h",
       "norm_label": "task()"
     },
     {
@@ -3029,7 +3062,7 @@
       "_origin": "ast",
       "id": "src_spectrumtask_start",
       "community": 32,
-      "community_name": "AudioCapture.cpp",
+      "community_name": "Log.h",
       "norm_label": "start()"
     },
     {
@@ -3040,7 +3073,7 @@
       "_origin": "ast",
       "id": "src_spectrumtask_resume",
       "community": 32,
-      "community_name": "AudioCapture.cpp",
+      "community_name": "Log.h",
       "norm_label": "resume()"
     },
     {
@@ -3051,7 +3084,7 @@
       "_origin": "ast",
       "id": "src_spectrumtask_pause",
       "community": 32,
-      "community_name": "AudioCapture.cpp",
+      "community_name": "Log.h",
       "norm_label": "pause()"
     },
     {
@@ -3062,7 +3095,7 @@
       "_origin": "ast",
       "id": "src_spectrumtask_h_src_spectrumtask",
       "community": 32,
-      "community_name": "AudioCapture.cpp",
+      "community_name": "Log.h",
       "norm_label": "spectrumtask.h"
     },
     {
@@ -3215,8 +3248,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_weathertask_cpp_src_weathertask",
-      "community": 24,
-      "community_name": "WeatherTask.cpp",
+      "community": 32,
+      "community_name": "Log.h",
       "norm_label": "weathertask.cpp"
     },
     {
@@ -3226,8 +3259,8 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "src_weathertask_geolocate",
-      "community": 24,
-      "community_name": "WeatherTask.cpp",
+      "community": 32,
+      "community_name": "Log.h",
       "norm_label": "geolocate()"
     },
     {
@@ -3237,8 +3270,8 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "src_weathertask_fetchweather",
-      "community": 24,
-      "community_name": "WeatherTask.cpp",
+      "community": 32,
+      "community_name": "Log.h",
       "norm_label": "fetchweather()"
     },
     {
@@ -3248,8 +3281,8 @@
       "source_location": "L120",
       "_origin": "ast",
       "id": "src_weathertask_task",
-      "community": 24,
-      "community_name": "WeatherTask.cpp",
+      "community": 32,
+      "community_name": "Log.h",
       "norm_label": "task()"
     },
     {
@@ -3259,8 +3292,8 @@
       "source_location": "L153",
       "_origin": "ast",
       "id": "src_weathertask_start",
-      "community": 24,
-      "community_name": "WeatherTask.cpp",
+      "community": 32,
+      "community_name": "Log.h",
       "norm_label": "start()"
     },
     {
@@ -3270,8 +3303,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_weathertask_h_src_weathertask",
-      "community": 24,
-      "community_name": "WeatherTask.cpp",
+      "community": 32,
+      "community_name": "Log.h",
       "norm_label": "weathertask.h"
     },
     {
@@ -3380,8 +3413,8 @@
       "source_location": "L78",
       "_origin": "ast",
       "id": "src_wifichannelscanner_apauthmodename",
-      "community": 19,
-      "community_name": "WifiChannelScanner.cpp",
+      "community": 12,
+      "community_name": "String",
       "norm_label": "apauthmodename()"
     },
     {
@@ -3391,8 +3424,8 @@
       "source_location": "L113",
       "_origin": "ast",
       "id": "src_wifichannelscanner_apauthmechanismname",
-      "community": 19,
-      "community_name": "WifiChannelScanner.cpp",
+      "community": 12,
+      "community_name": "String",
       "norm_label": "apauthmechanismname()"
     },
     {
@@ -3402,8 +3435,8 @@
       "source_location": "L150",
       "_origin": "ast",
       "id": "src_wifichannelscanner_apciphername",
-      "community": 19,
-      "community_name": "WifiChannelScanner.cpp",
+      "community": 12,
+      "community_name": "String",
       "norm_label": "apciphername()"
     },
     {
@@ -3644,8 +3677,8 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "src_wifichannelscanner_wifichannelscanner_begin",
-      "community": 19,
-      "community_name": "WifiChannelScanner.cpp",
+      "community": 26,
+      "community_name": "WifiChannelScanner",
       "norm_label": "begin"
     },
     {
@@ -3655,8 +3688,8 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "src_wifichannelscanner_wifichannelscanner_end",
-      "community": 19,
-      "community_name": "WifiChannelScanner.cpp",
+      "community": 26,
+      "community_name": "WifiChannelScanner",
       "norm_label": "end"
     },
     {
@@ -5327,8 +5360,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_modules_pwnagotchi_qrrender_cpp_src_modules_pwnagotchi_qrrender",
-      "community": 51,
-      "community_name": "draw",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "qrrender.cpp"
     },
     {
@@ -5338,8 +5371,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "src_modules_pwnagotchi_qrrender_draw",
-      "community": 51,
-      "community_name": "draw",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "draw()"
     },
     {
@@ -5349,8 +5382,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_modules_pwnagotchi_qrrender_cpp_u8g2",
-      "community": 51,
-      "community_name": "draw",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "u8g2"
     },
     {
@@ -5360,8 +5393,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_modules_pwnagotchi_qrrender_cpp_string",
-      "community": 51,
-      "community_name": "draw",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "string"
     },
     {
@@ -5371,8 +5404,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_modules_pwnagotchi_qrrender_h_src_modules_pwnagotchi_qrrender",
-      "community": 51,
-      "community_name": "draw",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "qrrender.h"
     },
     {
@@ -5448,8 +5481,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_modules_pwnagotchi_softaphost_cpp_src_modules_pwnagotchi_softaphost",
-      "community": 43,
-      "community_name": "NetManager.h",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "softaphost.cpp"
     },
     {
@@ -5459,8 +5492,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_modules_pwnagotchi_softaphost_start",
-      "community": 43,
-      "community_name": "NetManager.h",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "start()"
     },
     {
@@ -5470,8 +5503,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_modules_pwnagotchi_softaphost_stop",
-      "community": 43,
-      "community_name": "NetManager.h",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "stop()"
     },
     {
@@ -5481,8 +5514,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "src_modules_pwnagotchi_softaphost_active",
-      "community": 43,
-      "community_name": "NetManager.h",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "active()"
     },
     {
@@ -5492,8 +5525,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "src_modules_pwnagotchi_softaphost_ip",
-      "community": 43,
-      "community_name": "NetManager.h",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "ip()"
     },
     {
@@ -5503,8 +5536,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_modules_pwnagotchi_softaphost_cpp_string",
-      "community": 43,
-      "community_name": "NetManager.h",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "string"
     },
     {
@@ -5514,8 +5547,8 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "src_modules_pwnagotchi_softaphost_renderready",
-      "community": 43,
-      "community_name": "NetManager.h",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "renderready()"
     },
     {
@@ -5525,8 +5558,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_modules_pwnagotchi_softaphost_cpp_u8g2",
-      "community": 43,
-      "community_name": "NetManager.h",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "u8g2"
     },
     {
@@ -5570,7 +5603,7 @@
       "_origin": "ast",
       "id": "src_modules_wifi_atk_deauthflood_cpp_src_modules_wifi_atk_deauthflood",
       "community": 31,
-      "community_name": "String",
+      "community_name": "DeauthFlood",
       "norm_label": "deauthflood.cpp"
     },
     {
@@ -5581,7 +5614,7 @@
       "_origin": "ast",
       "id": "src_modules_wifi_atk_deauthflood_h_src_modules_wifi_atk_deauthflood",
       "community": 31,
-      "community_name": "String",
+      "community_name": "DeauthFlood",
       "norm_label": "deauthflood.h"
     },
     {
@@ -5592,7 +5625,7 @@
       "_origin": "ast",
       "id": "src_modules_wifi_atk_deauthflood_deauthflood",
       "community": 31,
-      "community_name": "String",
+      "community_name": "DeauthFlood",
       "norm_label": "deauthflood"
     },
     {
@@ -5603,7 +5636,7 @@
       "_origin": "ast",
       "id": "src_modules_wifi_atk_deauthflood_deauthflood_begin",
       "community": 31,
-      "community_name": "String",
+      "community_name": "DeauthFlood",
       "norm_label": "begin"
     },
     {
@@ -5614,7 +5647,7 @@
       "_origin": "ast",
       "id": "src_modules_wifi_atk_deauthflood_deauthflood_end",
       "community": 31,
-      "community_name": "String",
+      "community_name": "DeauthFlood",
       "norm_label": "end"
     },
     {
@@ -5625,7 +5658,7 @@
       "_origin": "ast",
       "id": "src_modules_wifi_atk_deauthflood_deauthflood_tick",
       "community": 31,
-      "community_name": "String",
+      "community_name": "DeauthFlood",
       "norm_label": "tick"
     },
     {
@@ -5636,7 +5669,7 @@
       "_origin": "ast",
       "id": "src_modules_wifi_atk_deauthflood_deauthflood_active",
       "community": 31,
-      "community_name": "String",
+      "community_name": "DeauthFlood",
       "norm_label": ".active()"
     },
     {
@@ -5647,7 +5680,7 @@
       "_origin": "ast",
       "id": "src_modules_wifi_atk_deauthflood_deauthflood_framessent",
       "community": 31,
-      "community_name": "String",
+      "community_name": "DeauthFlood",
       "norm_label": ".framessent()"
     },
     {
@@ -5658,7 +5691,7 @@
       "_origin": "ast",
       "id": "src_modules_wifi_atk_deauthflood_deauthflood_channel",
       "community": 31,
-      "community_name": "String",
+      "community_name": "DeauthFlood",
       "norm_label": ".channel()"
     },
     {
@@ -5669,7 +5702,7 @@
       "_origin": "ast",
       "id": "src_modules_wifi_atk_deauthflood_deauthflood_ssid",
       "community": 31,
-      "community_name": "String",
+      "community_name": "DeauthFlood",
       "norm_label": ".ssid()"
     },
     {
@@ -5680,7 +5713,7 @@
       "_origin": "ast",
       "id": "src_modules_wifi_atk_deauthflood_deauthflood_dest",
       "community": 31,
-      "community_name": "String",
+      "community_name": "DeauthFlood",
       "norm_label": ".dest()"
     },
     {
@@ -5691,7 +5724,7 @@
       "_origin": "ast",
       "id": "src_modules_wifi_atk_deauthflood_deauthflood_destisbroadcast",
       "community": 31,
-      "community_name": "String",
+      "community_name": "DeauthFlood",
       "norm_label": "destisbroadcast"
     },
     {
@@ -5702,7 +5735,7 @@
       "_origin": "ast",
       "id": "src_modules_wifi_atk_deauthflood_deauthflood_sendburst",
       "community": 31,
-      "community_name": "String",
+      "community_name": "DeauthFlood",
       "norm_label": "sendburst"
     },
     {
@@ -5713,7 +5746,7 @@
       "_origin": "ast",
       "id": "src_modules_wifi_atk_deauthflood_deauthflood_bssid",
       "community": 31,
-      "community_name": "String",
+      "community_name": "DeauthFlood",
       "norm_label": "bssid_"
     },
     {
@@ -5724,7 +5757,7 @@
       "_origin": "ast",
       "id": "src_modules_wifi_atk_deauthflood_deauthflood_lasttxms",
       "community": 31,
-      "community_name": "String",
+      "community_name": "DeauthFlood",
       "norm_label": "lasttxms_"
     },
     {
@@ -5735,7 +5768,7 @@
       "_origin": "ast",
       "id": "src_modules_wifi_atk_rawtx_cpp_src_modules_wifi_atk_rawtx",
       "community": 31,
-      "community_name": "String",
+      "community_name": "DeauthFlood",
       "norm_label": "rawtx.cpp"
     },
     {
@@ -5746,7 +5779,7 @@
       "_origin": "ast",
       "id": "src_modules_wifi_atk_rawtx_fillmgmtframe",
       "community": 31,
-      "community_name": "String",
+      "community_name": "DeauthFlood",
       "norm_label": "fillmgmtframe()"
     },
     {
@@ -5757,7 +5790,7 @@
       "_origin": "ast",
       "id": "src_modules_wifi_atk_rawtx_wifirawtx",
       "community": 31,
-      "community_name": "String",
+      "community_name": "DeauthFlood",
       "norm_label": "wifirawtx()"
     },
     {
@@ -5768,7 +5801,7 @@
       "_origin": "ast",
       "id": "esp_err_t",
       "community": 31,
-      "community_name": "String",
+      "community_name": "DeauthFlood",
       "norm_label": "esp_err_t"
     },
     {
@@ -5779,7 +5812,7 @@
       "_origin": "ast",
       "id": "src_modules_wifi_atk_rawtx_txcopies",
       "community": 31,
-      "community_name": "String",
+      "community_name": "DeauthFlood",
       "norm_label": "txcopies()"
     },
     {
@@ -5790,7 +5823,7 @@
       "_origin": "ast",
       "id": "src_modules_wifi_atk_rawtx_txbidirectionalburst",
       "community": 31,
-      "community_name": "String",
+      "community_name": "DeauthFlood",
       "norm_label": "txbidirectionalburst()"
     },
     {
@@ -5801,7 +5834,7 @@
       "_origin": "ast",
       "id": "src_modules_wifi_atk_rawtx_h_src_modules_wifi_atk_rawtx",
       "community": 31,
-      "community_name": "String",
+      "community_name": "DeauthFlood",
       "norm_label": "rawtx.h"
     },
     {
@@ -6900,8 +6933,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_pages_system_otapage_cpp_src_pages_system_otapage",
-      "community": 47,
-      "community_name": "OtaPage.cpp",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "otapage.cpp"
     },
     {
@@ -6911,8 +6944,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_pages_system_otapage_cpp_u8g2",
-      "community": 47,
-      "community_name": "OtaPage.cpp",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "u8g2"
     },
     {
@@ -6922,8 +6955,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_pages_system_otapage_h_src_pages_system_otapage",
-      "community": 47,
-      "community_name": "OtaPage.cpp",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "otapage.h"
     },
     {
@@ -6933,8 +6966,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "src_pages_system_otapage_otapage",
-      "community": 47,
-      "community_name": "OtaPage.cpp",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "otapage"
     },
     {
@@ -6944,8 +6977,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_pages_system_otapage_otapage_name",
-      "community": 47,
-      "community_name": "OtaPage.cpp",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": ".name()"
     },
     {
@@ -6955,8 +6988,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "src_pages_system_otapage_otapage_onenter",
-      "community": 47,
-      "community_name": "OtaPage.cpp",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "onenter"
     },
     {
@@ -6966,8 +6999,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_pages_system_otapage_otapage_onexit",
-      "community": 47,
-      "community_name": "OtaPage.cpp",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "onexit"
     },
     {
@@ -6977,8 +7010,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "src_pages_system_otapage_otapage_render",
-      "community": 47,
-      "community_name": "OtaPage.cpp",
+      "community": 10,
+      "community_name": "NetManager.cpp",
       "norm_label": "render"
     },
     {
@@ -7153,7 +7186,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_pages_wifi_apdetailview_cpp_src_pages_wifi_apdetailview",
-      "community": 31,
+      "community": 12,
       "community_name": "String",
       "norm_label": "apdetailview.cpp"
     },
@@ -7164,7 +7197,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "src_pages_wifi_apdetailview_signalquality",
-      "community": 31,
+      "community": 12,
       "community_name": "String",
       "norm_label": "signalquality()"
     },
@@ -7175,8 +7208,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_pages_wifi_apdetailview_cpp_buttonid",
-      "community": 31,
-      "community_name": "String",
+      "community": 24,
+      "community_name": "ApDetailView",
       "norm_label": "buttonid"
     },
     {
@@ -7186,8 +7219,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_pages_wifi_apdetailview_cpp_u8g2",
-      "community": 19,
-      "community_name": "WifiChannelScanner.cpp",
+      "community": 12,
+      "community_name": "String",
       "norm_label": "u8g2"
     },
     {
@@ -7208,8 +7241,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_pages_wifi_apdetailview_apdetailview",
-      "community": 31,
-      "community_name": "String",
+      "community": 24,
+      "community_name": "ApDetailView",
       "norm_label": "apdetailview"
     },
     {
@@ -7219,7 +7252,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_pages_wifi_apdetailview_apdetailview_reset",
-      "community": 31,
+      "community": 12,
       "community_name": "String",
       "norm_label": "reset"
     },
@@ -7230,8 +7263,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "src_pages_wifi_apdetailview_apdetailview_onbutton",
-      "community": 31,
-      "community_name": "String",
+      "community": 24,
+      "community_name": "ApDetailView",
       "norm_label": "onbutton"
     },
     {
@@ -7241,8 +7274,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_pages_wifi_apdetailview_apdetailview_render",
-      "community": 19,
-      "community_name": "WifiChannelScanner.cpp",
+      "community": 12,
+      "community_name": "String",
       "norm_label": "render"
     },
     {
@@ -7252,8 +7285,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "src_pages_wifi_apdetailview_apdetailview_line_count",
-      "community": 31,
-      "community_name": "String",
+      "community": 24,
+      "community_name": "ApDetailView",
       "norm_label": "line_count"
     },
     {
@@ -7263,8 +7296,8 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "src_pages_wifi_apdetailview_apdetailview_max_lines",
-      "community": 31,
-      "community_name": "String",
+      "community": 24,
+      "community_name": "ApDetailView",
       "norm_label": "max_lines"
     },
     {
@@ -7274,8 +7307,8 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "src_pages_wifi_apdetailview_apdetailview_scrollline",
-      "community": 31,
-      "community_name": "String",
+      "community": 24,
+      "community_name": "ApDetailView",
       "norm_label": "scrollline_"
     },
     {
@@ -7285,8 +7318,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "src_pages_wifi_apdetailview_apdetailview_lastscrollms",
-      "community": 31,
-      "community_name": "String",
+      "community": 24,
+      "community_name": "ApDetailView",
       "norm_label": "lastscrollms_"
     },
     {
@@ -7296,8 +7329,8 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "src_pages_wifi_apdetailview_apdetailview_scrolloffset",
-      "community": 31,
-      "community_name": "String",
+      "community": 24,
+      "community_name": "ApDetailView",
       "norm_label": "scrolloffset_"
     },
     {
@@ -7307,8 +7340,8 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "src_pages_wifi_apdetailview_apdetailview_scrollbssid",
-      "community": 31,
-      "community_name": "String",
+      "community": 24,
+      "community_name": "ApDetailView",
       "norm_label": "scrollbssid_"
     },
     {
@@ -10932,7 +10965,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/RockerButtonTask.cpp",
-      "source_location": "L74",
+      "source_location": "L108",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_rockerbuttontask_task",
@@ -10956,7 +10989,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/RockerButtonTask.cpp",
-      "source_location": "L91",
+      "source_location": "L125",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_rockerbuttontask_task",
@@ -10980,7 +11013,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/RockerButtonTask.cpp",
-      "source_location": "L81",
+      "source_location": "L115",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_rockerbuttontask_task",
@@ -11478,7 +11511,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/RockerButtonTask.cpp",
-      "source_location": "L3",
+      "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_rockerbuttontask_cpp_src_rockerbuttontask",
@@ -12070,6 +12103,18 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_wifi_wifiscannerpage_cpp_src_pages_wifi_wifiscannerpage",
+      "target": "src_appstate_h_string",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/RockerButtonTask.cpp",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_rockerbuttontask_cpp_src_rockerbuttontask",
       "target": "src_appstate_h_string",
       "confidence_score": 1.0
     },
@@ -14175,7 +14220,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/RockerButtonTask.cpp",
-      "source_location": "L4",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_rockerbuttontask_cpp_src_rockerbuttontask",
@@ -16438,7 +16483,18 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/RockerButtonTask.cpp",
-      "source_location": "L62",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_rockerbuttontask_cpp_src_rockerbuttontask",
+      "target": "src_rockerbuttontask_cleardirrepeat",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/RockerButtonTask.cpp",
+      "source_location": "L78",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_rockerbuttontask_cpp_src_rockerbuttontask",
@@ -16461,7 +16517,18 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/RockerButtonTask.cpp",
-      "source_location": "L68",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_rockerbuttontask_cpp_src_rockerbuttontask",
+      "target": "src_rockerbuttontask_isdirectional",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/RockerButtonTask.cpp",
+      "source_location": "L84",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_rockerbuttontask_cpp_src_rockerbuttontask",
@@ -16472,7 +16539,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/RockerButtonTask.cpp",
-      "source_location": "L54",
+      "source_location": "L70",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_rockerbuttontask_cpp_src_rockerbuttontask",
@@ -16483,7 +16550,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/RockerButtonTask.cpp",
-      "source_location": "L37",
+      "source_location": "L53",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_rockerbuttontask_cpp_src_rockerbuttontask",
@@ -16494,7 +16561,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/RockerButtonTask.cpp",
-      "source_location": "L46",
+      "source_location": "L62",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_rockerbuttontask_cpp_src_rockerbuttontask",
@@ -16505,7 +16572,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/RockerButtonTask.cpp",
-      "source_location": "L157",
+      "source_location": "L200",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_rockerbuttontask_cpp_src_rockerbuttontask",
@@ -16516,7 +16583,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/RockerButtonTask.cpp",
-      "source_location": "L73",
+      "source_location": "L107",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_rockerbuttontask_cpp_src_rockerbuttontask",
@@ -16524,11 +16591,58 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/RockerButtonTask.cpp",
+      "source_location": "L89",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_rockerbuttontask_cpp_src_rockerbuttontask",
+      "target": "src_rockerbuttontask_tickdirrepeat",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/RockerButtonTask.cpp",
-      "source_location": "L95",
+      "source_location": "L182",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_rockerbuttontask_task",
+      "target": "src_rockerbuttontask_isdirectional",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/RockerButtonTask.cpp",
+      "source_location": "L93",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_rockerbuttontask_tickdirrepeat",
+      "target": "src_rockerbuttontask_isdirectional",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/RockerButtonTask.cpp",
+      "source_location": "L158",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_rockerbuttontask_task",
+      "target": "src_rockerbuttontask_cleardirrepeat",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/RockerButtonTask.cpp",
+      "source_location": "L129",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_rockerbuttontask_task",
@@ -16540,7 +16654,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/RockerButtonTask.cpp",
-      "source_location": "L75",
+      "source_location": "L109",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_rockerbuttontask_task",
@@ -16552,7 +16666,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/RockerButtonTask.cpp",
-      "source_location": "L79",
+      "source_location": "L113",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_rockerbuttontask_task",
@@ -16564,7 +16678,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/RockerButtonTask.cpp",
-      "source_location": "L78",
+      "source_location": "L112",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_rockerbuttontask_task",
@@ -16575,7 +16689,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "src/RockerButtonTask.cpp",
-      "source_location": "L68",
+      "source_location": "L84",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -16588,11 +16702,35 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/RockerButtonTask.cpp",
-      "source_location": "L144",
+      "source_location": "L181",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_rockerbuttontask_task",
       "target": "src_rockerbuttontask_pushbutton",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/RockerButtonTask.cpp",
+      "source_location": "L103",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_rockerbuttontask_tickdirrepeat",
+      "target": "src_rockerbuttontask_pushbutton",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/RockerButtonTask.cpp",
+      "source_location": "L193",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_rockerbuttontask_task",
+      "target": "src_rockerbuttontask_tickdirrepeat",
       "confidence_score": 1.0
     },
     {

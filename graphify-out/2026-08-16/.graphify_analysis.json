@@ -1,0 +1,486 @@
+{
+  "communities": {
+    "0": [
+      "semaphorehandle_t",
+      "src_appstate_assistantcopy",
+      "src_appstate_begin",
+      "src_appstate_cpp_src_appstate",
+      "src_appstate_give",
+      "src_appstate_h_src_appstate",
+      "src_appstate_i2clock",
+      "src_appstate_i2cunlock",
+      "src_appstate_lockassistant",
+      "src_appstate_sensor",
+      "src_appstate_sensorreading",
+      "src_appstate_sensorreading_humidity",
+      "src_appstate_sensorreading_tempc",
+      "src_appstate_sensorreading_ts",
+      "src_appstate_sensorreading_valid",
+      "src_appstate_setsensor",
+      "src_appstate_setweather",
+      "src_appstate_take",
+      "src_appstate_unlockassistant",
+      "src_appstate_weather",
+      "src_appstate_weatherdata",
+      "src_appstate_weatherdata_city",
+      "src_appstate_weatherdata_tempc",
+      "src_appstate_weatherdata_ts",
+      "src_appstate_weatherdata_valid",
+      "src_appstate_weatherdata_weathercode",
+      "src_appstate_weatherdata_windkph",
+      "src_sensortask_cpp_src_sensortask",
+      "src_sensortask_h_src_sensortask",
+      "src_sensortask_start",
+      "src_sensortask_task"
+    ],
+    "1": [
+      "plan_app_py",
+      "plan_assistanttask_module",
+      "plan_audiocapture_module",
+      "plan_chat_endpoint",
+      "plan_companion_server",
+      "plan_display_module",
+      "plan_faster_whisper",
+      "plan_lm_studio",
+      "plan_mdns_discovery",
+      "plan_pioarduino_fork",
+      "plan_streaming_llm_pipeline",
+      "plan_transcribe_endpoint",
+      "plan_zeroconf_advertisement",
+      "server_readme_chat_endpoint",
+      "server_readme_companion_server",
+      "server_readme_env_vars",
+      "server_readme_health_endpoint",
+      "server_readme_lm_studio_prereq",
+      "server_readme_macos_firewall",
+      "server_readme_transcribe_endpoint",
+      "server_readme_uvicorn_bind_host",
+      "server_requirements_fastapi",
+      "server_requirements_faster_whisper",
+      "server_requirements_python_multipart",
+      "server_requirements_uvicorn",
+      "server_requirements_zeroconf"
+    ],
+    "2": [
+      "src_page",
+      "src_page_h_buttonid",
+      "src_page_page",
+      "src_page_page_name",
+      "src_page_page_onbutton",
+      "src_page_page_onenter",
+      "src_page_page_onexit",
+      "src_page_page_page",
+      "src_page_page_render",
+      "src_pagemanager_cpp_buttonid",
+      "src_pagemanager_cpp_src_pagemanager",
+      "src_pagemanager_cpp_u8g2",
+      "src_pagemanager_h_src_pagemanager",
+      "src_pagemanager_pagemanager",
+      "src_pagemanager_pagemanager_add",
+      "src_pagemanager_pagemanager_begin",
+      "src_pagemanager_pagemanager_count",
+      "src_pagemanager_pagemanager_current",
+      "src_pagemanager_pagemanager_currentindex",
+      "src_pagemanager_pagemanager_handlebutton",
+      "src_pagemanager_pagemanager_index",
+      "src_pagemanager_pagemanager_max_pages",
+      "src_pagemanager_pagemanager_pages",
+      "src_pagemanager_pagemanager_render"
+    ],
+    "3": [
+      "plan_assistantpage",
+      "plan_button_event_queue",
+      "plan_clockpage",
+      "plan_config_module",
+      "plan_deskmate",
+      "plan_ip_api_geolocation",
+      "plan_main_cpp",
+      "plan_netmanager_module",
+      "plan_nvs_config",
+      "plan_nvs_keys",
+      "plan_open_meteo",
+      "plan_ota_updates",
+      "plan_otamanager_module",
+      "plan_page_interface",
+      "plan_pagemanager_module",
+      "plan_sensortask_module",
+      "plan_serialconsole_module",
+      "plan_weatherpage",
+      "plan_weathertask_module",
+      "readme_build_flash",
+      "readme_deskmate",
+      "readme_serial_console_commands",
+      "server_requirements_requests"
+    ],
+    "4": [
+      "src_audiocapture_begin",
+      "src_audiocapture_cancel",
+      "src_audiocapture_cpp_src_audiocapture",
+      "src_audiocapture_framerms",
+      "src_audiocapture_h_src_audiocapture",
+      "src_audiocapture_readframe",
+      "src_audiocapture_record",
+      "src_audiocapture_writewavheader",
+      "src_config_h_src_config",
+      "src_log_h_src_log",
+      "src_otamanager_begin",
+      "src_otamanager_cpp_src_otamanager",
+      "src_otamanager_h_src_otamanager",
+      "src_otamanager_loop",
+      "src_weathertask_cpp_src_weathertask",
+      "src_weathertask_fetchweather",
+      "src_weathertask_geolocate",
+      "src_weathertask_h_src_weathertask",
+      "src_weathertask_start",
+      "src_weathertask_task"
+    ],
+    "5": [
+      "src_config_config",
+      "src_config_config_begin",
+      "src_config_config_lat",
+      "src_config_config_locationauto",
+      "src_config_config_locauto",
+      "src_config_config_lon",
+      "src_config_config_reset",
+      "src_config_config_save",
+      "src_config_config_serverhost",
+      "src_config_config_setlocationauto",
+      "src_config_config_setlocationmanual",
+      "src_config_config_setserverhost",
+      "src_config_config_setvadthreshold",
+      "src_config_config_setwifi",
+      "src_config_config_vadthreshold",
+      "src_config_config_wifipass",
+      "src_config_config_wifissid",
+      "src_config_cpp_src_config",
+      "src_config_cpp_string",
+      "src_config_h_string"
+    ],
+    "6": [
+      "gfxfont",
+      "include_adafruit_gfx",
+      "include_gfxfont",
+      "include_petme8x8",
+      "include_picopixel",
+      "src_gfxtext_cpp_src_gfxtext",
+      "src_gfxtext_cpp_u8g2",
+      "src_gfxtext_drawgfxtext",
+      "src_gfxtext_gfxstrwidth",
+      "src_gfxtext_h_src_gfxtext",
+      "src_pages_clockpage_clockpage",
+      "src_pages_clockpage_clockpage_name",
+      "src_pages_clockpage_clockpage_render",
+      "src_pages_clockpage_cpp_src_pages_clockpage",
+      "src_pages_clockpage_cpp_u8g2",
+      "src_pages_clockpage_drawgfxbitmap",
+      "src_pages_clockpage_drawwifi",
+      "src_pages_clockpage_formattime",
+      "src_pages_clockpage_h_src_pages_clockpage"
+    ],
+    "7": [
+      "httpclient",
+      "src_assistanttask_appendanswer",
+      "src_assistanttask_chatstream",
+      "src_assistanttask_cpp_assistantphase",
+      "src_assistanttask_cpp_src_assistanttask",
+      "src_assistanttask_cpp_string",
+      "src_assistanttask_h_src_assistanttask",
+      "src_assistanttask_readchunkeddata",
+      "src_assistanttask_readchunkedline",
+      "src_assistanttask_resetstate",
+      "src_assistanttask_runsession",
+      "src_assistanttask_seterror",
+      "src_assistanttask_setphase",
+      "src_assistanttask_start",
+      "src_assistanttask_startsession",
+      "src_assistanttask_stopsession",
+      "src_assistanttask_task",
+      "src_assistanttask_transcribe",
+      "wificlient"
+    ],
+    "8": [
+      "src_display_begin",
+      "src_display_cpp_src_display",
+      "src_display_cpp_string",
+      "src_display_drawheader",
+      "src_display_drawwrappedlines",
+      "src_display_h_src_display",
+      "src_display_height",
+      "src_display_setbodyfont",
+      "src_display_width",
+      "src_display_wraptext",
+      "src_netmanager_h_src_netmanager",
+      "src_pages_weatherpage_codetotext",
+      "src_pages_weatherpage_cpp_src_pages_weatherpage",
+      "src_pages_weatherpage_cpp_u8g2",
+      "src_pages_weatherpage_h_src_pages_weatherpage",
+      "src_pages_weatherpage_weatherpage",
+      "src_pages_weatherpage_weatherpage_name",
+      "src_pages_weatherpage_weatherpage_render",
+      "vector"
+    ],
+    "9": [
+      "get",
+      "on_event",
+      "post",
+      "request",
+      "server_app",
+      "server_app_chat",
+      "server_app_get_model",
+      "server_app_health",
+      "server_app_local_ip",
+      "server_app_rationale_1",
+      "server_app_rationale_118",
+      "server_app_rationale_145",
+      "server_app_rationale_63",
+      "server_app_shutdown",
+      "server_app_startup",
+      "server_app_transcribe",
+      "whispermodel"
+    ],
+    "10": [
+      "ipaddress",
+      "src_netmanager_begin",
+      "src_netmanager_cpp_src_netmanager",
+      "src_netmanager_cpp_string",
+      "src_netmanager_isconnected",
+      "src_netmanager_localip",
+      "src_netmanager_loop",
+      "src_netmanager_onconnected",
+      "src_netmanager_reconnect",
+      "src_netmanager_resolveserver",
+      "src_netmanager_serverbaseurl",
+      "src_netmanager_serverip",
+      "src_netmanager_setutcoffset",
+      "src_netmanager_startwifi",
+      "src_netmanager_timevalid"
+    ],
+    "11": [
+      "src_pages_assistantpage_assistantpage",
+      "src_pages_assistantpage_assistantpage_name",
+      "src_pages_assistantpage_assistantpage_onbutton",
+      "src_pages_assistantpage_assistantpage_onenter",
+      "src_pages_assistantpage_assistantpage_onexit",
+      "src_pages_assistantpage_assistantpage_render",
+      "src_pages_assistantpage_cpp_buttonid",
+      "src_pages_assistantpage_cpp_src_pages_assistantpage",
+      "src_pages_assistantpage_cpp_string",
+      "src_pages_assistantpage_cpp_u8g2",
+      "src_pages_assistantpage_dots",
+      "src_pages_assistantpage_h_src_pages_assistantpage"
+    ],
+    "12": [
+      "src_main",
+      "src_main_loop",
+      "src_main_networktask",
+      "src_main_setup",
+      "src_main_uitask",
+      "src_rockerbuttontask_cpp_src_rockerbuttontask",
+      "src_rockerbuttontask_h_src_rockerbuttontask",
+      "src_rockerbuttontask_readport",
+      "src_rockerbuttontask_scanforexpander",
+      "src_rockerbuttontask_start",
+      "src_rockerbuttontask_task"
+    ],
+    "13": [
+      "src_serialconsole_cpp_buttonid",
+      "src_serialconsole_cpp_src_serialconsole",
+      "src_serialconsole_cpp_string",
+      "src_serialconsole_h_src_serialconsole",
+      "src_serialconsole_handleline",
+      "src_serialconsole_printhelp",
+      "src_serialconsole_printstatus",
+      "src_serialconsole_pushbutton",
+      "src_serialconsole_start",
+      "src_serialconsole_task"
+    ],
+    "14": [
+      "src_appstate_assistantstate",
+      "src_appstate_assistantstate_answer",
+      "src_appstate_assistantstate_error",
+      "src_appstate_assistantstate_phase",
+      "src_appstate_assistantstate_scrollline",
+      "src_appstate_assistantstate_streaming",
+      "src_appstate_assistantstate_transcript",
+      "src_appstate_h_assistantphase",
+      "src_appstate_h_string"
+    ],
+    "15": [
+      "src_log_begin",
+      "src_log_cpp_src_log",
+      "src_log_err",
+      "src_log_info",
+      "src_log_vlog",
+      "src_log_warn",
+      "va_list"
+    ],
+    "16": [
+      "plan_log_module"
+    ]
+  },
+  "cohesion": {
+    "0": 0.1053763440860215,
+    "1": 0.09846153846153846,
+    "2": 0.11231884057971014,
+    "3": 0.12648221343873517,
+    "4": 0.13157894736842105,
+    "5": 0.18421052631578946,
+    "6": 0.17543859649122806,
+    "7": 0.21637426900584794,
+    "8": 0.14035087719298245,
+    "9": 0.16911764705882354,
+    "10": 0.22857142857142856,
+    "11": 0.24242424242424243,
+    "12": 0.21818181818181817,
+    "13": 0.3111111111111111,
+    "14": 0.2222222222222222,
+    "15": 0.42857142857142855,
+    "16": 1.0
+  },
+  "gods": [
+    {
+      "id": "src_config_config",
+      "label": "Config",
+      "degree": 18
+    },
+    {
+      "id": "src_page_page",
+      "label": "Page",
+      "degree": 13
+    },
+    {
+      "id": "src_pagemanager_pagemanager",
+      "label": "PageManager",
+      "degree": 12
+    },
+    {
+      "id": "src_appstate_assistantstate",
+      "label": "AssistantState",
+      "degree": 10
+    },
+    {
+      "id": "src_appstate_weatherdata",
+      "label": "WeatherData",
+      "degree": 9
+    },
+    {
+      "id": "src_appstate_take",
+      "label": "take()",
+      "degree": 8
+    },
+    {
+      "id": "src_appstate_give",
+      "label": "give()",
+      "degree": 8
+    },
+    {
+      "id": "src_appstate_sensorreading",
+      "label": "SensorReading",
+      "degree": 8
+    },
+    {
+      "id": "src_pages_clockpage_clockpage_render",
+      "label": "render",
+      "degree": 8
+    },
+    {
+      "id": "plan_app_py",
+      "label": "server/app.py (FastAPI)",
+      "degree": 8
+    }
+  ],
+  "surprises": [
+    {
+      "source": "requests>=2.31",
+      "target": "ip-api.com auto-geolocation",
+      "source_files": [
+        "server/requirements.txt",
+        "PLAN.md"
+      ],
+      "confidence": "AMBIGUOUS",
+      "relation": "semantically_similar_to",
+      "why": "ambiguous connection - not explicitly stated in source; connects across different repos/directories; semantically similar concepts with no structural link"
+    },
+    {
+      "source": "Environment variable configuration (DESKMATE_*)",
+      "target": "pioarduino fork of platform-espressif32",
+      "source_files": [
+        "server/README.md",
+        "PLAN.md"
+      ],
+      "confidence": "AMBIGUOUS",
+      "relation": "conceptually_related_to",
+      "why": "ambiguous connection - not explicitly stated in source; connects across different repos/directories"
+    },
+    {
+      "source": "fastapi>=0.115,<1.0",
+      "target": "server/app.py (FastAPI)",
+      "source_files": [
+        "server/requirements.txt",
+        "PLAN.md"
+      ],
+      "confidence": "INFERRED",
+      "relation": "shares_data_with",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories; peripheral node `fastapi>=0.115,<1.0` unexpectedly reaches hub `server/app.py (FastAPI)`"
+    },
+    {
+      "source": "uvicorn>=0.30",
+      "target": "server/app.py (FastAPI)",
+      "source_files": [
+        "server/requirements.txt",
+        "PLAN.md"
+      ],
+      "confidence": "INFERRED",
+      "relation": "shares_data_with",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories; peripheral node `uvicorn>=0.30` unexpectedly reaches hub `server/app.py (FastAPI)`"
+    },
+    {
+      "source": "faster-whisper>=1.0",
+      "target": "POST /transcribe endpoint",
+      "source_files": [
+        "server/requirements.txt",
+        "PLAN.md"
+      ],
+      "confidence": "INFERRED",
+      "relation": "shares_data_with",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories; peripheral node `faster-whisper>=1.0` unexpectedly reaches hub `POST /transcribe endpoint`"
+    }
+  ],
+  "questions": [
+    {
+      "type": "ambiguous_edge",
+      "question": "What is the exact relationship between `ip-api.com auto-geolocation` and `requests>=2.31`?",
+      "why": "Edge tagged AMBIGUOUS (relation: semantically_similar_to) - confidence is low."
+    },
+    {
+      "type": "ambiguous_edge",
+      "question": "What is the exact relationship between `pioarduino fork of platform-espressif32` and `Environment variable configuration (DESKMATE_*)`?",
+      "why": "Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `Page` connect `Page` to `Display.cpp`, `AssistantPage.cpp`, `ClockPage.cpp`?",
+      "why": "High betweenness centrality (0.061) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `Config` connect `Config` to `Log.h`?",
+      "why": "High betweenness centrality (0.053) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `AssistantState` connect `AssistantState` to `AppState.cpp`?",
+      "why": "High betweenness centrality (0.042) - this node is a cross-community bridge."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `tempC`, `humidity`, `valid` to the rest of the system?",
+      "why": "34 weakly-connected nodes found - possible documentation gaps or missing edges."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `AppState.cpp` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.1053763440860215 - nodes in this community are weakly interconnected."
+    }
+  ]
+}

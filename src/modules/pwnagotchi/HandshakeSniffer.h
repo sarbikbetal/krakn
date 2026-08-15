@@ -1,11 +1,14 @@
 #pragma once
 #include <Arduino.h>
 #include "PcapStore.h"
+#include "../../WifiChannelScanner.h"
 
 // Capture engine for the Brucegotchi attack page: channel-hops looking for
 // APs (RECON), sends a capped deauth burst at a chosen target to force a
 // reassociation (INTERACT), then lingers listening for the resulting EAPOL
-// 4-way handshake (WAIT). Locked (beginTargeted) skips hopping, starts in
+// 4-way handshake (WAIT). Hopping mode scores targets (Airtel_ prefix,
+// then RSSI, then PSK vs SAE) and stays on one AP for MIN_PASSES_HOPPING
+// cycles before moving on. Locked (beginTargeted) skips hopping, starts in
 // INTERACT, and uses a higher burst cap that resets after WAIT timeout.
 // Lifecycle mirrors WifiChannelScanner: begin() on enter, tick() once per
 // render(), end() on exit -- exactly one instance ever drives the radio at
@@ -28,6 +31,9 @@ class HandshakeSniffer {
   // gives clients time to reauth, and the counter resets after timeout.
   static constexpr int MAX_DEAUTHS_PER_TARGET = 6;
   static constexpr int MAX_DEAUTHS_LOCKED = 32;
+  // Hopping: complete this many full INTERACT→WAIT cycles on one AP
+  // before pickTarget() will move to the next scored candidate.
+  static constexpr int MIN_PASSES_HOPPING = 4;
 
   struct Target {
     uint8_t bssid[6] = {0};
@@ -35,6 +41,11 @@ class HandshakeSniffer {
     uint8_t channel = 0;
     int8_t rssi = -127;
     uint32_t lastSeenMs = 0;
+    ApSecurity security = SEC_OPEN;
+    bool psk = false;
+    bool sae = false;
+    bool enterprise = false;
+    int cyclePasses = 0;
 
     // Most recent raw beacon frame for this BSSID, written into the pcap
     // ahead of the first EAPOL frame so tools that expect a beacon (to
@@ -89,6 +100,9 @@ class HandshakeSniffer {
   int activeTargetIndex() const { return activeTarget_; }
 
   int handshakeCount() const { return handshakeCount_; }
+  // Targets that still have a pcap on this sniffer (PSRAM buffer or SD
+  // bytes). Differs from handshakeCount() if a slot was never persisted.
+  int lootCount() const;
   uint32_t framesSeen() const { return framesSeen_; }
   uint32_t deauthsSent() const { return deauthsSentTotal_; }
 
@@ -103,6 +117,7 @@ class HandshakeSniffer {
 
  private:
   void clearTargets();
+  void resetSlot(int i);
   // Log to Serial and push a truncated copy onto the OLED status ring.
   void note(const char *fmt, ...) __attribute__((format(printf, 2, 3)));
 
@@ -113,9 +128,12 @@ class HandshakeSniffer {
   void handleEapol(const uint8_t *buf, uint16_t len, uint8_t channel,
                     int8_t rssi);
   int findOrAddTarget(const uint8_t *bssid);
+  int evictFor(const uint8_t *bssid, int candScore);
+  int scoreTarget(const Target &t) const;
   void pickTarget();
   void sendDeauth(Target &t);
-  void persistFrame(Target &t, const uint8_t *buf, uint16_t len);
+  bool persistFrame(Target &t, const uint8_t *buf, uint16_t len);
+  static bool slotHasLoot(const Target &t);
 
   Target targets_[MAX_TARGETS];
   int targetCount_ = 0;
@@ -125,6 +143,7 @@ class HandshakeSniffer {
   uint8_t channel_ = MIN_CHANNEL;
   uint32_t phaseStartMs_ = 0;
   uint32_t lastHopMs_ = 0;
+  bool initialSweepDone_ = false;
 
   bool deauthEnabled_ = true;
   bool locked_ = false;

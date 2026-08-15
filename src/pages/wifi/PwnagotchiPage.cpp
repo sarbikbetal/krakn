@@ -184,7 +184,7 @@ void PwnagotchiPage::renderExfilWait(U8G2 &gfx) {
 
 void PwnagotchiPage::renderExfilReady(U8G2 &gfx) {
   LootServer::loop();
-  SoftApHost::renderReady(gfx, ipStr_, sniffer_.handshakeCount(), softApActive_,
+  SoftApHost::renderReady(gfx, ipStr_, sniffer_.lootCount(), softApActive_,
                           "RESET done");
 }
 

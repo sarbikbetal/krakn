@@ -2,7 +2,8 @@
 #include "../../Page.h"
 
 // System tool: SoftAP "DeskMate" + HTTP loot server over PSRAM captures
-// (same SoftApHost / LootServer / LootSniffer path as Brucegotchi exfil).
+// and SD /loot (same SoftApHost / LootServer / LootSniffer path as
+// Brucegotchi exfil).
 class HotspotPage : public Page {
  public:
   const char *name() const override { return "WiFi Hotspot"; }
