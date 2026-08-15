@@ -6,10 +6,14 @@
 class ClockPage : public Page {
  public:
   const char *name() const override { return "Clock"; }
-  void onEnter() override { showCalendar_ = false; }
+  void onEnter() override {
+    showCalendar_ = false;
+    dirty_ = true;
+  }
   void onButton(ButtonId btn) override;
   void render(U8G2 &gfx) override;
 
  private:
   bool showCalendar_ = false;
+  bool dirty_ = true;
 };

@@ -22,6 +22,19 @@ enum ButtonId : uint8_t {
   BTN_RESET,
 };
 
+inline const char *buttonName(ButtonId btn) {
+  switch (btn) {
+    case BTN_UP: return "UP";
+    case BTN_DOWN: return "DOWN";
+    case BTN_LEFT: return "LEFT";
+    case BTN_RIGHT: return "RIGHT";
+    case BTN_MIDDLE: return "MIDDLE";
+    case BTN_SET: return "SET";
+    case BTN_RESET: return "RESET";
+    default: return "?";
+  }
+}
+
 struct SensorReading {
   float tempC = NAN;
   float humidity = NAN;
@@ -104,4 +117,5 @@ extern QueueHandle_t g_buttonQueue;  // items: ButtonId
 // driven from different tasks). Take before any I2C transaction, give after.
 extern SemaphoreHandle_t g_i2cMutex;
 void i2cLock();
+bool i2cTryLock();  // false if the OLED/SHT31 currently owns the bus
 void i2cUnlock();

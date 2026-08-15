@@ -1,5 +1,6 @@
 #include "RockerButtonTask.h"
 #include <Wire.h>
+#include <string.h>
 #include "AppState.h"
 #include "Log.h"
 
@@ -12,8 +13,13 @@
 //   P0 = RESET   P1 = SET    P2 = MIDDLE  P3 = RIGHT
 //   P4 = LEFT    P5 = DOWN   P6 = UP      P7 = unused
 namespace {
-constexpr TickType_t POLL_INTERVAL = pdMS_TO_TICKS(20);
-constexpr TickType_t DEBOUNCE_SETTLE = pdMS_TO_TICKS(15);
+constexpr TickType_t POLL_INTERVAL = pdMS_TO_TICKS(10);
+constexpr TickType_t BUSY_RETRY = pdMS_TO_TICKS(2);
+constexpr TickType_t DEBOUNCE_SETTLE = pdMS_TO_TICKS(8);
+// Hold-to-repeat for UP/DOWN/LEFT/RIGHT only (nav). Initial delay then
+// a steady cadence; SET/RESET/MIDDLE stay edge-triggered.
+constexpr uint32_t REPEAT_DELAY_MS = 400;
+constexpr uint32_t REPEAT_RATE_MS = 110;
 // A lone failed readPort() is almost always a one-off I2C hiccup (bus
 // contention with the OLED/SHT31 sharing this bus -- there's no interrupt
 // line, so this task is polling constantly and will occasionally race
@@ -32,6 +38,25 @@ constexpr int8_t PIN_TO_BUTTON[8] = {
 uint8_t addr = 0x00;       // resolved PCF8574 address, 0 = not found yet
 uint8_t lastState = 0xFF;  // all released
 int consecutiveFailures = 0;
+uint32_t dirHeldSince[8] = {0};  // millis of press; 0 = not held
+uint32_t dirLastFire[8] = {0};
+
+bool isDirectional(int8_t btn) {
+  return btn == BTN_UP || btn == BTN_DOWN || btn == BTN_LEFT || btn == BTN_RIGHT;
+}
+
+void clearDirRepeat() {
+  memset(dirHeldSince, 0, sizeof(dirHeldSince));
+  memset(dirLastFire, 0, sizeof(dirLastFire));
+}
+
+void recoverBus() {
+  Wire.end();
+  vTaskDelay(pdMS_TO_TICKS(2));
+  Wire.begin();
+  Wire.setClock(400000);
+  Wire.setTimeOut(50);
+}
 
 // PCF8574 family spans 0x20-0x27 depending on the A0/A1/A2 address pins.
 uint8_t scanForExpander() {
@@ -49,29 +74,44 @@ bool readPort(uint8_t &out) {
   return true;
 }
 
-const char *buttonName(ButtonId btn) {
-  switch (btn) {
-    case BTN_UP: return "UP";
-    case BTN_DOWN: return "DOWN";
-    case BTN_LEFT: return "LEFT";
-    case BTN_RIGHT: return "RIGHT";
-    case BTN_MIDDLE: return "MIDDLE";
-    case BTN_SET: return "SET";
-    case BTN_RESET: return "RESET";
-    default: return "?";
-  }
+// Quasi-bidirectional ports power up as inputs after we write 1s.
+void configureInputs() {
+  Wire.beginTransmission(addr);
+  Wire.write(0xFF);
+  Wire.endTransmission();
 }
 
 void pushButton(ButtonId btn) {
-  Log::info("Button: %s", buttonName(btn));
+  // Never Serial-log here: USB-CDC can block. UI handles the event.
   if (g_buttonQueue) xQueueSend(g_buttonQueue, &btn, 0);
+}
+
+void tickDirRepeat(uint8_t heldMask) {
+  uint32_t now = millis();
+  for (uint8_t i = 0; i < 8; i++) {
+    int8_t btn = PIN_TO_BUTTON[i];
+    if (btn < 0 || !isDirectional(btn)) continue;
+    bool held = (heldMask & (1 << i)) == 0;  // active-low
+    if (!held) {
+      dirHeldSince[i] = 0;
+      continue;
+    }
+    if (dirHeldSince[i] == 0) continue;  // wait for the press edge to arm
+    if (now - dirHeldSince[i] < REPEAT_DELAY_MS) continue;
+    if (now - dirLastFire[i] < REPEAT_RATE_MS) continue;
+    dirLastFire[i] = now;
+    pushButton((ButtonId)btn);
+  }
 }
 
 void task(void *) {
   i2cLock();
   addr = scanForExpander();
   bool present = addr != 0x00;
-  if (present) readPort(lastState);
+  if (present) {
+    configureInputs();
+    readPort(lastState);
+  }
   i2cUnlock();
 
   if (present) {
@@ -82,20 +122,30 @@ void task(void *) {
 
   for (;;) {
     if (!present) {
-      i2cLock();
+      if (!i2cTryLock()) {
+        vTaskDelay(BUSY_RETRY);
+        continue;
+      }
+      recoverBus();
       addr = scanForExpander();
       present = addr != 0x00;
       if (present) {
+        configureInputs();
         readPort(lastState);
         Log::info("PCF8574 button expander online at 0x%02X", addr);
       }
       i2cUnlock();
-      vTaskDelay(pdMS_TO_TICKS(500));
+      vTaskDelay(pdMS_TO_TICKS(100));
       continue;
     }
 
+    if (!i2cTryLock()) {
+      // OLED/SHT31 owns the bus; do not block -- retry in a couple of ms
+      // so the press is seen as soon as flush() drops the mutex.
+      vTaskDelay(BUSY_RETRY);
+      continue;
+    }
     uint8_t raw;
-    i2cLock();
     bool ok = readPort(raw);
     i2cUnlock();
     if (!ok) {
@@ -105,6 +155,7 @@ void task(void *) {
                   consecutiveFailures);
         present = false;
         consecutiveFailures = 0;
+        clearDirRepeat();
       }
       vTaskDelay(POLL_INTERVAL);
       continue;
@@ -112,25 +163,34 @@ void task(void *) {
     consecutiveFailures = 0;
 
     if (raw != lastState) {
-      // Debounce: re-sample after a short settle delay and only act if the
-      // new reading is stable.
       vTaskDelay(DEBOUNCE_SETTLE);
       uint8_t confirm;
-      i2cLock();
+      if (!i2cTryLock()) {
+        vTaskDelay(BUSY_RETRY);
+        continue;
+      }
       ok = readPort(confirm);
       i2cUnlock();
       if (ok && confirm == raw) {
         uint8_t pressedEdge = (~raw) & lastState;  // released(1) -> pressed(0)
+        uint32_t now = millis();
         for (uint8_t i = 0; i < 8; i++) {
           if (pressedEdge & (1 << i)) {
             int8_t btn = PIN_TO_BUTTON[i];
-            if (btn >= 0) pushButton((ButtonId)btn);
+            if (btn >= 0) {
+              pushButton((ButtonId)btn);
+              if (isDirectional(btn)) {
+                dirHeldSince[i] = now;
+                dirLastFire[i] = now;
+              }
+            }
           }
         }
         lastState = raw;
       }
     }
 
+    tickDirRepeat(lastState);
     vTaskDelay(POLL_INTERVAL);
   }
 }
@@ -138,6 +198,9 @@ void task(void *) {
 
 namespace RockerButtonTask {
 void start() {
-  xTaskCreatePinnedToCore(task, "rocker_btn", 4096, nullptr, 2, nullptr, 0);
+  // Core 0, above network/weather/serial: poll in the gaps while UI on
+  // core 1 is drawing. Try-lock so a 30ms OLED flush never parks this task.
+  // Priority 6 beats other core-0 app tasks; the Wi-Fi stack is still higher.
+  xTaskCreatePinnedToCore(task, "rocker_btn", 4096, nullptr, 6, nullptr, 0);
 }
 }  // namespace RockerButtonTask

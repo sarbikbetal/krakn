@@ -1,5 +1,6 @@
 #include "Display.h"
 #include <Wire.h>
+#include <string.h>
 #include "AppState.h"
 #include "Log.h"
 
@@ -29,6 +30,23 @@ void begin() {
 U8G2 &gfx() { return u8g2; }
 
 void flush() {
+  // SH1106 128x64 full-buffer is 1024 bytes. Skipping an unchanged frame
+  // frees the shared I2C bus for the PCF8574 poller (~20 fps of identical
+  // clock/menu frames was occupying the bus half the time).
+  const size_t n = (size_t)u8g2.getBufferTileWidth() *
+                   (size_t)u8g2.getBufferTileHeight() * 8;
+  uint8_t *buf = u8g2.getBufferPtr();
+  static uint8_t prev[1024];
+  static size_t prevN = 0;
+  if (buf && n <= sizeof(prev) && prevN == n && memcmp(buf, prev, n) == 0) {
+    return;
+  }
+  if (buf && n <= sizeof(prev)) {
+    memcpy(prev, buf, n);
+    prevN = n;
+  } else {
+    prevN = 0;
+  }
   i2cLock();
   u8g2.sendBuffer();
   i2cUnlock();

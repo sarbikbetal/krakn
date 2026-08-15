@@ -95,19 +95,26 @@ const Category kCategories[] = {
     {"System", kSystemTools, 2},
 };
 
-// UI task: owns the display. Drains button events, then renders the active
-// page every tick. I2C is locked only inside Display::flush() (the OLED
-// byte transfer) -- not around the whole render() -- so a heavy page's
-// tick()/scan/sniff work can't starve the button-poll task of the bus.
+// UI task: owns the display. Wakes immediately on a queued press, then
+// renders. Drains again after render so a click during flush isn't held
+// until the next frame. I2C is locked only inside Display::flush().
+void drainButtons() {
+  ButtonId btn;
+  while (xQueueReceive(g_buttonQueue, &btn, 0) == pdTRUE) {
+    g_pages.handleButton(btn);
+  }
+}
+
 void uiTask(void *) {
   U8G2 &gfx = Display::gfx();
   for (;;) {
     ButtonId btn;
-    while (xQueueReceive(g_buttonQueue, &btn, 0) == pdTRUE) {
+    if (xQueueReceive(g_buttonQueue, &btn, pdMS_TO_TICKS(33)) == pdTRUE) {
       g_pages.handleButton(btn);
+      drainButtons();
     }
     g_pages.render(gfx);
-    vTaskDelay(pdMS_TO_TICKS(50));
+    drainButtons();
   }
 }
 
@@ -127,10 +134,15 @@ void setup() {
   Log::info("DeskMate booting...");
 
   Wire.begin();  // shared I2C bus (SHT31, OLED, PCF8574T)
+  Wire.setClock(400000);
+  // Default Wire timeout is long enough that a single NACK on a warm/noisy
+  // bus stalls the PCF8574 poller (and anyone else waiting on g_i2cMutex)
+  // for a noticeable beat. 50 ms is still generous for SH1106/SHT31.
+  Wire.setTimeOut(50);
 
   State::begin();
   g_config.begin();
-  g_buttonQueue = xQueueCreate(8, sizeof(ButtonId));
+  g_buttonQueue = xQueueCreate(16, sizeof(ButtonId));
 
   Display::begin();
 
@@ -141,7 +153,8 @@ void setup() {
   g_navMenu.begin(kCategories, sizeof(kCategories) / sizeof(kCategories[0]));
   g_pages.begin(&clockPage, &assistantPage);
 
-  // Tasks. Core 0: connectivity + sensors + serial. Core 1: UI + assistant.
+  // Tasks. Core 0 is the Wi-Fi/BT CPU -- networking, sensors, button poll
+  // (try-lock). Core 1: UI (prio 4), assistant (3), FFT (1).
   AssistantTask::start();
   SensorTask::start();
   WeatherTask::start();
@@ -150,7 +163,9 @@ void setup() {
   SerialConsole::start();
 
   xTaskCreatePinnedToCore(networkTask, "network", 8192, nullptr, 2, nullptr, 0);
-  xTaskCreatePinnedToCore(uiTask, "ui", 6144, nullptr, 2, nullptr, 1);
+  // Above assistant (3) so button dispatch / render stay responsive during
+  // an LLM session on this core.
+  xTaskCreatePinnedToCore(uiTask, "ui", 6144, nullptr, 4, nullptr, 1);
 
   Log::info("DeskMate ready");
 }

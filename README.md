@@ -9,7 +9,8 @@ A four-page desk assistant on the Seeed XIAO ESP32-S3:
    and streams an LLM answer to a scrollable OLED)
 
 For architecture details see [PLAN.md](PLAN.md). For the Mac companion server
-(speech-to-text + LLM) see [server/README.md](server/README.md).
+(speech-to-text + LLM) see [server/README.md](server/README.md). To convert
+Brucegotchi `.pcap` loot and crack it with hashcat, see [decrypt.md](decrypt.md).
 
 ## Build & flash
 

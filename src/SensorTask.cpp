@@ -32,6 +32,8 @@ void task(void *) {
 
     i2cLock();
     float t = sht31.readTemperature();
+    i2cUnlock();
+    i2cLock();
     float h = sht31.readHumidity();
     i2cUnlock();
     SensorReading r;

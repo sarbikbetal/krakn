@@ -5,10 +5,12 @@
 // Capture engine for the Brucegotchi attack page: channel-hops looking for
 // APs (RECON), sends a capped deauth burst at a chosen target to force a
 // reassociation (INTERACT), then lingers listening for the resulting EAPOL
-// 4-way handshake (WAIT). Lifecycle mirrors WifiChannelScanner: begin() on
-// enter, tick() once per render(), end() on exit -- exactly one instance
-// ever drives the radio at a time (this board's single 2.4GHz radio, same
-// assumption WifiChannelScanner.h documents).
+// 4-way handshake (WAIT). Locked (beginTargeted) skips hopping, starts in
+// INTERACT, and uses a higher burst cap that resets after WAIT timeout.
+// Lifecycle mirrors WifiChannelScanner: begin() on enter, tick() once per
+// render(), end() on exit -- exactly one instance ever drives the radio at
+// a time (this board's single 2.4GHz radio, same assumption
+// WifiChannelScanner.h documents).
 //
 // Captured frames (a target's beacon plus every distinct EAPOL message seen
 // for it) are written to a PcapStore per target as they arrive, using
@@ -21,9 +23,11 @@ class HandshakeSniffer {
   static constexpr int MAX_TARGETS = 16;
   static constexpr uint8_t MIN_CHANNEL = 1;
   static constexpr uint8_t MAX_CHANNEL = 14;
-  // Session-wide deauth cap per target -- "capped" per the Bruce-style
-  // design decision, to avoid flooding any one AP indefinitely.
+  // Hopping (Pwnagotchi page): cap per AP so one BSSID cannot monopolize
+  // the radio. Locked (Scanner → Brucegotchi): higher cap; WAIT already
+  // gives clients time to reauth, and the counter resets after timeout.
   static constexpr int MAX_DEAUTHS_PER_TARGET = 6;
+  static constexpr int MAX_DEAUTHS_LOCKED = 32;
 
   struct Target {
     uint8_t bssid[6] = {0};
@@ -53,8 +57,8 @@ class HandshakeSniffer {
 
   void begin(PcapStore::Backend backend);
   // Same as begin(), but locks onto one AP: no channel hop, only that
-  // BSSID is ever INTERACTed with. After a WAIT timeout the capped deauth
-  // counter is reset so hunting continues on the same target.
+  // BSSID is ever INTERACTed with. Starts in INTERACT immediately. After a
+  // WAIT timeout the deauth cap is reset so hunting continues.
   // Optional staMac makes deauth unicast to that client (nullptr = broadcast).
   void beginTargeted(PcapStore::Backend backend, const uint8_t *bssid,
                      const char *ssid, uint8_t channel, int8_t rssi = -127,

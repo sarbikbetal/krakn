@@ -89,7 +89,10 @@ void task(void *) {
 namespace SpectrumTask {
 void start() {
   pausedSignal = xSemaphoreCreateBinary();
-  xTaskCreatePinnedToCore(task, "spectrum", 6144, nullptr, 2, nullptr, 0);
+  // Core 1, below UI: 256-point FFT is CPU-heavy and previously shared
+  // core 0 with the rocker poller (and the Wi-Fi stack). Leftover APP_CPU
+  // time is enough; input latency is not.
+  xTaskCreatePinnedToCore(task, "spectrum", 6144, nullptr, 1, nullptr, 1);
 }
 
 void resume() { requestedRunning = true; }

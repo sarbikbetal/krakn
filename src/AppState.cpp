@@ -4,6 +4,7 @@ QueueHandle_t g_buttonQueue = nullptr;
 SemaphoreHandle_t g_i2cMutex = nullptr;
 
 void i2cLock() { xSemaphoreTake(g_i2cMutex, portMAX_DELAY); }
+bool i2cTryLock() { return xSemaphoreTake(g_i2cMutex, 0) == pdTRUE; }
 void i2cUnlock() { xSemaphoreGive(g_i2cMutex); }
 
 namespace {

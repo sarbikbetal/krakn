@@ -129,10 +129,48 @@ void drawCalendar(U8G2 &gfx) {
 }  // namespace
 
 void ClockPage::onButton(ButtonId btn) {
-  if (btn == BTN_UP || btn == BTN_DOWN) showCalendar_ = !showCalendar_;
+  if (btn == BTN_UP || btn == BTN_DOWN) {
+    showCalendar_ = !showCalendar_;
+    dirty_ = true;
+  }
 }
 
 void ClockPage::render(U8G2 &gfx) {
+  SensorReading r = State::sensor();
+  const bool wifi = Net::isConnected();
+  const bool timeOk = Net::timeValid();
+  uint32_t minuteKey = 0;
+  int yday = -1;
+  if (timeOk) {
+    time_t now = time(nullptr);
+    minuteKey = (uint32_t)(now / 60);
+    struct tm tmv;
+    localtime_r(&now, &tmv);
+    yday = tmv.tm_yday + tmv.tm_year * 366;
+  }
+
+  static bool lastWifi = false;
+  static bool lastTimeOk = false;
+  static uint32_t lastMinute = 0;
+  static uint32_t lastSensorTs = 0;
+  static int lastYday = -1;
+
+  bool unchanged = !dirty_ && wifi == lastWifi && timeOk == lastTimeOk &&
+                   r.ts == lastSensorTs;
+  if (showCalendar_) {
+    unchanged = unchanged && yday == lastYday;
+  } else {
+    unchanged = unchanged && minuteKey == lastMinute;
+  }
+  if (unchanged) return;
+
+  dirty_ = false;
+  lastWifi = wifi;
+  lastTimeOk = timeOk;
+  lastMinute = minuteKey;
+  lastSensorTs = r.ts;
+  lastYday = yday;
+
   if (showCalendar_) {
     drawCalendar(gfx);
     return;
@@ -142,7 +180,6 @@ void ClockPage::render(U8G2 &gfx) {
   char timeStr[8], ampm[3], dateStr[28];
   formatTime(timeStr, sizeof(timeStr), ampm, sizeof(ampm), dateStr,
              sizeof(dateStr));
-  SensorReading r = State::sensor();
 
   char tempStr[6] = "--";
   char humStr[6] = "--";
