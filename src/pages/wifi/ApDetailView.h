@@ -4,12 +4,11 @@
 #include "../../WifiChannelScanner.h"
 
 // Reusable full-screen "everything we know about this AP" popup: BSSID,
-// best-guess vendor (from a known Espressif OUI table plus the locally-
-// administered/randomized-MAC bit), security/WPS, RSSI/channel, PHY mode
-// flags, and how long ago it was last seen. Auto-scrolls a long SSID title
-// and lets the caller scroll the body if it doesn't fit on one screen.
-// Shared by any Wifi tool that needs a per-AP detail view, e.g.
-// WifiScannerPage and ChannelHistogramPage's per-channel AP list.
+// best-guess vendor (MacVendor OUI table + randomized-MAC bit),
+// security/WPS, RSSI/channel, PHY mode flags, and how long ago it was last
+// seen. Auto-scrolls a long SSID title and lets the caller scroll the body
+// if it doesn't fit on one screen. Shared by any Wifi tool that needs a
+// per-AP detail view, e.g. WifiScannerPage and ChannelHistogramPage.
 class ApDetailView {
  public:
   void reset();                // call when opening the popup

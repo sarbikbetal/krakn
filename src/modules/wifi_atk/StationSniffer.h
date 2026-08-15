@@ -2,8 +2,8 @@
 #include <Arduino.h>
 
 // Promiscuous station (client) discovery for one AP: lock onto its channel
-// and collect unique STA MACs seen in data/mgmt frames that reference the
-// target BSSID. Passive list is sorted by most-recently-seen first.
+// and collect STA MACs seen in infrastructure data / assoc frames that
+// actually use the target BSSID (not probes from the neighborhood).
 class StationSniffer {
  public:
   static constexpr int MAX_CLIENTS = 24;
@@ -19,8 +19,14 @@ class StationSniffer {
   void end();
   void tick();  // drain the promiscuous ring into the client table
 
+  // Raw table (includes one-frame candidates not yet shown in the UI).
   int count() const { return count_; }
   const Client &at(int i) const { return clients_[i]; }
+
+  // Clients confirmed with enough frames to list (filters air noise).
+  int listedCount() const;
+  const Client *listedAt(int listedIndex) const;
+
   uint8_t channel() const { return channel_; }
   const char *ssid() const { return ssid_; }
   uint32_t framesSeen() const { return framesSeen_; }

@@ -15,7 +15,8 @@
 //   - Brucegotchi: HandshakeSniffer locked onto that one AP; on stop with
 //     >=1 handshake, reuses the main Brucegotchi exfil path (SD /loot or
 //     PSRAM + HTTP loot server with QR)
-//   - Station Scan: promiscuous client discovery for that AP
+//   - Station Scan: promiscuous client discovery; SET opens Deauth client /
+//     Capture HS against the selected STA
 // RESET pauses list scanning; SET resumes it (when not in detail/attack).
 class WifiScannerPage : public Page {
  public:
@@ -38,17 +39,24 @@ class WifiScannerPage : public Page {
     VIEW_BRUCE_EXFIL_WAIT,
     VIEW_BRUCE_EXFIL_READY,
     VIEW_STATION_SCAN,
+    VIEW_STATION_ACTION,
   };
 
   static constexpr int OPT_DEAUTH_FLOOD = 0;
   static constexpr int OPT_BRUCEGOTCHI = 1;
   static constexpr int OPT_STATION_SCAN = 2;
   static constexpr int OPT_COUNT = 3;
+
+  static constexpr int STA_ACT_DEAUTH = 0;
+  static constexpr int STA_ACT_CAPTURE = 1;
+  static constexpr int STA_ACT_COUNT = 2;
+
   static constexpr uint32_t STA_WAIT_TIMEOUT_MS = 12000;
 
   void stopAttacks();
   void startSelectedAttack();
   bool copySelectedAp(ApInfo &out);
+  void startStationAction();
 
   // Stop targeted Brucegotchi: if HS>=1, keep loot and enter SD/exfil UI;
   // otherwise discard and return to AP detail.
@@ -64,6 +72,7 @@ class WifiScannerPage : public Page {
   void renderBruceExfilWait(U8G2 &gfx);
   void renderBruceExfilReady(U8G2 &gfx);
   void renderStationScan(U8G2 &gfx);
+  void renderStationAction(U8G2 &gfx);
 
   WifiChannelScanner scanner_;
   ApListView list_;
@@ -73,6 +82,10 @@ class WifiScannerPage : public Page {
 
   int attackCursor_ = 0;
   ApInfo attackAp_;  // snapshot of the AP under attack
+
+  int stationCursor_ = 0;
+  int stationActionCursor_ = 0;
+  uint8_t selectedStaMac_[6] = {0};
 
   DeauthFlood deauthFlood_;
   StationSniffer stationSniffer_;

@@ -2,6 +2,7 @@
 #include <string.h>
 #include "../../Config.h"
 #include "../../Display.h"
+#include "../../MacVendor.h"
 #include "../../NetManager.h"
 #include "../../modules/pwnagotchi/LootServer.h"
 #include "../../modules/pwnagotchi/SoftApHost.h"
@@ -13,6 +14,10 @@ const char *kAttackLabels[] = {
     "Brucegotchi",
     "Station Scan",
 };
+const char *kStationActionLabels[] = {
+    "Deauth client",
+    "Capture HS",
+};
 }  // namespace
 
 void WifiScannerPage::onEnter() {
@@ -21,6 +26,8 @@ void WifiScannerPage::onEnter() {
   view_ = VIEW_LIST;
   paused_ = false;
   attackCursor_ = 0;
+  stationCursor_ = 0;
+  stationActionCursor_ = 0;
   scanner_.begin();
   list_.reset(scanner_);
 }
@@ -38,7 +45,8 @@ bool WifiScannerPage::consumesLeft() const {
   return view_ == VIEW_DEAUTH_FLOOD || view_ == VIEW_BRUCEGOTCHI ||
          view_ == VIEW_BRUCE_SD_DONE || view_ == VIEW_BRUCE_EXFIL_WAIT ||
          view_ == VIEW_BRUCE_EXFIL_READY || view_ == VIEW_STATION_SCAN ||
-         view_ == VIEW_ATTACK_MENU || view_ == VIEW_DETAIL;
+         view_ == VIEW_STATION_ACTION || view_ == VIEW_ATTACK_MENU ||
+         view_ == VIEW_DETAIL;
 }
 
 void WifiScannerPage::stopAttacks() {
@@ -136,9 +144,35 @@ void WifiScannerPage::startSelectedAttack() {
       break;
     }
     case OPT_STATION_SCAN:
+      stationCursor_ = 0;
       stationSniffer_.begin(attackAp_.bssid, attackAp_.ssid, attackAp_.channel);
       view_ = VIEW_STATION_SCAN;
       break;
+    default:
+      break;
+  }
+}
+
+void WifiScannerPage::startStationAction() {
+  switch (stationActionCursor_) {
+    case STA_ACT_DEAUTH:
+      stationSniffer_.end();
+      deauthFlood_.begin(attackAp_.bssid, attackAp_.ssid, attackAp_.channel,
+                         selectedStaMac_);
+      view_ = VIEW_DEAUTH_FLOOD;
+      break;
+    case STA_ACT_CAPTURE: {
+      stationSniffer_.end();
+      teardownBruceExfil();
+      sniffer_.releaseLoot();
+      bool sdOk = SdStore::begin();
+      bruceBackend_ = sdOk ? PcapStore::BACKEND_SD : PcapStore::BACKEND_PSRAM;
+      sniffer_.beginTargeted(bruceBackend_, attackAp_.bssid, attackAp_.ssid,
+                             attackAp_.channel, attackAp_.rssi,
+                             selectedStaMac_);
+      view_ = VIEW_BRUCEGOTCHI;
+      break;
+    }
     default:
       break;
   }
@@ -203,10 +237,45 @@ void WifiScannerPage::onButton(ButtonId btn) {
       return;
 
     case VIEW_DEAUTH_FLOOD:
-    case VIEW_STATION_SCAN:
       if (btn == BTN_RESET || btn == BTN_LEFT || btn == BTN_SET) {
         stopAttacks();
         view_ = VIEW_DETAIL;
+      }
+      return;
+
+    case VIEW_STATION_SCAN: {
+      int n = stationSniffer_.listedCount();
+      if (btn == BTN_UP && n > 0) {
+        stationCursor_ = (stationCursor_ <= 0) ? n - 1 : stationCursor_ - 1;
+      } else if (btn == BTN_DOWN && n > 0) {
+        stationCursor_ = (stationCursor_ >= n - 1) ? 0 : stationCursor_ + 1;
+      } else if ((btn == BTN_SET || btn == BTN_MIDDLE) && n > 0) {
+        if (stationCursor_ >= n) stationCursor_ = n - 1;
+        const auto *c = stationSniffer_.listedAt(stationCursor_);
+        if (!c) return;
+        memcpy(selectedStaMac_, c->mac, 6);
+        stationActionCursor_ = 0;
+        view_ = VIEW_STATION_ACTION;
+      } else if (btn == BTN_LEFT || btn == BTN_RESET) {
+        stopAttacks();
+        view_ = VIEW_DETAIL;
+      }
+      return;
+    }
+
+    case VIEW_STATION_ACTION:
+      if (btn == BTN_UP) {
+        stationActionCursor_ =
+            (stationActionCursor_ <= 0) ? STA_ACT_COUNT - 1
+                                        : stationActionCursor_ - 1;
+      } else if (btn == BTN_DOWN) {
+        stationActionCursor_ =
+            (stationActionCursor_ >= STA_ACT_COUNT - 1) ? 0
+                                                        : stationActionCursor_ + 1;
+      } else if (btn == BTN_SET || btn == BTN_MIDDLE) {
+        startStationAction();
+      } else if (btn == BTN_LEFT || btn == BTN_RESET) {
+        view_ = VIEW_STATION_SCAN;
       }
       return;
 
@@ -269,12 +338,20 @@ void WifiScannerPage::renderDeauthFlood(U8G2 &gfx) {
   gfx.drawHLine(0, 9, 128);
   char line[40];
   snprintf(line, sizeof(line), "AP: %s", deauthFlood_.ssid());
-  gfx.drawStr(0, 22, line);
+  gfx.drawStr(0, 20, line);
   snprintf(line, sizeof(line), "CH%02u", deauthFlood_.channel());
-  gfx.drawStr(0, 34, line);
+  gfx.drawStr(0, 30, line);
+  if (deauthFlood_.destIsBroadcast()) {
+    gfx.drawStr(0, 40, "Dest: broadcast");
+  } else {
+    const uint8_t *d = deauthFlood_.dest();
+    snprintf(line, sizeof(line), "Dest: %02X:%02X:%02X:%02X:%02X:%02X", d[0],
+             d[1], d[2], d[3], d[4], d[5]);
+    gfx.drawStr(0, 40, line);
+  }
   snprintf(line, sizeof(line), "Frames: %lu",
            (unsigned long)deauthFlood_.framesSent());
-  gfx.drawStr(0, 46, line);
+  gfx.drawStr(0, 50, line);
   gfx.setFont(u8g2_font_4x6_tr);
   gfx.drawStr(0, 63, "RESET/LEFT/SET stop");
   Display::flush();
@@ -300,9 +377,18 @@ void WifiScannerPage::renderBrucegotchi(U8G2 &gfx) {
            attackAp_.ssid[0] ? attackAp_.ssid : "hidden");
   gfx.drawStr(0, 18, apLine);
 
+  if (sniffer_.deauthDestSet()) {
+    const uint8_t *d = sniffer_.deauthDest();
+    char staLine[40];
+    snprintf(staLine, sizeof(staLine), "STA %02X:%02X:%02X:%02X:%02X:%02X",
+             d[0], d[1], d[2], d[3], d[4], d[5]);
+    gfx.drawStr(0, 26, staLine);
+  }
+
   int n = sniffer_.statusLineCount();
+  int statusY = sniffer_.deauthDestSet() ? 34 : 28;
   for (int i = 0; i < n; i++) {
-    gfx.drawStr(0, 28 + i * 8, sniffer_.statusLine(i));
+    gfx.drawStr(0, statusY + i * 8, sniffer_.statusLine(i));
   }
 
   const char *modeLabel = sniffer_.deauthEnabled() ? "ATK" : "PAS";
@@ -372,7 +458,7 @@ void WifiScannerPage::renderStationScan(U8G2 &gfx) {
   gfx.setFont(u8g2_font_5x7_tf);
   gfx.drawStr(0, 7, "STATION SCAN");
   char right[16];
-  snprintf(right, sizeof(right), "%d CH%02u", stationSniffer_.count(),
+  snprintf(right, sizeof(right), "%d CH%02u", stationSniffer_.listedCount(),
            stationSniffer_.channel());
   gfx.drawStr(128 - gfx.getStrWidth(right), 7, right);
   gfx.drawHLine(0, 9, 128);
@@ -382,21 +468,72 @@ void WifiScannerPage::renderStationScan(U8G2 &gfx) {
   snprintf(apLine, sizeof(apLine), "AP: %s", stationSniffer_.ssid());
   gfx.drawStr(0, 17, apLine);
 
-  int n = stationSniffer_.count();
+  int n = stationSniffer_.listedCount();
+  if (stationCursor_ >= n) stationCursor_ = n > 0 ? n - 1 : 0;
   if (n == 0) {
     gfx.drawStr(0, 34, "Listening for clients...");
   } else {
     constexpr int MAX_ROWS = 5;
-    for (int i = 0; i < n && i < MAX_ROWS; i++) {
-      const auto &c = stationSniffer_.at(i);
-      char row[40];
-      snprintf(row, sizeof(row), "%02X:%02X:%02X:%02X:%02X:%02X %d", c.mac[0],
-               c.mac[1], c.mac[2], c.mac[3], c.mac[4], c.mac[5],
-               (int)c.rssi);
-      gfx.drawStr(0, 26 + i * 7, row);
+    int windowStart = 0;
+    if (stationCursor_ >= MAX_ROWS) windowStart = stationCursor_ - MAX_ROWS + 1;
+    for (int row = 0; row < MAX_ROWS && windowStart + row < n; row++) {
+      int i = windowStart + row;
+      const auto *c = stationSniffer_.listedAt(i);
+      if (!c) break;
+      const char *vendor = MacVendor::lookup(c->mac);
+      char rowBuf[40];
+      // Known vendor: "Apple ..:F2:1A -52". Unknown: full MAC + RSSI.
+      if (strcmp(vendor, "Unknown") == 0) {
+        snprintf(rowBuf, sizeof(rowBuf), "%02X:%02X:%02X:%02X:%02X:%02X %d",
+                 c->mac[0], c->mac[1], c->mac[2], c->mac[3], c->mac[4],
+                 c->mac[5], (int)c->rssi);
+      } else {
+        snprintf(rowBuf, sizeof(rowBuf), "%s %02X:%02X:%02X %d", vendor,
+                 c->mac[3], c->mac[4], c->mac[5], (int)c->rssi);
+      }
+      int y = 26 + row * 7;
+      if (i == stationCursor_) {
+        gfx.drawBox(0, y - 6, 128, 7);
+        gfx.setDrawColor(0);
+        gfx.drawStr(0, y, rowBuf);
+        gfx.setDrawColor(1);
+      } else {
+        gfx.drawStr(0, y, rowBuf);
+      }
     }
   }
-  gfx.drawStr(0, 63, "RESET/LEFT/SET stop");
+  gfx.drawStr(0, 63, n > 0 ? "SET attack  LEFT back" : "LEFT/RESET stop");
+  Display::flush();
+}
+
+void WifiScannerPage::renderStationAction(U8G2 &gfx) {
+  gfx.clearBuffer();
+  gfx.setFont(u8g2_font_5x7_tf);
+  gfx.drawStr(0, 7, "CLIENT");
+  gfx.drawHLine(0, 9, 128);
+  gfx.setFont(u8g2_font_4x6_tr);
+  char macLine[28];
+  snprintf(macLine, sizeof(macLine), "%02X:%02X:%02X:%02X:%02X:%02X",
+           selectedStaMac_[0], selectedStaMac_[1], selectedStaMac_[2],
+           selectedStaMac_[3], selectedStaMac_[4], selectedStaMac_[5]);
+  gfx.drawStr(0, 18, macLine);
+  const char *vendor = MacVendor::lookup(selectedStaMac_);
+  gfx.drawStr(0, 26, vendor);
+
+  constexpr int ROW_H = 13;
+  constexpr int TOP = 30;
+  for (int i = 0; i < STA_ACT_COUNT; i++) {
+    int y = TOP + i * ROW_H;
+    if (i == stationActionCursor_) {
+      gfx.drawBox(0, y - 1, 128, ROW_H);
+      gfx.setDrawColor(0);
+    }
+    gfx.setFont(u8g2_font_5x7_tf);
+    gfx.drawStr(4, y + 9, kStationActionLabels[i]);
+    if (i == stationActionCursor_) gfx.setDrawColor(1);
+  }
+  gfx.setFont(u8g2_font_4x6_tr);
+  gfx.drawStr(0, 63, "SET run  LEFT back");
   Display::flush();
 }
 
@@ -447,6 +584,9 @@ void WifiScannerPage::render(U8G2 &gfx) {
       break;
     case VIEW_STATION_SCAN:
       renderStationScan(gfx);
+      break;
+    case VIEW_STATION_ACTION:
+      renderStationAction(gfx);
       break;
   }
 }

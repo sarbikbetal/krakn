@@ -1,40 +1,9 @@
 #include "ApDetailView.h"
 #include <string.h>
 #include "../../Display.h"
+#include "../../MacVendor.h"
 
 namespace {
-// A handful of confidently-known Espressif OUI blocks -- this board and many
-// nearby IoT devices are ESP-based, so this covers a meaningful slice of
-// real scans. Anything else falls back to "Unknown"; MACs with the
-// IEEE802-defined locally-administered bit set are flagged as randomized
-// (common on modern phones' probe/AP addresses) rather than guessed at.
-struct OuiEntry {
-  uint8_t oui[3];
-  const char *vendor;
-};
-constexpr OuiEntry kKnownOuis[] = {
-    {{0x24, 0x0A, 0xC4}, "Espressif"},
-    {{0x24, 0x6F, 0x28}, "Espressif"},
-    {{0x30, 0xAE, 0xA4}, "Espressif"},
-    {{0x3C, 0x71, 0xBF}, "Espressif"},
-    {{0x84, 0x0D, 0x8E}, "Espressif"},
-    {{0x84, 0xCC, 0xA8}, "Espressif"},
-    {{0x8C, 0xAA, 0xB5}, "Espressif"},
-    {{0xA0, 0x20, 0xA6}, "Espressif"},
-    {{0xB4, 0xE6, 0x2D}, "Espressif"},
-    {{0xEC, 0xFA, 0xBC}, "Espressif"},
-};
-
-String vendorForBssid(const uint8_t *bssid) {
-  if (bssid[0] & 0x02) return "Randomized MAC";
-  for (const OuiEntry &entry : kKnownOuis) {
-    if (memcmp(entry.oui, bssid, 3) == 0) return entry.vendor;
-  }
-  char oui[9];
-  snprintf(oui, sizeof(oui), "%02X:%02X:%02X", bssid[0], bssid[1], bssid[2]);
-  return "Unknown " + String(oui);
-}
-
 // Human-readable 5-bucket signal quality, following the common RSSI
 // conventions used by most OS WiFi UIs (dBm, 2.4GHz).
 const char *signalQuality(int8_t rssi) {
@@ -96,7 +65,7 @@ void ApDetailView::render(U8G2 &gfx, const ApInfo &ap) {
            ap.bssid[5]);
   lines.push_back(line);
 
-  lines.push_back("Vendor: " + vendorForBssid(ap.bssid));
+  lines.push_back(String("Vendor: ") + MacVendor::lookup(ap.bssid));
 
   // Security breakdown: explicit encryption type, then cipher and auth
   // mechanism each on their own line so neither gets cropped (PSK vs 802.1X

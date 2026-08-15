@@ -55,8 +55,10 @@ class HandshakeSniffer {
   // Same as begin(), but locks onto one AP: no channel hop, only that
   // BSSID is ever INTERACTed with. After a WAIT timeout the capped deauth
   // counter is reset so hunting continues on the same target.
+  // Optional staMac makes deauth unicast to that client (nullptr = broadcast).
   void beginTargeted(PcapStore::Backend backend, const uint8_t *bssid,
-                     const char *ssid, uint8_t channel, int8_t rssi = -127);
+                     const char *ssid, uint8_t channel, int8_t rssi = -127,
+                     const uint8_t *staMac = nullptr);
   void end();
   void tick();
 
@@ -67,6 +69,13 @@ class HandshakeSniffer {
   void setDeauthEnabled(bool on);
   bool deauthEnabled() const { return deauthEnabled_; }
   bool locked() const { return locked_; }
+
+  // Unicast deauth destination (client MAC). clearDeauthDest() restores
+  // broadcast. Ignored when deauth is disabled.
+  void setDeauthDest(const uint8_t *staMac);
+  void clearDeauthDest();
+  bool deauthDestSet() const { return deauthDestSet_; }
+  const uint8_t *deauthDest() const { return deauthDest_; }
 
   Phase phase() const { return phase_; }
   uint8_t currentChannel() const { return channel_; }
@@ -116,6 +125,8 @@ class HandshakeSniffer {
   bool deauthEnabled_ = true;
   bool locked_ = false;
   uint8_t lockedBssid_[6] = {0};
+  uint8_t deauthDest_[6] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
+  bool deauthDestSet_ = false;
   PcapStore::Backend backend_ = PcapStore::BACKEND_NONE;
 
   int handshakeCount_ = 0;

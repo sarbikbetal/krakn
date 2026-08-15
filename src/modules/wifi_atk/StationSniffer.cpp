@@ -7,6 +7,8 @@
 
 namespace {
 constexpr size_t RING_SIZE = 32;
+// Ignore one-off MAC sightings (air noise / mis-tagged frames).
+constexpr uint32_t MIN_FRAMES_TO_LIST = 2;
 
 struct StaRingEntry {
   uint8_t mac[6];
@@ -32,8 +34,15 @@ bool macEq(const uint8_t *a, const uint8_t *b) {
   return memcmp(a, b, 6) == 0;
 }
 
+// Multicast / group addresses are not unicast STAs (I/G bit in first octet).
+bool isUnicastStaMac(const uint8_t *mac) {
+  if (isBroadcastOrZero(mac) || macEq(mac, g_staBssid)) return false;
+  if (mac[0] & 0x01) return false;
+  return true;
+}
+
 void pushSta(const uint8_t *mac, int8_t rssi) {
-  if (isBroadcastOrZero(mac) || macEq(mac, g_staBssid)) return;
+  if (!isUnicastStaMac(mac)) return;
   uint32_t next = (g_staHead + 1) % RING_SIZE;
   if (next == g_staTail) return;  // full -- drop
   memcpy(g_staRing[g_staHead].mac, mac, 6);
@@ -41,9 +50,9 @@ void pushSta(const uint8_t *mac, int8_t rssi) {
   g_staHead = next;
 }
 
-// Data ToDS: Addr1=BSSID, Addr2=STA. FromDS: Addr2=BSSID, Addr1=STA.
-// Mgmt (assoc/reassoc/probe/auth/action) often carries STA in Addr2 when
-// addressed to the AP.
+// Only frames that imply association (or an association handshake) with the
+// target BSSID. Probe req/resp and loose "mentions BSSID" mgmt were pulling
+// in every phone that scanned the channel.
 void onStaFrame(void *buf, wifi_promiscuous_pkt_type_t type) {
   if (!g_staActive) return;
   auto *pkt = static_cast<const wifi_promiscuous_pkt_t *>(buf);
@@ -53,29 +62,41 @@ void onStaFrame(void *buf, wifi_promiscuous_pkt_type_t type) {
   int8_t rssi = pkt->rx_ctrl.rssi;
 
   uint8_t frameType = (fc[0] >> 2) & 0x03;
+  uint8_t subtype = (fc[0] >> 4) & 0x0F;
   const uint8_t *addr1 = fc + 4;
   const uint8_t *addr2 = fc + 10;
-  const uint8_t *addr3 = fc + 16;
 
   if (type == WIFI_PKT_DATA || frameType == 2) {
     bool toDs = fc[1] & 0x01;
     bool fromDs = fc[1] & 0x02;
+    // Infrastructure data with our AP as BSSID:
+    //   ToDS:   Addr1=BSSID, Addr2=STA  (client uplink)
+    //   FromDS: Addr2=BSSID, Addr1=STA  (client downlink)
+    // Do not use Addr3 (FromDS SA is often a wired/LAN host, not a WiFi STA).
     if (toDs && !fromDs && macEq(addr1, g_staBssid)) {
       pushSta(addr2, rssi);
     } else if (fromDs && !toDs && macEq(addr2, g_staBssid)) {
       pushSta(addr1, rssi);
-      if (!macEq(addr3, g_staBssid)) pushSta(addr3, rssi);
-    } else if (toDs && fromDs) {
-      // WDS -- either end may be our BSSID
-      if (macEq(addr1, g_staBssid) || macEq(addr2, g_staBssid)) {
-        pushSta(addr3, rssi);
-      }
     }
+    // WDS (toDs&&fromDs) skipped -- mesh/repeater MACs are not clients.
   } else if (type == WIFI_PKT_MGMT || frameType == 0) {
-    // STA talking to / about this AP
-    if (macEq(addr1, g_staBssid)) pushSta(addr2, rssi);
-    else if (macEq(addr2, g_staBssid)) pushSta(addr1, rssi);
-    else if (macEq(addr3, g_staBssid)) pushSta(addr2, rssi);
+    // Assoc / Reassoc only (not probe/beacon/auth spam from the neighborhood).
+    // 0x0 = Assoc Req  (DA=AP, SA=STA)
+    // 0x1 = Assoc Resp (DA=STA, SA=AP)
+    // 0x2 = Reassoc Req
+    // 0x3 = Reassoc Resp
+    switch (subtype) {
+      case 0x0:
+      case 0x2:
+        if (macEq(addr1, g_staBssid)) pushSta(addr2, rssi);
+        break;
+      case 0x1:
+      case 0x3:
+        if (macEq(addr2, g_staBssid)) pushSta(addr1, rssi);
+        break;
+      default:
+        break;
+    }
   }
 }
 }  // namespace
@@ -122,6 +143,13 @@ void StationSniffer::consider(const uint8_t *mac, int8_t rssi) {
       clients_[i].rssi = rssi;
       clients_[i].lastSeenMs = millis();
       clients_[i].frames++;
+      // Promote to front once it crosses the list threshold so the UI
+      // surfaces confirmed STAs first.
+      if (clients_[i].frames == MIN_FRAMES_TO_LIST && i > 0) {
+        Client tmp = clients_[i];
+        for (int j = i; j > 0; j--) clients_[j] = clients_[j - 1];
+        clients_[0] = tmp;
+      }
       return;
     }
   }
@@ -135,6 +163,24 @@ void StationSniffer::consider(const uint8_t *mac, int8_t rssi) {
   clients_[0].rssi = rssi;
   clients_[0].lastSeenMs = millis();
   clients_[0].frames = 1;
+}
+
+int StationSniffer::listedCount() const {
+  int n = 0;
+  for (int i = 0; i < count_; i++) {
+    if (clients_[i].frames >= MIN_FRAMES_TO_LIST) n++;
+  }
+  return n;
+}
+
+const StationSniffer::Client *StationSniffer::listedAt(int listedIndex) const {
+  int seen = 0;
+  for (int i = 0; i < count_; i++) {
+    if (clients_[i].frames < MIN_FRAMES_TO_LIST) continue;
+    if (seen == listedIndex) return &clients_[i];
+    seen++;
+  }
+  return nullptr;
 }
 
 void StationSniffer::tick() {
